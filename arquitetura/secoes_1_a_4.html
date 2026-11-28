@@ -1,0 +1,885 @@
+<!-- ===================================================================== -->
+<!-- PARTE III — ARQUITETURA E DESENHO DETALHADO DE SOFTWARE               -->
+<!-- SEÇÕES 1 A 4: INTRODUÇÃO, STAKEHOLDERS, RNFs (ISO 25010) E WEB        -->
+<!-- ===================================================================== -->
+
+<section class="doc-page" id="parte3-capa">
+  <div class="marco-badge">Parte III — Arquitetura e Desenho Detalhado</div>
+  <h2 class="doc-title">[Parte III] Documento de Arquitetura e Desenho Detalhado do Software</h2>
+
+  <div class="arch-header-box" style="border: 2px solid #1e293b; border-radius: 6px; padding: 12px 16px; background: #f8fafc; margin-bottom: 14px;">
+    <table style="margin: 0; border: none; font-size: 8.8pt;">
+      <tbody>
+        <tr>
+          <td style="border: none; width: 28%; font-weight: 700; color: #0f172a;">Instituição e Disciplina:</td>
+          <td style="border: none;">Pontifícia Universidade Católica de Goiás (PUC Goiás) — Desenho e Arquitetura de Software</td>
+        </tr>
+        <tr>
+          <td style="border: none; font-weight: 700; color: #0f172a;">Atividade e Tarefa:</td>
+          <td style="border: none;">Atividade Prática Supervisionada (APS) — Parte III: Arquitetura e Desenho Detalhado</td>
+        </tr>
+        <tr>
+          <td style="border: none; font-weight: 700; color: #0f172a;">Domínio do Problema:</td>
+          <td style="border: none;">Aplicação Web de Sistema de Feedback e Gestão de Competências (Análogo: <em>Lattice People Platform</em>), incluindo Autenticação e Controle de Acesso (RBAC)</td>
+        </tr>
+        <tr>
+          <td style="border: none; font-weight: 700; color: #0f172a;">Docente Orientadora:</td>
+          <td style="border: none;">Prof.ª Adriana Silveira de Souza (<code>Adriana.silveira.souza@gmail.com</code>)</td>
+        </tr>
+        <tr>
+          <td style="border: none; font-weight: 700; color: #0f172a;">Autores Discentes<br>(Ordem Alfabética):</td>
+          <td style="border: none;">
+            1. <strong>Clara Morais Jorge Ribeiro</strong><br>
+            2. <strong>Ighor Gonçalves Lima</strong><br>
+            3. <strong>Kaique Caio de Sousa</strong><br>
+            4. <strong>Miguel Vitta</strong><br>
+            5. <strong>Victor Hugo Alves de Jesus</strong>
+          </td>
+        </tr>
+        <tr>
+          <td style="border: none; font-weight: 700; color: #0f172a;">Versão e Controle:</td>
+          <td style="border: none;">Versão 3.0 (Controlada sob Gerência de Configuração no GitHub)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- SEÇÃO 1 — INTRODUÇÃO                                                -->
+  <!-- =================================================================== -->
+  <div class="meta-tag" style="background:#eff6ff; border-left:4px solid #2563eb; padding:5px 10px; font-size:8pt; margin-bottom:8px;">
+    <strong>Identificador do Item:</strong> <code>SEC-01</code> &nbsp;|&nbsp;
+    <strong>Título:</strong> Introdução do Documento Arquitetural &nbsp;|&nbsp;
+    <strong>Perspectiva Única:</strong> Estrutura &nbsp;|&nbsp;
+    <strong>Foco Exclusivo:</strong> Projeto (Visão Geral da Solução Arquitetural) &nbsp;|&nbsp;
+    <strong>Propósito:</strong> Apresentar o escopo, o objetivo do sistema e a organização estrutural do documento de arquitetura &nbsp;|&nbsp;
+    <strong>Público-Alvo:</strong> Todos os Stakeholders (<code>STK-01</code> a <code>STK-08</code>) e Avaliadores Docentes &nbsp;|&nbsp;
+    <strong>Acrônimos Definidos:</strong> APS (Atividade Prática Supervisionada), RBAC (Role-Based Access Control), PDI (Plano de Desenvolvimento Individual), LGPD (Lei Geral de Proteção de Dados Pessoais) &nbsp;|&nbsp;
+    <strong>Referências:</strong> (ISO/IEC/IEEE 12207, 2026; LARMAN, 2007; BROWN, 2018)
+  </div>
+
+  <h3>1. Introdução</h3>
+
+  <h4>1.1 Visão geral do documento</h4>
+  <p>Este documento constitui o entregável consolidado da <strong>Parte III — Arquitetura e Desenho Detalhado</strong> da Atividade Prática Supervisionada (APS), integrando-se aos artefatos de Engenharia de Requisitos produzidos nos Marcos 1 a 4 (levantamento de requisitos, pesquisa documental legal, entrevistas, questionários, análise do sistema análogo <em>Lattice People Platform</em>, especificação IEEE 830/EOR, casos de uso e protótipos de tela). Sua finalidade é transformar os requisitos funcionais (<code>RF-001</code> a <code>RF-051</code>), os requisitos não funcionais (<code>RNF-001</code> a <code>RNF-016</code>) e as regras de negócio (<code>RN-01</code> a <code>RN-08</code>) em uma especificação arquitetural completa, verificável, consistente e rastreável ponta a ponta, em conformidade com os processos de projeto de arquitetura e desenho detalhado definidos pela norma <strong>ISO/IEC/IEEE 12207:2026</strong> (ISO/IEC/IEEE 12207, 2026) e com o método de análise e projeto orientado a objetos de <strong>Larman (2007)</strong>.</p>
+  <p>Para assegurar a consistência estrutural e comportamental exigida nos Apêndices 2 e 3 da disciplina, a modelagem arquitetural adota o <strong>Modelo C4 adaptado</strong> (BROWN, 2018; LARMAN, 2007), articulando quatro níveis progressivos de abstração (Contexto, Containers/Cenários, Componentes/Comportamentos e Código/Banco de Dados) centrados no núcleo operacional da aplicação Web: <strong>Autenticação e Autorização RBAC</strong> (<code>RF-001</code> a <code>RF-004</code>) e os <strong>cinco Casos de Uso Essenciais do processo de Feedback e Desenvolvimento</strong> (<code>UC03</code> — Configurar questionários, <code>UC04</code> — Gerenciar ciclos de avaliação, <code>UC07</code> — Avaliar pares 360º com anonimato, <code>UC14</code> — Registrar reunião 1:1 e <code>UC15</code> — Gerenciar PDI).</p>
+
+  <h4>1.2 Objetivo do sistema</h4>
+  <p>O <strong>Sistema de Gestão de Competências e Feedback</strong> é uma aplicação Web corporativa cujo objetivo é centralizar, automatizar e auditar o ciclo completo de avaliação de desempenho, envio de feedbacks estruturados e contínuos (autoavaliação, avaliação pelo gestor e avaliação 360º entre pares com proteção de anonimato), registro de reuniões individuais (<em>one-on-one</em> / 1:1) e acompanhamento do Plano de Desenvolvimento Individual (PDI) dos colaboradores de uma organização (LARMAN, 2007).</p>
+  <p>O sistema substitui controles manuais fragmentados em planilhas, formulários avulsos e mensagens eletrônicas por uma plataforma única com autenticação individual segura, controle de acesso baseado em papéis (RBAC) aplicado no servidor, preservação histórica de versões de questionários, consolidação automática de resultados com trava de <em>k-anonimato</em> configurável (mínimo padrão de 3 respondentes para exibição de médias e comentários de pares) e trilha de auditoria em estrita observância à <strong>Lei Geral de Proteção de Dados Pessoais — LGPD (Lei nº 13.709/2018)</strong> (BRASIL, 2018) e ao modelo de qualidade de produto de software <strong>ISO/IEC 25010</strong> (ISO/IEC 25010, 2011).</p>
+
+  <h4>1.3 Estrutura do documento</h4>
+  <p>O documento está estruturado nas seguintes seções obrigatórias, seguidas pelas referências bibliográficas e apêndices de verificação e controle:</p>
+  <ul>
+    <li><strong>Seção 1 — Introdução:</strong> apresenta a visão geral do documento (1.1), o objetivo do sistema de feedback e gestão de competências (1.2) e a organização estrutural do texto (1.3).</li>
+    <li><strong>Seção 2 — Identificação dos Stakeholders e suas Preocupações:</strong> cataloga todos os stakeholders internos, externos, técnicos e organizacionais (2.1), detalha suas preocupações arquiteturais (<em>concerns</em>) em relação ao sistema (2.2) e estabelece a matriz de rastreabilidade relacionando stakeholders, preocupações e requisitos (2.3) (ISO/IEC/IEEE 12207, 2026).</li>
+    <li><strong>Seção 3 — Requisitos Não Funcionais:</strong> especifica os requisitos não funcionais classificados segundo todas as características do modelo de qualidade da norma <strong>ISO/IEC 25010</strong> (3.1) e apresenta o racional arquitetural que justifica os mecanismos adotados para satisfazê-los (3.2) (ISO/IEC 25010, 2011).</li>
+    <li><strong>Seção 4 — Explicação Detalhada do Ambiente Operacional Web:</strong> descreve o funcionamento completo da infraestrutura Web (browser, servidor web, servidor de aplicação e SGBD), estrutura do protocolo HTTP/HTTPS, ciclo de vida de uma requisição desde a resolução DNS até a renderização no cliente, mecanismos de sessão/estado (Cookies <code>HttpOnly</code> e tokens JWT) e as formas de invocação e resultados gerados em cada etapa para autenticação e feedback (FIELDING et al., 2014).</li>
+    <li><strong>Seção 5 — Projeto da Arquitetura e Desenho Detalhado de Componentes:</strong> apresenta todos os modelos estruturais, comportamentais, de dados e de interface organizados nos quatro níveis do Modelo C4 adaptado (5.1 Nível 1: Contexto — <code>DImp</code>, <code>DPN</code>, <code>DCdu</code>; 5.2 Nível 2: Containers e Cenários — <code>DPac</code>, Descrições Larman Cap. 6, <code>PIhc</code> e <code>DTE</code>; 5.3 Nível 3: Componentes e Comportamentos — <code>DCmp</code>, <code>ECBD/DCD/DDC</code> e <code>DSeq</code> de componentes; 5.4 Nível 4: Código — <code>EOBD</code>, <code>DCla</code>, <code>DSeq</code> de classes e Contratos de Operação conforme Larman Cap. 11) (LARMAN, 2007).</li>
+    <li><strong>Seção 6 — Quadro-Resumo e Rastreabilidade Arquitetural Consolidada:</strong> sintetiza o mapeamento completo entre requisitos, casos de uso, pacotes, componentes, classes, tabelas, telas e contratos.</li>
+    <li><strong>Seção 7 — Tabela de Autoria e Revisão Individual:</strong> evidencia a contribuição individual equilibrada entre os cinco membros da equipe como autores e revisores de cada artefato.</li>
+    <li><strong>Seção 8 — Referências Bibliográficas (incluindo Citação Formal de IA):</strong> lista todas as fontes normativas, acadêmicas e ferramentas de Inteligência Artificial citadas ao longo do texto.</li>
+    <li><strong>Apêndices:</strong> Apêndice I (Especificação dos Prompts submetidos à IA), Apêndice II (Verificação de Consistência e Corretude da Modelagem) e Apêndice III (Registros de Reuniões, Comunicações da Equipe e Gerência de Configuração).</li>
+  </ul>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SEÇÃO 2 — IDENTIFICAÇÃO DOS STAKEHOLDERS E SUAS PREOCUPAÇÕES          -->
+<!-- ===================================================================== -->
+<section class="doc-page" id="parte3-secao2">
+  <div class="marco-badge">Parte III — Seção 2: Perspectivas dos Stakeholders</div>
+  <h2 class="doc-title">2. Identificação dos Stakeholders e suas Preocupações</h2>
+
+  <div class="meta-tag" style="background:#eff6ff; border-left:4px solid #2563eb; padding:5px 10px; font-size:8pt; margin-bottom:8px;">
+    <strong>Identificador do Item:</strong> <code>SEC-02</code> &nbsp;|&nbsp;
+    <strong>Título:</strong> Catálogo de Stakeholders, Preocupações e Matriz de Rastreabilidade &nbsp;|&nbsp;
+    <strong>Perspectiva Única:</strong> Estrutura &nbsp;|&nbsp;
+    <strong>Foco Exclusivo:</strong> Análise (Domínio do Problema — Que Software Construir) &nbsp;|&nbsp;
+    <strong>Propósito:</strong> Identificar todas as partes interessadas, suas preocupações (<em>concerns</em>) e o rastreamento com requisitos funcionais, não funcionais e casos de uso &nbsp;|&nbsp;
+    <strong>Público-Alvo:</strong> Adquirentes (<code>STK-06</code>), Analistas de Negócio, DPO (<code>STK-04</code>) e Arquitetos (<code>STK-08</code>) &nbsp;|&nbsp;
+    <strong>Acrônimos Definidos:</strong> STK (Stakeholder), CON (Architectural Concern / Preocupação), RF (Requisito Funcional), RNF (Requisito Não Funcional), DHO (Desenvolvimento Humano e Organizacional), DPO (Data Protection Officer / Encarregado LGPD) &nbsp;|&nbsp;
+    <strong>Referências:</strong> (ISO/IEC/IEEE 12207, 2026; ISO/IEC 25010, 2011; BRASIL, 2018)
+  </div>
+
+  <h3>2.1 Usuários, operadores, adquirentes, proprietários, fornecedores, desenvolvedores e demais partes interessadas</h3>
+  <p>Conforme preconiza a norma <strong>ISO/IEC/IEEE 12207:2026</strong> (ISO/IEC/IEEE 12207, 2026), a arquitetura de um sistema Web corporativo deve responder não apenas aos atores que interagem diretamente com a interface gráfica, mas a todas as partes interessadas que exercem influência sobre sua aquisição, operação, conformidade legal, desenvolvimento, evolução e sustentação. A Tabela 2.1 identifica e classifica todos os stakeholders do Sistema de Gestão de Competências e Feedback.</p>
+
+  <table>
+    <caption><strong>Tabela 2.1 — Identificação e classificação das partes interessadas (Stakeholders) do sistema.</strong> Fonte: elaborada pelos autores com base nas entrevistas E1/E2, questionários Q1/Q2 e ISO/IEC/IEEE 12207:2026.</caption>
+    <thead>
+      <tr>
+        <th style="width:9%;">ID</th>
+        <th style="width:18%;">Categoria (ISO 12207)</th>
+        <th style="width:22%;">Stakeholder / Papel</th>
+        <th style="width:51%;">Descrição e Papel no Ecossistema do Sistema</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>STK-01</code></td>
+        <td>Usuário Final (Operacional)</td>
+        <td><strong>Colaborador (Avaliado e Avaliador de Par)</strong></td>
+        <td>Profissional da organização (administrativo ou operacional/plantão) que realiza login, responde autoavaliações e avaliações 360º de colegas de forma anônima, participa de reuniões 1:1 com seu líder e cria/atualiza o progresso das ações do seu Plano de Desenvolvimento Individual (PDI).</td>
+      </tr>
+      <tr>
+        <td><code>STK-02</code></td>
+        <td>Usuário Final (Tático)</td>
+        <td><strong>Gestor de Equipe (Líder Direto)</strong></td>
+        <td>Líder hierárquico responsável por propor competências técnicas da sua área, aprovar indicações de avaliadores pares, avaliar seus liderados diretos, conduzir e registrar reuniões 1:1 periódicas, vincular encaminhamentos ao PDI e acompanhar a matriz de competências da equipe.</td>
+      </tr>
+      <tr>
+        <td><code>STK-03</code></td>
+        <td>Usuário Final (Especialista / Gestor do Processo)</td>
+        <td><strong>Profissional de RH / DHO</strong></td>
+        <td>Analista ou coordenador de Recursos Humanos / Desenvolvimento Humano e Organizacional que administra o catálogo de competências, aprova e publica modelos versionados de questionários, configura/abre/encerra ciclos de avaliação, monitora pendências por setor e emite relatórios consolidados.</td>
+      </tr>
+      <tr>
+        <td><code>STK-04</code></td>
+        <td>Usuário / Operador de Governança</td>
+        <td><strong>Encarregado de Dados (DPO) e Auditoria Interna</strong></td>
+        <td>Responsável por supervisionar a conformidade com a LGPD (Lei nº 13.709/2018), atender solicitações de titulares (acesso, retificação, retenção/eliminação), auditar trilhas de operações críticas sem quebrar o sigilo das respostas anônimas e configurar prazos legais de guarda.</td>
+      </tr>
+      <tr>
+        <td><code>STK-05</code></td>
+        <td>Operador do Sistema</td>
+        <td><strong>Administrador de TI / Operador de Infraestrutura (DevOps/SysAdmin)</strong></td>
+        <td>Equipe técnica responsável pelo provisionamento dos servidores Web e de Aplicação, administração do SGBD PostgreSQL, gerenciamento de certificados TLS, execução de rotinas de backup/restauração, monitoramento de disponibilidade e administração de contas e perfis básicos.</td>
+      </tr>
+      <tr>
+        <td><code>STK-06</code></td>
+        <td>Adquirente e Proprietário</td>
+        <td><strong>Diretoria Executiva / Patrocinador Corporativo</strong></td>
+        <td>Alta administração da organização que financia, adquire e detém a propriedade intelectual/operacional da instância implantada, consumindo exclusivamente indicadores agregados de desempenho e evolução organizacional (sem acesso a notas individuais ou anotações privadas de 1:1).</td>
+      </tr>
+      <tr>
+        <td><code>STK-07</code></td>
+        <td>Fornecedor Externo</td>
+        <td><strong>Provedores de Infraestrutura em Nuvem e Serviços (Cloud / SMTP / IdP)</strong></td>
+        <td>Fornecedores de hospedagem computacional, banco de dados gerenciado, certificados digitais (CA/TLS) e adaptadores externos opcionais de correio eletrônico (SMTP) e calendário corporativo (Microsoft Teams/Outlook, Google Calendar).</td>
+      </tr>
+      <tr>
+        <td><code>STK-08</code></td>
+        <td>Desenvolvedor e Mantenedor</td>
+        <td><strong>Equipe de Arquitetura, Desenvolvimento e QA de Software</strong></td>
+        <td>Engenheiros de software, arquitetos e analistas de qualidade responsáveis por projetar, codificar, testar automatizadamente, documentar e evoluir os componentes de Frontend, Backend e Persistência do sistema ao longo do seu ciclo de vida.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>2.2 Preocupações de cada stakeholder em relação ao sistema</h3>
+  <p>Cada grupo de stakeholders possui preocupações específicas (<em>architectural concerns</em>) que condicionam diretamente as decisões de arquitetura, particionamento em camadas, segurança e modelagem de dados (ISO/IEC/IEEE 12207, 2026; LARMAN, 2007):</p>
+  <ul>
+    <li><strong><code>STK-01</code> — Colaborador:</strong>
+      <ul>
+        <li><strong><code>CON-01</code> (Garantia de Anonimato Real no 360º):</strong> certeza técnica de que suas notas e comentários em avaliações de pares jamais revelarão sua identidade ao colega avaliado ou ao gestor, mesmo mediante aplicação de filtros ou quando houver poucos respondentes.</li>
+        <li><strong><code>CON-02</code> (Usabilidade, Acessibilidade e Responsividade Móvel):</strong> facilidade para responder questionários e atualizar o PDI rapidamente, inclusive pelo navegador do celular (viewport de 360 px) para equipes de plantão ou operação que não utilizam computador dedicado.</li>
+        <li><strong><code>CON-03</code> (Transparência e Direitos sobre Dados Pessoais):</strong> acesso claro ao histórico de suas próprias avaliações, feedbacks, registros de 1:1 e PDI, além de canal para exercer direitos de titular previstos nos arts. 18 e 20 da LGPD (BRASIL, 2018).</li>
+      </ul>
+    </li>
+    <li><strong><code>STK-02</code> — Gestor de Equipe:</strong>
+      <ul>
+        <li><strong><code>CON-04</code> (Redução de Retrabalho e Continuidade entre Ciclos):</strong> eliminação da consolidação manual em planilhas, reaproveitamento de estruturas de ciclos anteriores (sem copiar notas antigas) e integração direta entre o que foi acordado na reunião 1:1 e as ações do PDI do liderado.</li>
+        <li><strong><code>CON-05</code> (Visão Analítica de Lacunas de Competências):</strong> capacidade de visualizar comparativos (autoavaliação × gestor), evolução histórica entre ciclos e matriz de habilidades da equipe para planejar treinamentos antes do fechamento de novos ciclos.</li>
+      </ul>
+    </li>
+    <li><strong><code>STK-03</code> — Profissional de RH / DHO:</strong>
+      <ul>
+        <li><strong><code>CON-06</code> (Flexibilidade e Governança de Questionários e Ciclos):</strong> autonomia para parametrizar questionários por cargo, área e senioridade, aprovar propostas de gestores, versionar instrumentos sem corromper ciclos passados e controlar o ciclo de vida (configurado → aberto → encerrado com bloqueio de notas).</li>
+        <li><strong><code>CON-07</code> (Monitoramento Operacional sem Violação de Sigilo):</strong> visibilidade em tempo real das tarefas pendentes e atrasadas por setor para cobrança tempestiva de gestores, sem exposição indevida de notas individuais em painéis de acompanhamento.</li>
+      </ul>
+    </li>
+    <li><strong><code>STK-04</code> — Encarregado de Dados (DPO) e Auditoria:</strong>
+      <ul>
+        <li><strong><code>CON-08</code> (Conformidade Legal LGPD, Retenção e Rastreabilidade):</strong> aplicação rigorosa do princípio da finalidade e necessidade (RBAC no servidor), existência de trilha de auditoria imutável (<em>append-only</em>) com hash de integridade para operações críticas e execução de políticas configuráveis de retenção e descarte seguro.</li>
+      </ul>
+    </li>
+    <li><strong><code>STK-05</code> — Administrador de TI / Operador:</strong>
+      <ul>
+        <li><strong><code>CON-09</code> (Segurança Operacional, Disponibilidade e Recuperabilidade):</strong> proteção de transporte via HTTPS/TLS, armazenamento seguro de credenciais com hash lento e sal (Argon2id/bcrypt), disponibilidade mensal &ge; 99,5% e procedimentos confiáveis de backup e restauração transacional.</li>
+      </ul>
+    </li>
+    <li><strong><code>STK-06</code> — Diretoria Executiva / Adquirente:</strong>
+      <ul>
+        <li><strong><code>CON-10</code> (Confiabilidade de Indicadores Estratégicos e Isolamento de Dados):</strong> obtenção de métricas agregadas fidedignas de conclusão e evolução de competências para tomada de decisão, respeitando o bloqueio arquitetural de acesso a avaliações e PDIs individuais.</li>
+      </ul>
+    </li>
+    <li><strong><code>STK-07</code> — Fornecedores Externos:</strong>
+      <ul>
+        <li><strong><code>CON-11</code> (Padronização de Protocolos e Desacoplamento de Integrações):</strong> comunicação via protocolos abertos (HTTPS/REST/JSON, JDBC/SQL, SMTP) e tolerância a falhas para que eventual indisponibilidade de calendário ou e-mail externo não interrompa o núcleo do sistema.</li>
+      </ul>
+    </li>
+    <li><strong><code>STK-08</code> — Equipe de Desenvolvimento e Manutenção:</strong>
+      <ul>
+        <li><strong><code>CON-12</code> (Modularidade, Manutenibilidade e Testabilidade da Arquitetura):</strong> separação clara de responsabilidades em camadas (Apresentação, API REST, Negócio/Domínio e Persistência/DAO), contratos de operação bem definidos e cobertura por testes automatizados.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>2.3 Matriz de rastreabilidade entre stakeholders, preocupações e requisitos</h3>
+  <p>A Tabela 2.2 estabelece a rastreabilidade bidirecional exigida entre cada stakeholder identificado na Seção 2.1, suas preocupações detalhadas na Seção 2.2, os requisitos funcionais (<code>RF</code>) e não funcionais (<code>RNF</code>) da especificação IEEE 830 e os casos de uso essenciais modelados na arquitetura.</p>
+
+  <table class="matrix-table">
+    <caption><strong>Tabela 2.2 — Matriz de Rastreabilidade: Stakeholders × Preocupações × Requisitos (RF/RNF) × Casos de Uso.</strong> Fonte: elaborada pelos autores.</caption>
+    <thead>
+      <tr>
+        <th style="width:8%;">Stakeholder</th>
+        <th style="width:10%;">ID Preocupação</th>
+        <th style="width:26%;">Síntese da Preocupação (<em>Concern</em>)</th>
+        <th style="width:30%;">Requisitos Funcionais Associados (RF)</th>
+        <th style="width:16%;">Requisitos Não Funcionais (RNF)</th>
+        <th style="width:10%;">Casos de Uso Nucleares</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>STK-01</code> Colaborador</td>
+        <td><code>CON-01</code></td>
+        <td>Anonimato real na avaliação 360º entre pares e proteção contra reidentificação</td>
+        <td><code>RF-015</code>, <code>RF-018</code>, <code>RF-019</code>, <code>RF-044</code></td>
+        <td><code>RNF-003</code>, <code>RNF-004</code>, <code>RNF-005</code></td>
+        <td><code>UC07</code></td>
+      </tr>
+      <tr>
+        <td><code>STK-01</code> Colaborador</td>
+        <td><code>CON-02</code></td>
+        <td>Usabilidade, acessibilidade WCAG 2.2 AA e uso móvel sem rolagem horizontal (360 px)</td>
+        <td><code>RF-013</code>, <code>RF-015</code>, <code>RF-028</code>, <code>RF-029</code>, <code>RF-030</code>, <code>RF-037</code></td>
+        <td><code>RNF-007</code>, <code>RNF-008</code>, <code>RNF-009</code>, <code>RNF-012</code></td>
+        <td><code>UC07</code>, <code>UC15</code></td>
+      </tr>
+      <tr>
+        <td><code>STK-01</code> Colaborador</td>
+        <td><code>CON-03</code></td>
+        <td>Acesso ao próprio histórico/PDI e exercício de direitos do titular (LGPD)</td>
+        <td><code>RF-002</code>, <code>RF-023</code>, <code>RF-025</code>, <code>RF-030</code>, <code>RF-040</code>, <code>RF-041</code>, <code>RF-042</code></td>
+        <td><code>RNF-001</code>, <code>RNF-002</code>, <code>RNF-004</code></td>
+        <td><code>UC14</code>, <code>UC15</code></td>
+      </tr>
+      <tr>
+        <td><code>STK-02</code> Gestor</td>
+        <td><code>CON-04</code></td>
+        <td>Consolidação automática, reaproveitamento de ciclo e vínculo 1:1 → avaliação → PDI</td>
+        <td><code>RF-014</code>, <code>RF-021</code>, <code>RF-024</code>, <code>RF-025</code>, <code>RF-026</code>, <code>RF-027</code>, <code>RF-028</code></td>
+        <td><code>RNF-006</code>, <code>RNF-010</code>, <code>RNF-012</code></td>
+        <td><code>UC04</code>, <code>UC14</code>, <code>UC15</code></td>
+      </tr>
+      <tr>
+        <td><code>STK-02</code> Gestor</td>
+        <td><code>CON-05</code></td>
+        <td>Proposição técnica de competências e análise visual (radar, evolução, matriz da equipe)</td>
+        <td><code>RF-007</code>, <code>RF-010</code>, <code>RF-016</code>, <code>RF-032</code>, <code>RF-033</code>, <code>RF-034</code></td>
+        <td><code>RNF-003</code>, <code>RNF-010</code></td>
+        <td><code>UC03</code>, <code>UC14</code></td>
+      </tr>
+      <tr>
+        <td><code>STK-03</code> RH / DHO</td>
+        <td><code>CON-06</code></td>
+        <td>Parametrização por perfil, aprovação/versionamento de questionários e gestão de ciclos</td>
+        <td><code>RF-007</code>, <code>RF-008</code>, <code>RF-009</code>, <code>RF-010</code>, <code>RF-011</code>, <code>RF-012</code>, <code>RF-022</code></td>
+        <td><code>RNF-003</code>, <code>RNF-006</code>, <code>RNF-012</code></td>
+        <td><code>UC03</code>, <code>UC04</code></td>
+      </tr>
+      <tr>
+        <td><code>STK-03</code> RH / DHO</td>
+        <td><code>CON-07</code></td>
+        <td>Acompanhamento de etapas e painel de pendências por setor sem exposição de notas</td>
+        <td><code>RF-018</code>, <code>RF-019</code>, <code>RF-020</code>, <code>RF-035</code>, <code>RF-036</code>, <code>RF-037</code></td>
+        <td><code>RNF-003</code>, <code>RNF-004</code>, <code>RNF-010</code></td>
+        <td><code>UC04</code></td>
+      </tr>
+      <tr>
+        <td><code>STK-04</code> DPO / Auditoria</td>
+        <td><code>CON-08</code></td>
+        <td>Conformidade LGPD, controle de dados sensíveis, trilha de auditoria e retenção</td>
+        <td><code>RF-003</code>, <code>RF-006</code>, <code>RF-040</code> a <code>RF-049</code></td>
+        <td><code>RNF-003</code>, <code>RNF-004</code>, <code>RNF-005</code>, <code>RNF-006</code>, <code>RNF-013</code></td>
+        <td><code>UC03</code>, <code>UC04</code>, <code>UC07</code></td>
+      </tr>
+      <tr>
+        <td><code>STK-05</code> Admin TI / Operador</td>
+        <td><code>CON-09</code></td>
+        <td>Segurança de transporte/credenciais, administração de contas, disponibilidade e backup</td>
+        <td><code>RF-001</code>, <code>RF-002</code>, <code>RF-003</code>, <code>RF-004</code>, <code>RF-005</code></td>
+        <td><code>RNF-001</code>, <code>RNF-002</code>, <code>RNF-011</code>, <code>RNF-015</code>, <code>RNF-016</code></td>
+        <td>Transversal (Autenticação)</td>
+      </tr>
+      <tr>
+        <td><code>STK-06</code> Diretoria / Adquirente</td>
+        <td><code>CON-10</code></td>
+        <td>Indicadores estratégicos agregados com bloqueio estrito de acesso a dados individuais</td>
+        <td><code>RF-003</code>, <code>RF-035</code>, <code>RF-039</code>, <code>RF-044</code></td>
+        <td><code>RNF-003</code>, <code>RNF-004</code>, <code>RNF-005</code></td>
+        <td><code>UC04</code>, <code>UC07</code></td>
+      </tr>
+      <tr>
+        <td><code>STK-07</code> Fornecedores</td>
+        <td><code>CON-11</code></td>
+        <td>Integração desacoplada e resiliente com canais externos de notificação, tarefas e agenda</td>
+        <td><code>RF-017</code>, <code>RF-038</code>, <code>RF-050</code>, <code>RF-051</code></td>
+        <td><code>RNF-001</code>, <code>RNF-009</code>, <code>RNF-014</code></td>
+        <td><code>UC14</code>, <code>UC15</code></td>
+      </tr>
+      <tr>
+        <td><code>STK-08</code> Desenvolvedores</td>
+        <td><code>CON-12</code></td>
+        <td>Arquitetura modular em camadas, separação de componentes e testes automatizados</td>
+        <td>Suporte estrutural a <code>RF-001</code> a <code>RF-051</code></td>
+        <td><code>RNF-006</code>, <code>RNF-009</code>, <code>RNF-014</code>, <code>RNF-015</code></td>
+        <td><code>UC03</code>, <code>UC04</code>, <code>UC07</code>, <code>UC14</code>, <code>UC15</code></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SEÇÃO 3 — REQUISITOS NÃO FUNCIONAIS (ISO/IEC 25010) E RACIONAL        -->
+<!-- ===================================================================== -->
+<section class="doc-page" id="parte3-secao3">
+  <div class="marco-badge">Parte III — Seção 3: Requisitos Não Funcionais e Mecanismos Arquiteturais</div>
+  <h2 class="doc-title">3. Requisitos Não Funcionais e como são Atendidos</h2>
+
+  <div class="meta-tag" style="background:#eff6ff; border-left:4px solid #2563eb; padding:5px 10px; font-size:8pt; margin-bottom:8px;">
+    <strong>Identificador do Item:</strong> <code>SEC-03</code> (Subitens <code>SEC-03.1</code> e <code>SEC-03.2</code>) &nbsp;|&nbsp;
+    <strong>Título:</strong> Especificação de RNFs segundo a ISO/IEC 25010 e Racional Arquitetural &nbsp;|&nbsp;
+    <strong>Perspectiva Única:</strong> Estrutura &nbsp;|&nbsp;
+    <strong>Foco Exclusivo:</strong> Projeto (Atributos de Qualidade e Mecanismos Arquiteturais da Solução) &nbsp;|&nbsp;
+    <strong>Propósito:</strong> Classificar os requisitos não funcionais nas 9 características da ISO/IEC 25010 e justificar tecnicamente os mecanismos adotados na solução &nbsp;|&nbsp;
+    <strong>Público-Alvo:</strong> Arquitetos, Desenvolvedores, QA (<code>STK-08</code>), Operadores (<code>STK-05</code>) e DPO (<code>STK-04</code>) &nbsp;|&nbsp;
+    <strong>Acrônimos Definidos:</strong> TLS (Transport Layer Security), JWT (JSON Web Token), WCAG (Web Content Accessibility Guidelines), ACID (Atomicidade, Consistência, Isolamento e Durabilidade), DTO (Data Transfer Object), DAO (Data Access Object) &nbsp;|&nbsp;
+    <strong>Referências:</strong> (ISO/IEC 25010, 2011; BRASIL, 2018; LARMAN, 2007)
+  </div>
+
+  <h3>3.1 Descrição dos requisitos não funcionais utilizando as características da ISO/IEC 25010</h3>
+  <p>A norma <strong>ISO/IEC 25010</strong> define o modelo de qualidade de produto de software em oito características de qualidade do produto e inclui a característica de segurança de uso/proteção contra danos (<em>Freedom from Risk / Safety</em>) no modelo de qualidade em uso (ISO/IEC 25010, 2011). A Tabela 3.1 organiza integralmente os requisitos não funcionais do sistema (<code>RNF-001</code> a <code>RNF-016</code>), complementados pelas restrições de adequação funcional, portabilidade e <em>safety</em> do domínio de gestão de competências, sob todas as nove categorias exigidas.</p>
+
+  <table class="matrix-table">
+    <caption><strong>Tabela 3.1 — Classificação dos Requisitos Não Funcionais segundo as características e subcaracterísticas da ISO/IEC 25010.</strong> Fonte: elaborada pelos autores com base na ISO/IEC 25010 (2011) e na Especificação IEEE 830 do projeto.</caption>
+    <thead>
+      <tr>
+        <th style="width:15%;">Característica ISO/IEC 25010</th>
+        <th style="width:14%;">Subcaracterística</th>
+        <th style="width:9%;">ID RNF</th>
+        <th style="width:38%;">Descrição e Meta Verificável do Requisito</th>
+        <th style="width:24%;">Métrica / Critério de Verificação</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Adequação Funcional</strong> (<em>Functional Suitability</em>)</td>
+        <td>Completude, Corretude e Apropriação Funcional</td>
+        <td><code>RNF-006</code> (c/c <code>RF-021</code>, <code>RF-011</code>)</td>
+        <td>Garantir exatidão matemática na consolidação ponderada das notas de múltiplas fontes (autoavaliação, gestor, pares) e preservação imutável da versão do questionário aplicada em cada ciclo encerrado.</td>
+        <td>100% de precisão no cálculo consolidado em bateria de testes; versão histórica de questionário inalterada após novas publicações.</td>
+      </tr>
+      <tr>
+        <td><strong>2. Eficiência de Desempenho</strong> (<em>Performance Efficiency</em>)</td>
+        <td>Comportamento em relação ao tempo e Utilização de recursos / Capacidade</td>
+        <td><code>RNF-010</code><br><code>RNF-015</code></td>
+        <td><strong>RNF-010 (Desempenho):</strong> 95% das consultas e submissões comuns (listagem de pendências, envio de avaliação, abertura de PDI) devem responder em até 3 segundos sob carga nominal.<br><strong>RNF-015 (Escalabilidade):</strong> Suportar crescimento horizontal da base de colaboradores e picos de encerramento de ciclo sem degradação de integridade.</td>
+        <td>Percentil P<sub>95</sub> &le; 3,0 s em testes de carga; arquitetura <em>stateless</em> na camada de aplicação permitindo múltiplas instâncias.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Compatibilidade</strong> (<em>Compatibility</em>)</td>
+        <td>Coexistência e Interoperabilidade</td>
+        <td><code>RNF-009</code></td>
+        <td><strong>RNF-009 (Compatibilidade de Navegadores e Protocolos):</strong> Operar de forma consistente nas versões atuais de Google Chrome, Microsoft Edge, Mozilla Firefox e navegadores móveis (Safari iOS / Chrome Android), interoperando com conectores externos via API REST/JSON.</td>
+        <td>100% dos fluxos nucleares (<code>UC03</code>, <code>UC04</code>, <code>UC07</code>, <code>UC14</code>, <code>UC15</code>) aprovados na matriz de navegadores desktop e mobile.</td>
+      </tr>
+      <tr>
+        <td><strong>4. Usabilidade</strong> (<em>Usability</em>)</td>
+        <td>Acessibilidade, Operabilidade e Proteção contra erro do usuário</td>
+        <td><code>RNF-007</code><br><code>RNF-008</code><br><code>RNF-012</code></td>
+        <td><strong>RNF-007 (Acessibilidade):</strong> Conformidade com diretrizes WCAG 2.2 nível AA (contraste mínimo 4.5:1, navegação por teclado, rótulos ARIA).<br><strong>RNF-008 (Responsividade Móvel):</strong> Execução completa das tarefas do colaborador em viewport de 360 px sem rolagem horizontal.<br><strong>RNF-012 (Operabilidade):</strong> Pelo menos 90% dos usuários de teste concluem tarefas essenciais sem auxílio externo e sem redigitação entre ciclos.</td>
+        <td>Checklist WCAG 2.2 AA aprovado; ausência de <code>overflow-x</code> em 360 px; taxa de conclusão em teste de usabilidade &ge; 90%.</td>
+      </tr>
+      <tr>
+        <td><strong>5. Confiabilidade</strong> (<em>Reliability</em>)</td>
+        <td>Disponibilidade, Tolerância a falhas e Recuperabilidade</td>
+        <td><code>RNF-011</code><br><code>RNF-016</code></td>
+        <td><strong>RNF-011 (Disponibilidade):</strong> Disponibilidade operacional mensal &ge; 99,5%, excluídas janelas de manutenção programada.<br><strong>RNF-016 (Recuperação):</strong> Rotinas automatizadas de backup transacional e restauração íntegra do banco de dados, isolando falhas de serviços externos opcionais (SMTP/Calendário).</td>
+        <td><em>Uptime</em> mensal &ge; 99,5%; restauração de dump transacional validada sem perda de vínculos referenciais.</td>
+      </tr>
+      <tr>
+        <td><strong>6. Segurança</strong> (<em>Security</em>)</td>
+        <td>Confidencialidade, Integridade, Não repúdio, Responsabilização e Autenticidade</td>
+        <td><code>RNF-001</code><br><code>RNF-002</code><br><code>RNF-003</code><br><code>RNF-004</code><br><code>RNF-005</code><br><code>RNF-006</code><br><code>RNF-013</code></td>
+        <td><strong>RNF-001:</strong> Tráfego autenticado exclusivamente sob HTTPS/TLS 1.2+.<br><strong>RNF-002:</strong> Senhas armazenadas com hash criptográfico adaptativo e sal (Argon2id/bcrypt).<br><strong>RNF-003:</strong> Autorização RBAC validada no servidor em toda requisição.<br><strong>RNF-004:</strong> Tratamento restrito à finalidade e base legal (LGPD).<br><strong>RNF-005:</strong> Anonimato 360º com supressão de autoria e limiar mínimo <em>k</em> &ge; 3.<br><strong>RNF-006:</strong> Trilha de auditoria imutável com hash SHA-256.<br><strong>RNF-013:</strong> Retenção e descarte conforme política legal.</td>
+        <td>Rejeição HTTP 401/403 para acessos não autorizados; zero exposição de <code>idAvaliador</code> em payloads de avaliação de pares; bloqueio de exibição se <em>n</em> &lt; <em>k</em>.</td>
+      </tr>
+      <tr>
+        <td><strong>7. Manutenibilidade</strong> (<em>Maintainability</em>)</td>
+        <td>Modularidade, Modificabilidade, Analisabilidade e Testabilidade</td>
+        <td><code>RNF-014</code></td>
+        <td><strong>RNF-014 (Manutenibilidade e Testabilidade):</strong> Arquitetura particionada em pacotes e componentes independentes (Frontend UI/Boundary e Backend API/Domain/Persistence) com baixo acoplamento, alta coesão e suíte de testes automatizados para regras críticas.</td>
+        <td>Separação estrita entre controladores REST, serviços de domínio e DAOs; cobertura automatizada dos fluxos de RBAC, 360º e PDI.</td>
+      </tr>
+      <tr>
+        <td><strong>8. Portabilidade</strong> (<em>Portability</em>)</td>
+        <td>Adaptabilidade e Facilidade de Instalação</td>
+        <td><code>RNF-008</code><br><code>RNF-009</code><br><code>RNF-015</code></td>
+        <td>Execução multiplataforma no lado cliente via padrões Web abertos (HTML5/CSS3/ES6 sem plugins nativos) e empacotamento do servidor de aplicação e banco de dados em containers padronizados (Docker / Linux / Windows Server) via conexão JDBC/ORM padrão.</td>
+        <td>Implantação reproduzível em qualquer ambiente compatível com container OCI e PostgreSQL 16+ sem alteração de código-fonte.</td>
+      </tr>
+      <tr>
+        <td><strong>9. Segurança de Uso / Proteção contra Riscos</strong> (<em>Safety / Freedom from Risk</em>)</td>
+        <td>Mitigação de Riscos Psicossociais, Organizacionais e Jurídicos</td>
+        <td><code>RNF-004</code><br><code>RNF-005</code><br>(c/c <code>RF-031</code>, <code>RF-047</code>, NR-1)</td>
+        <td>Prevenir danos psicossociais, assédio moral, retaliação hierárquica e discriminação no ambiente de trabalho (NR-1 e Lei nº 9.029/1995): proibição arquitetural de rankings comparativos entre colaboradores, vedação de decisões punitivas unicamente automatizadas e proteção absoluta do avaliador de par contra retaliação.</td>
+        <td>Ausência total de endpoints ou telas de ranking punitivo; desacoplamento criptográfico/lógico da identidade do avaliador 360º nos relatórios gerenciais.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 Racional para justificar os mecanismos arquiteturais adotados para atendimento dos requisitos</h3>
+  <p>A escolha de cada mecanismo arquitetural do sistema decorre diretamente das forças impostas pelos requisitos não funcionais da Tabela 3.1. A Tabela 3.2 explicita o racional técnico que conecta cada decisão de projeto aos requisitos atendidos e aos componentes onde o mecanismo é materializado (LARMAN, 2007; ISO/IEC 25010, 2011).</p>
+
+  <table class="matrix-table">
+    <caption><strong>Tabela 3.2 — Racional arquitetural e mecanismos de projeto adotados para satisfação dos Requisitos Não Funcionais.</strong> Fonte: elaborada pelos autores.</caption>
+    <thead>
+      <tr>
+        <th style="width:16%;">Mecanismo Arquitetural Adotado</th>
+        <th style="width:14%;">RNFs Atendidos</th>
+        <th style="width:44%;">Racional Técnico e Justificativa da Decisão Arquitetural</th>
+        <th style="width:26%;">Onde é Aplicado na Arquitetura</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Terminação TLS 1.2/1.3 e Hashing Adaptativo Argon2id</strong></td>
+        <td><code>RNF-001</code><br><code>RNF-002</code></td>
+        <td>O tráfego de credenciais, feedbacks e notas de desempenho envolve dados pessoais protegidos pela LGPD. A imposição de HTTPS com TLS 1.2+ evita interceptação (<em>man-in-the-middle</em>), enquanto o algoritmo <code>Argon2id</code> com sal aleatório por usuário resiste a ataques de força bruta por GPU/ASIC caso ocorra vazamento de disco.</td>
+        <td>Nó Servidor Web/Aplicação (<code>DImp-01</code>), <code>AuthService</code> e entidade <code>Usuario.senhaHash</code> (<code>DCla-03</code>, <code>EOBD-01</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>2. Autenticação Stateless via JWT em Cookie <code>HttpOnly</code> + Middleware RBAC no Servidor</strong></td>
+        <td><code>RNF-003</code><br><code>RNF-004</code><br><code>RNF-015</code></td>
+        <td>Controles visuais no Frontend podem ser contornados via chamadas HTTP diretas (ex.: <code>curl</code>). Por isso, um interceptador (<code>SecurityFilter / RequestValidator</code>) no Backend valida em cada requisição a assinatura do token JWT (armazenado em cookie <code>HttpOnly; Secure; SameSite=Strict</code> para mitigar XSS e CSRF), extrai o papel (<code>COLABORADOR</code>, <code>GESTOR</code>, <code>RH_DHO</code>) e valida o vínculo hierárquico (<code>gestor_id</code>) diretamente no banco antes de executar a regra de negócio.</td>
+        <td>Pacote <code>Backend :: Web_API</code> (<code>REST_Controllers</code>, <code>Request_Validators</code>) e <code>AuthService</code> (<code>DCmp-02</code>, <code>DCla-02</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>3. Motor de <em>k-Anonimato</em> (&ge; 3) e Separação Lógica entre Tarefa e Resposta 360º</strong></td>
+        <td><code>RNF-005</code><br><code>RNF-004</code><br><em>Safety</em></td>
+        <td>Para impedir retaliação e garantir anonimato real no <code>UC07</code>, o componente de negócio separa a verificação de conclusão da tarefa (quem já respondeu) da consulta aos valores das notas e comentários. O serviço <code>Avaliacao360Service</code> executa uma trava de agregação: se o total de respostas concluídas para um avaliado no ciclo for inferior ao limiar configurado (<em>n</em> &lt; <em>k</em>, onde <em>k</em> &ge; 3), o DTO retornado suprime médias e textos, devolvendo apenas o status <code>AGUARDANDO_LIMIAR_ANONIMATO</code>.</td>
+        <td>Componente <code>Domain_Services</code> (<code>Avaliacao360Service</code>), <code>AvaliacaoParDAO</code> e Contrato <code>CO-02</code> (<code>submeterAvaliacaoPar</code> / <code>consolidarResultados</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>4. Imutabilidade por Versionamento de Questionários e Bloqueio de Ciclo Encerrado</strong></td>
+        <td><code>RNF-006</code><br>Adequação Funcional</td>
+        <td>Se um questionário fosse editado <em>in-place</em> ou se notas pudessem ser alteradas após o fechamento do ciclo, o histórico jurídico e trabalhista seria corrompido. A arquitetura adota o padrão <em>Immutable Version Snapshot</em>: toda edição de questionário já utilizado gera uma nova linha/versão (<code>versao</code> incremental), e a transição do ciclo para <code>ENCERRADO</code> aciona uma trava de estado na entidade <code>CicloAvaliacao</code> que rejeita qualquer operação de escrita (<code>HTTP 409 Conflict</code>).</td>
+        <td>Entidades <code>Questionario</code> e <code>CicloAvaliacao</code> (<code>DCla-03</code>, <code>EOBD-01</code>) e Contrato <code>CO-01</code> (<code>encerrarCicloAvaliacao</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>5. Trilha de Auditoria <em>Append-Only</em> com Hash de Integridade SHA-256</strong></td>
+        <td><code>RNF-006</code><br><code>RNF-013</code></td>
+        <td>Para atender ao art. 37 da LGPD sem violar o anonimato do 360º, todas as operações administrativas e de acesso sensível gravam em transação atômica um registro na tabela <code>LogAuditoria</code> contendo solicitante, alvo, timestamp, tipo de operação e um <code>hashIntegridade</code> (SHA-256 do estado do registro), sem armazenar nos logs o conteúdo das respostas anônimas de pares.</td>
+        <td>Classe <code>LogAuditoria</code>, <code>AuditoriaDAO</code> (<code>DCla-03</code>, <code>DCla-04</code>) e Contratos <code>CO-01</code>, <code>CO-02</code> e <code>CO-03</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>6. Arquitetura em 4 Camadas com Padrão DAO, DTO e Transações ACID</strong></td>
+        <td><code>RNF-010</code><br><code>RNF-011</code><br><code>RNF-014</code><br><code>RNF-016</code></td>
+        <td>A divisão estrita entre <code>Frontend</code> (UI/Boundary) e <code>Backend</code> (<code>Web_API</code>, <code>Business_Logic</code>, <code>Persistence</code>) evita que objetos de domínio ou estruturas SQL vazem para a interface (uso obrigatório de <code>DTO_Mappers</code>). O SGBD relacional PostgreSQL com índices compostos e transações ACID garante tempos de resposta P<sub>95</sub> &le; 3 s e consistência referencial mesmo sob falhas concorrentes.</td>
+        <td>Diagrama de Implantação (<code>DImp-01</code>), Pacotes (<code>DPac-01</code>) e Componentes (<code>DCmp-01</code> a <code>DCmp-04</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>7. Interface Web Responsiva Mobile-First (WCAG 2.2 AA)</strong></td>
+        <td><code>RNF-007</code><br><code>RNF-008</code><br><code>RNF-009</code><br><code>RNF-012</code></td>
+        <td>O uso de HTML5 semântico, CSS Grid/Flexbox responsivo (<em>breakpoint</em> base em 360 px) e validação imediata em componentes de fronteira (<code>Boundary_Objects</code>) permite que colaboradores de plantão acessem o sistema pelo navegador do smartphone sem necessidade de instalar aplicativo nativo, garantindo portabilidade e acessibilidade.</td>
+        <td>Pacote <code>Frontend</code> (<code>UI_Components</code>, <code>Boundary_Objects</code>) e Protótipos <code>PIhc-01</code> a <code>PIhc-05</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SEÇÃO 4 — EXPLICAÇÃO DETALHADA DO AMBIENTE OPERACIONAL WEB            -->
+<!-- ===================================================================== -->
+<section class="doc-page" id="parte3-secao4">
+  <div class="marco-badge">Parte III — Seção 4: Ambiente Operacional e Processamento Web</div>
+  <h2 class="doc-title">4. Explicação Detalhada do Ambiente Operacional Web</h2>
+
+  <div class="meta-tag" style="background:#eff6ff; border-left:4px solid #2563eb; padding:5px 10px; font-size:8pt; margin-bottom:8px;">
+    <strong>Identificador do Item:</strong> <code>SEC-04</code> &nbsp;|&nbsp;
+    <strong>Título:</strong> Arquitetura do Ambiente Operacional e Ciclo de Processamento Web (Autenticação e Feedback) &nbsp;|&nbsp;
+    <strong>Perspectiva Única:</strong> Comportamento &nbsp;|&nbsp;
+    <strong>Foco Exclusivo:</strong> Projeto (Funcionamento do Ambiente Operacional da Solução Web) &nbsp;|&nbsp;
+    <strong>Propósito:</strong> Explicar detalhadamente o papel do Browser, Servidor Web, Servidor de Aplicação e SGBD, a sintaxe HTTP, o ciclo de vida da requisição, a manutenção de sessão/estado e as formas de invocação &nbsp;|&nbsp;
+    <strong>Público-Alvo:</strong> Operadores de Infraestrutura (<code>STK-05</code>) e Desenvolvedores Full-Stack (<code>STK-08</code>) &nbsp;|&nbsp;
+    <strong>Acrônimos Definidos:</strong> HTTP/HTTPS (Hypertext Transfer Protocol / Secure), DNS (Domain Name System), TCP (Transmission Control Protocol), DOM (Document Object Model), SGBD (Sistema Gerenciador de Banco de Dados), XSS (Cross-Site Scripting), CSRF (Cross-Site Request Forgery) &nbsp;|&nbsp;
+    <strong>Referências:</strong> (FIELDING et al., 2014; LARMAN, 2007; ISO/IEC 25010, 2011)
+  </div>
+
+  <h3>4.1 Papel do Browser, do Servidor Web, do Servidor de Aplicação e do SGBD</h3>
+  <p>A execução do <strong>Sistema de Gestão de Competências e Feedback</strong> ocorre em um ambiente operacional Web distribuído cliente-servidor em três camadas físicas de execução (<em>Three-Tier Web Architecture</em>), nas quais quatro softwares de apoio cooperam de maneira sincronizada para processar cada interação do usuário (FIELDING et al., 2014; LARMAN, 2007):</p>
+
+  <ol>
+    <li><strong>Cliente Web — Navegador (<em>Browser</em>: Chrome, Edge, Firefox ou Mobile Safari):</strong>
+      <ul>
+        <li>Atua como a camada de apresentação no dispositivo do usuário (computador corporativo do RH/Gestor ou smartphone do Colaborador em plantão).</li>
+        <li>Suas responsabilidades técnicas incluem: (i) interpretar documentos HTML5, folhas de estilo CSS3 e scripts JavaScript (ES6+); (ii) construir e atualizar a árvore DOM (<em>Document Object Model</em>) e a árvore de acessibilidade (WCAG 2.2 AA); (iii) capturar eventos de interação humana (cliques, preenchimento de notas de 1 a 5, submissão de formulários); (iv) executar validações sintáticas preliminares no cliente; (v) gerenciar o armazenamento seguro de cookies de sessão (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Strict</code>); e (vi) serializar os dados em payloads JSON e transmiti-los ao servidor via API <code>fetch()</code> / <code>XMLHttpRequest</code> sobre conexões HTTPS criptografadas.</li>
+      </ul>
+    </li>
+    <li><strong>Servidor Web / Proxy Reverso (ex.: Nginx / Apache HTTP Server):</strong>
+      <ul>
+        <li>Constitui o ponto único de entrada de rede (<em>edge gateway</em>) na porta TCP <code>443</code>.</li>
+        <li>Suas responsabilidades são: (i) realizar o <em>handshake</em> criptográfico e a terminação TLS 1.2/1.3 (<code>RNF-001</code>); (ii) servir diretamente arquivos estáticos do Frontend (bundles HTML, CSS, JavaScript, ícones SVG e fontes) com cabeçalhos de cache e compressão <code>gzip/brotli</code>; (iii) aplicar limites de taxa (<em>rate limiting</em> contra força bruta no endpoint <code>/api/v1/auth/login</code>) e cabeçalhos de segurança (<code>Strict-Transport-Security</code>, <code>Content-Security-Policy</code>); e (iv) encaminhar via proxy reverso as chamadas dinâmicas destinadas ao prefixo <code>/api/v1/*</code> para o Servidor de Aplicação.</li>
+      </ul>
+    </li>
+    <li><strong>Servidor de Aplicação (<em>Application Server / Runtime</em>):</strong>
+      <ul>
+        <li>Hospeda os pacotes do <code>Backend</code> (Camada de Apresentação/Web API, Camada de Lógica de Negócio/Domínio e Camada de Persistência/DAO).</li>
+        <li>Suas responsabilidades são: (i) desserializar as requisições HTTP/JSON recebidas do Servidor Web; (ii) autenticar a identidade do requisitante validando a assinatura criptográfica do token de sessão (JWT) e verificar suas permissões de perfil (RBAC: Colaborador, Gestor ou RH/DHO — <code>RNF-003</code>); (iii) executar as regras de negócio do domínio (como validação de vínculo hierárquico no <code>UC14</code>, trava de bloqueio de ciclo encerrado no <code>UC04</code> e verificação de limiar mínimo de 3 respostas anônimas no <code>UC07</code>); (iv) coordenar transações com o banco de dados por meio dos objetos DAO; e (v) produzir o Objeto de Transferência de Dados (DTO) serializado em JSON com o respectivo código de status HTTP.</li>
+      </ul>
+    </li>
+    <li><strong>Servidor Gerenciador de Banco de Dados Relacional (SGBD PostgreSQL):</strong>
+      <ul>
+        <li>Armazena de forma durável e isolada o Esquema Operacional de Banco de Dados (<code>EOBD-01</code>), comunicado exclusivamente com a Camada de Persistência do Servidor de Aplicação via protocolo binário sobre driver <code>JDBC/ODBC</code> na porta interna <code>5432</code>.</li>
+        <li>Garante as propriedades <strong>ACID</strong> (Atomicidade, Consistência, Isolamento e Durabilidade), integridade referencial por chaves estrangeiras (<code>FK</code>), restrições de unicidade (<code>UNIQUE</code>) e gravação atômica da trilha de auditoria (<code>LogAuditoria</code>).</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h3>4.2 Protocolo HTTP: Estrutura da Requisição e Resposta, Métodos, Cabeçalhos e Códigos de Status</h3>
+  <p>Toda a comunicação entre o Browser e o Servidor Web/Aplicação obedece à semântica do protocolo <strong>HTTP/1.1 e HTTP/2 sobre TLS (HTTPS)</strong>, especificado pela série RFC 7230–7235 / RFC 9110 (FIELDING et al., 2014). O HTTP é um protocolo de camada de aplicação baseado no modelo requisição-resposta e originalmente sem estado (<em>stateless</em>).</p>
+
+  <h4>4.2.1 Estrutura de uma Requisição HTTP e de uma Resposta HTTP no Sistema</h4>
+  <p>Uma mensagem de <strong>Requisição HTTP</strong> é composta por quatro partes: (1) <em>Request Line</em> (Método HTTP + URI do recurso + Versão do protocolo); (2) Cabeçalhos da requisição (<em>Request Headers</em>); (3) Linha em branco separadora (<code>CRLF</code>); e (4) Corpo opcional da mensagem (<em>Request Body</em>, utilizado em <code>POST</code>, <code>PUT</code> e <code>PATCH</code>). Já a <strong>Resposta HTTP</strong> contém: (1) <em>Status Line</em> (Versão do protocolo + Código numérico de status + Frase-razão); (2) Cabeçalhos da resposta (<em>Response Headers</em>); (3) Linha em branco (<code>CRLF</code>); e (4) Corpo da resposta (<em>Response Body</em> com o payload JSON ou documento HTML). A Figura 4.1 ilustra um par real de requisição e resposta do sistema para a submissão anônima de avaliação de par (<code>UC07</code>).</p>
+
+  <div style="display:flex; gap:10px; margin:8px 0;">
+    <div style="flex:1; background:#0f172a; color:#f8fafc; padding:10px; border-radius:6px; font-family:Consolas,monospace; font-size:7.6pt; line-height:1.38;">
+      <div style="color:#38bdf8; font-weight:700; margin-bottom:4px; border-bottom:1px solid #334155; padding-bottom:3px;">EXEMPLO DE REQUISIÇÃO HTTP (Request — UC07)</div>
+      POST /api/v1/ciclos/14/avaliacoes-pares HTTP/1.1<br>
+      Host: feedback.empresa.com.br<br>
+      User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0<br>
+      Accept: application/json<br>
+      Content-Type: application/json; charset=utf-8<br>
+      Cookie: sgc_session_jwt=eyJhbGciOiJIUzI1NiIs...<br>
+      X-Correlation-ID: 8f9c2b10-4a1d-4e9a-9c3b-112233445566<br>
+      Content-Length: 248<br>
+      <br>
+      {<br>
+      &nbsp;&nbsp;"idTarefaAvaliacao": 502,<br>
+      &nbsp;&nbsp;"idAvaliado": 108,<br>
+      &nbsp;&nbsp;"idVersaoQuestionario": 7,<br>
+      &nbsp;&nbsp;"respostas": [<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;{"idPergunta": 31, "idCompetencia": 4, "nota": 5, "comentario": "Excelente apoio técnico."}<br>
+      &nbsp;&nbsp;]<br>
+      }
+    </div>
+    <div style="flex:1; background:#0f172a; color:#f8fafc; padding:10px; border-radius:6px; font-family:Consolas,monospace; font-size:7.6pt; line-height:1.38;">
+      <div style="color:#4ade80; font-weight:700; margin-bottom:4px; border-bottom:1px solid #334155; padding-bottom:3px;">EXEMPLO DE RESPOSTA HTTP (Response — UC07)</div>
+      HTTP/1.1 201 Created<br>
+      Date: Thu, 03 Dec 2026 14:22:10 GMT<br>
+      Server: Nginx<br>
+      Content-Type: application/json; charset=utf-8<br>
+      Cache-Control: no-store, no-cache, must-revalidate<br>
+      Strict-Transport-Security: max-age=31536000; includeSubDomains<br>
+      X-Content-Type-Options: nosniff<br>
+      Content-Length: 214<br>
+      <br>
+      {<br>
+      &nbsp;&nbsp;"protocoloSubmissao": "SUB-2026-000502",<br>
+      &nbsp;&nbsp;"statusTarefa": "CONCLUIDA",<br>
+      &nbsp;&nbsp;"dataHoraSubmissao": "2026-12-03T14:22:10Z",<br>
+      &nbsp;&nbsp;"anonimatoProtegido": true,<br>
+      &nbsp;&nbsp;"mensagem": "Avaliação de par registrada com sucesso sob sigilo."<br>
+      }
+    </div>
+  </div>
+  <p style="font-size:8pt; color:#475569; text-align:center; margin-top:2px;"><strong>Figura 4.1 — Estrutura sintática detalhada de uma Requisição HTTP (<code>POST</code>) e sua respectiva Resposta HTTP (<code>201 Created</code>) no processamento do Caso de Uso <code>UC07</code>.</strong> Fonte: elaborada pelos autores.</p>
+
+  <h4>4.2.2 Métodos HTTP, Cabeçalhos e Códigos de Status Utilizados pela Aplicação</h4>
+  <p>A Tabela 4.1 resume os métodos HTTP, cabeçalhos essenciais e códigos de status padronizados na API REST do sistema (FIELDING et al., 2014).</p>
+
+  <table class="matrix-table">
+    <caption><strong>Tabela 4.1 — Semântica dos Métodos HTTP, Cabeçalhos e Códigos de Status aplicados na arquitetura do sistema.</strong> Fonte: elaborada pelos autores com base na RFC 9110 (FIELDING et al., 2014).</caption>
+    <thead>
+      <tr>
+        <th style="width:16%;">Elemento HTTP</th>
+        <th style="width:18%;">Código / Nome</th>
+        <th style="width:66%;">Papel Técnico e Aplicação Concreta no Sistema de Feedback e Competências</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="5"><strong>Métodos HTTP</strong> (Verbos)</td>
+        <td><code>GET</code></td>
+        <td>Método seguro e idempotente para leitura de recursos sem efeito colateral no servidor. Ex.: consultar catálogo de competências (<code>UC03</code>), listar pendências por setor (<code>UC04</code> / <code>TELA-04</code>) ou visualizar ações do PDI (<code>UC15</code> / <code>TELA-08</code>).</td>
+      </tr>
+      <tr>
+        <td><code>POST</code></td>
+        <td>Submissão de entidade para criação de novo recurso ou disparo de operação transacional não idempotente. Ex.: autenticar credenciais (<code>POST /api/v1/auth/login</code>), criar ciclo (<code>UC04</code>), enviar avaliação 360º (<code>UC07</code>) ou registrar reunião 1:1 (<code>UC14</code>).</td>
+      </tr>
+      <tr>
+        <td><code>PUT</code></td>
+        <td>Substituição integral e idempotente de um recurso ou geração controlada de nova versão completa de um rascunho de questionário antes da publicação (<code>UC03</code>).</td>
+      </tr>
+      <tr>
+        <td><code>PATCH</code></td>
+        <td>Atualização parcial de atributos de estado de um recurso. Ex.: atualizar o percentual de progresso (de 40% para 60%) e status de uma ação do PDI (<code>UC15</code> / <code>TELA-10</code>) ou transicionar o status de um ciclo para <code>ENCERRADO</code> (<code>UC04</code>).</td>
+      </tr>
+      <tr>
+        <td><code>DELETE</code></td>
+        <td>Remoção lógica ou descarte de registros elegíveis mediante política de retenção legal configurada (<code>RF-042</code>, <code>RF-049</code>) ou encerramento da sessão ativa (<code>DELETE /api/v1/auth/session</code>).</td>
+      </tr>
+      <tr>
+        <td rowspan="4"><strong>Cabeçalhos HTTP</strong> (<em>Headers</em>)</td>
+        <td><code>Cookie</code> / <code>Set-Cookie</code></td>
+        <td>Transporta automaticamente o token de sessão assinado (<code>sgc_session_jwt</code>) com as diretivas <code>HttpOnly; Secure; SameSite=Strict</code>, impedindo leitura via scripts maliciosos (proteção contra XSS e CSRF).</td>
+      </tr>
+      <tr>
+        <td><code>Authorization</code></td>
+        <td>Suporte alternativo ao esquema <code>Bearer &lt;JWT&gt;</code> para clientes de integração autorizados (conectores de agenda e tarefas — <code>RF-050</code>, <code>RF-051</code>).</td>
+      </tr>
+      <tr>
+        <td><code>Content-Type</code> / <code>Accept</code></td>
+        <td>Negociação de conteúdo (<code>application/json; charset=utf-8</code> para payloads da API REST e <code>text/html; charset=utf-8</code> para o documento inicial renderizado pelo browser).</td>
+      </tr>
+      <tr>
+        <td><code>Cache-Control</code></td>
+        <td>Definido como <code>no-store, no-cache, must-revalidate</code> em todas as respostas contendo dados pessoais, notas de avaliação ou PDI, impedindo que navegadores compartilhados armazenem dados sensíveis em disco local (<code>RNF-004</code>).</td>
+      </tr>
+      <tr>
+        <td rowspan="7"><strong>Códigos de Status HTTP</strong></td>
+        <td><code>200 OK</code> / <code>201 Created</code></td>
+        <td>Sucesso no processamento: <code>200 OK</code> para consultas e atualizações concluídas; <code>201 Created</code> quando uma nova entidade (questionário, ciclo, avaliação de par, reunião 1:1 ou ação de PDI) é persistida no banco.</td>
+      </tr>
+      <tr>
+        <td><code>400 Bad Request</code></td>
+        <td>Falha de validação sintática ou estrutural na camada <code>Request_Validators</code> (ex.: escala de nota fora do intervalo de 1 a 5, ação de PDI sem prazo ou datas de ciclo invertidas).</td>
+      </tr>
+      <tr>
+        <td><code>401 Unauthorized</code></td>
+        <td>Credenciais inválidas no login (<code>RF-002</code>) ou ausência/expiração do token JWT de sessão ativa.</td>
+      </tr>
+      <tr>
+        <td><code>403 Forbidden</code></td>
+        <td>Usuário autenticado, porém sem permissão de perfil (RBAC — <code>RNF-003</code>) ou sem vínculo hierárquico ativo (ex.: gestor tentando acessar PDI ou reunião 1:1 de colaborador de outra equipe, ou colaborador tentando encerrar ciclo).</td>
+      </tr>
+      <tr>
+        <td><code>404 Not Found</code></td>
+        <td>Recurso solicitado (id de ciclo, questionário, colaborador ou PDI) inexistente na camada de persistência.</td>
+      </tr>
+      <tr>
+        <td><code>409 Conflict</code></td>
+        <td>Violação de regra de estado do domínio: tentativa de submeter avaliação duplicada (<code>UC07-E4</code>) ou tentativa de alterar notas após o ciclo estar com status <code>ENCERRADO</code> (<code>RF-022</code> / <code>UC04</code>).</td>
+      </tr>
+      <tr>
+        <td><code>422 Unprocessable Entity</code> / <code>500</code></td>
+        <td><code>422</code> para violação semântica de regra de negócio (ex.: tentativa de publicar questionário sem perguntas ou sem perfil vinculado no <code>UC03</code>); <code>500 Internal Server Error</code> para falha inesperada de infraestrutura/persistência com rollback transacional.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SEÇÃO 4 (CONTINUAÇÃO) — CICLO DE REQUISIÇÃO, SESSÃO E INVOCAÇÃO       -->
+<!-- ===================================================================== -->
+<section class="doc-page" id="parte3-secao4-cont">
+  <div class="marco-badge">Parte III — Seção 4 (Continuação): Ciclo de Requisição, Sessão e Invocação</div>
+
+  <h3>4.3 Ciclo Completo de uma Requisição Web: da Resolução de Nome à Renderização no Cliente</h3>
+  <p>Para demonstrar a compreensão completa do ambiente operacional exigida pela disciplina, a Figura 4.2 e o detalhamento a seguir descrevem as <strong>oito etapas sequenciais</strong> que ocorrem desde o instante em que um usuário aciona uma funcionalidade no navegador até a atualização visual da tela:</p>
+
+  <div class="img-box" style="margin:8px 0;">
+    <svg viewBox="0 0 920 270" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-height:78mm; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; font-family:'Segoe UI',Arial,sans-serif;">
+      <defs>
+        <marker id="arr-web" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e40af"/>
+        </marker>
+        <marker id="arr-ret" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+        </marker>
+      </defs>
+      <!-- Title Banner -->
+      <rect x="0" y="0" width="920" height="26" fill="#1e293b"/>
+      <text x="460" y="17" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">CICLO COMPLETO DE PROCESSAMENTO DE UMA REQUISIÇÃO WEB (DNS → TCP/TLS → HTTP → BACKEND → BD → DOM)</text>
+
+      <!-- Nodes -->
+      <rect x="18" y="42" width="145" height="175" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="90" y="60" fill="#1e3a8a" font-size="10.5" font-weight="700" text-anchor="middle">1. Cliente (Browser)</text>
+      <text x="90" y="76" fill="#334155" font-size="8.5" text-anchor="middle">HTML5 / CSS3 / JS Engine</text>
+      <rect x="28" y="86" width="125" height="36" rx="4" fill="#ffffff" stroke="#93c5fd"/>
+      <text x="90" y="101" fill="#0f172a" font-size="8" font-weight="700" text-anchor="middle">UI_Components &amp;</text>
+      <text x="90" y="114" fill="#0f172a" font-size="8" text-anchor="middle">Boundary_Objects (Fetch)</text>
+      <rect x="28" y="130" width="125" height="36" rx="4" fill="#ffffff" stroke="#93c5fd"/>
+      <text x="90" y="145" fill="#0f172a" font-size="8" font-weight="700" text-anchor="middle">Cookie Store (HttpOnly)</text>
+      <text x="90" y="158" fill="#0f172a" font-size="8" text-anchor="middle">Token JWT de Sessão</text>
+      <rect x="28" y="174" width="125" height="34" rx="4" fill="#dcfce7" stroke="#22c55e"/>
+      <text x="90" y="189" fill="#14532d" font-size="8" font-weight="700" text-anchor="middle">8. Renderização DOM</text>
+      <text x="90" y="201" fill="#14532d" font-size="7.5" text-anchor="middle">Layout + Paint na Tela</text>
+
+      <!-- DNS Box -->
+      <rect x="210" y="42" width="125" height="60" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+      <text x="272" y="60" fill="#854d0e" font-size="10" font-weight="700" text-anchor="middle">2. Servidor DNS</text>
+      <text x="272" y="75" fill="#713f12" font-size="8" text-anchor="middle">feedback.empresa.com.br</text>
+      <text x="272" y="88" fill="#713f12" font-size="8" font-weight="700" text-anchor="middle">→ IP 10.24.18.50</text>
+
+      <!-- Web Server -->
+      <rect x="210" y="118" width="145" height="99" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+      <text x="282" y="136" fill="#0f172a" font-size="10" font-weight="700" text-anchor="middle">3. Servidor Web (Nginx)</text>
+      <text x="282" y="151" fill="#334155" font-size="8" text-anchor="middle">Handshake TCP + TLS 1.3</text>
+      <text x="282" y="165" fill="#334155" font-size="8" text-anchor="middle">Arquivos Estáticos / Cache</text>
+      <text x="282" y="179" fill="#334155" font-size="8" text-anchor="middle">Rate Limit &amp; Security Headers</text>
+      <text x="282" y="195" fill="#1e40af" font-size="8" font-weight="700" text-anchor="middle">Proxy Reverso (/api/v1/*)</text>
+
+      <!-- App Server -->
+      <rect x="405" y="42" width="315" height="175" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+      <text x="562" y="60" fill="#312e81" font-size="10.5" font-weight="700" text-anchor="middle">4 e 5. Servidor de Aplicação (Backend em Camadas)</text>
+      <rect x="417" y="72" width="90" height="132" rx="4" fill="#ffffff" stroke="#818cf8"/>
+      <text x="462" y="88" fill="#1e1b4b" font-size="8.5" font-weight="700" text-anchor="middle">Web_API</text>
+      <text x="462" y="105" fill="#334155" font-size="7.5" text-anchor="middle">REST_Controllers</text>
+      <text x="462" y="122" fill="#334155" font-size="7.5" text-anchor="middle">Request_Validators</text>
+      <text x="462" y="139" fill="#334155" font-size="7.5" text-anchor="middle">Validação JWT</text>
+      <text x="462" y="156" fill="#334155" font-size="7.5" text-anchor="middle">Filtro RBAC</text>
+      <text x="462" y="173" fill="#334155" font-size="7.5" text-anchor="middle">DTO_Mappers</text>
+
+      <rect x="517" y="72" width="90" height="132" rx="4" fill="#ffffff" stroke="#818cf8"/>
+      <text x="562" y="88" fill="#1e1b4b" font-size="8.5" font-weight="700" text-anchor="middle">Business_Logic</text>
+      <text x="562" y="105" fill="#334155" font-size="7.5" text-anchor="middle">Domain_Services</text>
+      <text x="562" y="122" fill="#334155" font-size="7.5" text-anchor="middle">Regras RN-01..08</text>
+      <text x="562" y="139" fill="#334155" font-size="7.5" text-anchor="middle">k-Anonimato ≥ 3</text>
+      <text x="562" y="156" fill="#334155" font-size="7.5" text-anchor="middle">Domain_Entities</text>
+      <text x="562" y="173" fill="#334155" font-size="7.5" text-anchor="middle">Validador Regras</text>
+
+      <rect x="617" y="72" width="90" height="132" rx="4" fill="#ffffff" stroke="#818cf8"/>
+      <text x="662" y="88" fill="#1e1b4b" font-size="8.5" font-weight="700" text-anchor="middle">Persistence</text>
+      <text x="662" y="105" fill="#334155" font-size="7.5" text-anchor="middle">DAO_Impl</text>
+      <text x="662" y="122" fill="#334155" font-size="7.5" text-anchor="middle">Query_Builder</text>
+      <text x="662" y="139" fill="#334155" font-size="7.5" text-anchor="middle">DB_Connector</text>
+      <text x="662" y="156" fill="#334155" font-size="7.5" text-anchor="middle">Transação ACID</text>
+      <text x="662" y="173" fill="#334155" font-size="7.5" text-anchor="middle">AuditoriaDAO</text>
+
+      <!-- Database Server -->
+      <rect x="765" y="42" width="138" height="175" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="834" y="60" fill="#14532d" font-size="10" font-weight="700" text-anchor="middle">6. SGBD PostgreSQL</text>
+      <ellipse cx="834" cy="95" rx="48" ry="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+      <path d="M 786 95 L 786 165 A 48 12 0 0 0 882 165 L 882 95" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+      <ellipse cx="834" cy="95" rx="48" ry="12" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="834" y="122" fill="#14532d" font-size="8.5" font-weight="700" text-anchor="middle">ECBD-01 / EOBD-01</text>
+      <text x="834" y="136" fill="#166534" font-size="7.5" text-anchor="middle">Tabelas Relacionais</text>
+      <text x="834" y="149" fill="#166534" font-size="7.5" text-anchor="middle">Índices + Constraints</text>
+      <text x="834" y="162" fill="#166534" font-size="7.5" text-anchor="middle">LogAuditoria SHA-256</text>
+
+      <!-- Arrows -->
+      <line x1="163" y1="62" x2="208" y2="62" stroke="#ca8a04" stroke-width="1.5" marker-end="url(#arr-web)"/>
+      <text x="185" y="56" fill="#854d0e" font-size="7.5" font-weight="700" text-anchor="middle">1. DNS</text>
+
+      <line x1="163" y1="145" x2="208" y2="145" stroke="#1e40af" stroke-width="1.5" marker-end="url(#arr-web)"/>
+      <text x="185" y="139" fill="#1e40af" font-size="7.5" font-weight="700" text-anchor="middle">2. HTTPS</text>
+
+      <line x1="355" y1="152" x2="403" y2="152" stroke="#1e40af" stroke-width="1.5" marker-end="url(#arr-web)"/>
+      <text x="379" y="145" fill="#1e40af" font-size="7.5" font-weight="700" text-anchor="middle">3. HTTP</text>
+
+      <line x1="720" y1="125" x2="763" y2="125" stroke="#1e40af" stroke-width="1.5" marker-end="url(#arr-web)"/>
+      <text x="741" y="118" fill="#1e40af" font-size="7.5" font-weight="700" text-anchor="middle">4. JDBC</text>
+
+      <line x1="763" y1="158" x2="720" y2="158" stroke="#15803d" stroke-width="1.5" marker-end="url(#arr-ret)"/>
+      <text x="741" y="170" fill="#15803d" font-size="7.5" font-weight="700" text-anchor="middle">5. Tuplas</text>
+
+      <line x1="403" y1="185" x2="355" y2="185" stroke="#15803d" stroke-width="1.5" marker-end="url(#arr-ret)"/>
+      <text x="379" y="197" fill="#15803d" font-size="7.5" font-weight="700" text-anchor="middle">6. DTO JSON</text>
+
+      <line x1="208" y1="185" x2="163" y2="185" stroke="#15803d" stroke-width="1.5" marker-end="url(#arr-ret)"/>
+      <text x="185" y="197" fill="#15803d" font-size="7.5" font-weight="700" text-anchor="middle">7. Resp 200/201</text>
+
+      <!-- Legend Box -->
+      <rect x="18" y="226" width="885" height="36" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="28" y="241" fill="#0f172a" font-size="8" font-weight="700">LEGENDA E FLUXO:</text>
+      <text x="115" y="241" fill="#1e40af" font-size="8">━━▶ Fluxo de Ida da Requisição (1. Resolução DNS → 2. Conexão TCP/TLS + Envio HTTPS → 3. Proxy Reverso → 4. Execução SQL via JDBC)</text>
+      <text x="115" y="254" fill="#15803d" font-size="8">━━▶ Fluxo de Retorno da Resposta (5. Retorno de Tuplas SQL → 6. Serialização DTO JSON → 7. Resposta HTTPS → 8. Atualização da Árvore DOM no Cliente)</text>
+    </svg>
+  </div>
+  <p style="font-size:8pt; color:#475569; text-align:center; margin-top:2px;"><strong>Figura 4.2 — Diagrama do ciclo completo de processamento de uma requisição Web no ambiente operacional do sistema.</strong> Fonte: elaborada pelos autores.</p>
+
+  <ol>
+    <li><strong>Resolução de Nome (DNS Lookup):</strong> Quando o usuário acessa <code>https://feedback.empresa.com.br</code>, o Browser consulta seu cache local e o resolvedor DNS do sistema operacional/rede corporativa para traduzir o nome de domínio (FQDN) no endereço IP do Servidor Web (ex.: <code>10.24.18.50</code>).</li>
+    <li><strong>Estabelecimento de Conexão TCP e Handshake Criptográfico TLS:</strong> O Browser inicia o <em>Three-Way Handshake</em> TCP (<code>SYN</code> → <code>SYN-ACK</code> → <code>ACK</code>) na porta <code>443</code> do Servidor Web. Em seguida, executa o <em>Handshake TLS 1.3</em>: valida o certificado digital X.509 do servidor junto à Autoridade Certificadora (CA), negocia a suíte de cifragem (ex.: <code>TLS_AES_256_GCM_SHA384</code>) e deriva as chaves simétricas efêmeras da sessão (<code>RNF-001</code>).</li>
+    <li><strong>Construção e Envio da Requisição HTTP:</strong> O objeto de fronteira no cliente (<code>Boundary_Objects / API_Client</code>) monta a requisição HTTP (método, URI, cabeçalhos e corpo JSON), anexa automaticamente o cookie <code>sgc_session_jwt</code> do domínio e transmite os bytes cifrados pelo túnel TLS.</li>
+    <li><strong>Recepção no Servidor Web e Roteamento ao Servidor de Aplicação:</strong> O Servidor Web (Nginx) decifra o pacote TLS, inspeciona a URI e, tratando-se de rota dinâmica (<code>/api/v1/*</code>), repassa a requisição ao Servidor de Aplicação adicionando cabeçalhos de rastreamento (<code>X-Forwarded-For</code>, <code>X-Correlation-ID</code>).</li>
+    <li><strong>Processamento em Camadas no Servidor de Aplicação:</strong>
+      <ul>
+        <li><em>Camada de Apresentação (<code>Web_API</code>):</em> O <code>Request_Validator</code> verifica a integridade do token JWT, confirma a permissão RBAC do perfil do usuário (<code>RNF-003</code>) e valida os tipos e restrições dos campos do payload; o <code>REST_Controller</code> converte a entrada e invoca o serviço de negócio correspondente.</li>
+        <li><em>Camada de Negócio (<code>Business_Logic</code>):</em> O <code>Domain_Service</code> aplica as regras de negócio (ex.: validação do vínculo gestor–liderado, cálculo de consolidação ou trava de <em>k-anonimato</em> &ge; 3) manipulando as entidades de domínio (<code>Domain_Entities</code>).</li>
+        <li><em>Camada de Persistência (<code>Persistence</code>):</em> O objeto <code>DAO_Implementation</code> constrói comandos SQL parametrizados (<em>Prepared Statements</em> via <code>Query_Builder</code>, prevenindo <em>SQL Injection</em>) e os envia ao SGBD PostgreSQL através do pool de conexões JDBC (<code>Database_Connector</code>).</li>
+      </ul>
+    </li>
+    <li><strong>Execução Transacional no SGBD:</strong> O PostgreSQL executa as leituras ou escritas dentro de uma transação ACID, verifica chaves primárias, estrangeiras e restrições de integridade, grava o registro correspondente na tabela <code>LogAuditoria</code> e retorna o conjunto de resultados (<code>ResultSet</code>) ao DAO.</li>
+    <li><strong>Geração do DTO e Envio da Resposta HTTP:</strong> O <code>Domain_Service</code> entrega as entidades ao <code>DTO_Mapper</code>, que filtra quaisquer atributos internos sensíveis (como <code>senhaHash</code> ou <code>idAvaliador</code> em avaliações 360º) e monta o DTO de saída. O controlador serializa o DTO em JSON, define o código de status (ex.: <code>200 OK</code> ou <code>201 Created</code>) e devolve a resposta pelo Servidor Web ao Browser.</li>
+    <li><strong>Recepção e Renderização no Cliente:</strong> O Browser recebe o payload JSON, a camada <code>UI_Controller</code> atualiza o estado dos componentes visuais (<code>View_Templates</code>), modifica a árvore DOM, recalcula o layout/estilo (<em>Reflow</em> e <em>Repaint</em>) e apresenta o feedback visual ao usuário (ex.: comprovante de envio confirmado na <code>TELA-07</code> ou barra de progresso atualizada na <code>TELA-10</code>).</li>
+  </ol>
+
+  <h3>4.4 Mecanismos de Sessão e de Manutenção de Estado em Aplicações Web</h3>
+  <p>Como o protocolo HTTP é nativamente <em>stateless</em> (cada requisição é independente e o servidor não retém memória implícita da requisição anterior), aplicações Web que exigem autenticação e controle de acesso precisam implementar mecanismos explícitos de manutenção de estado e sessão (FIELDING et al., 2014). Na arquitetura deste sistema, combinam-se três mecanismos complementares:</p>
+  <ol>
+    <li><strong>Sessão Autenticada via Token JWT Assinado em Cookie <code>HttpOnly</code> (Estado de Autenticação e Autorização):</strong>
+      <ul>
+        <li>Após a validação bem-sucedida de e-mail e senha (comparada contra o hash <code>Argon2id</code> no banco — <code>RF-002</code>, <code>RNF-002</code>), o componente <code>AuthService</code> emite um <strong>JSON Web Token (JWT — RFC 7519)</strong> assinado digitalmente (HMAC-SHA256 / RSA) contendo no payload apenas identificadores não sensíveis: <code>sub</code> (<code>idUsuario</code>), <code>perfil</code> (<code>COLABORADOR</code>, <code>GESTOR</code> ou <code>RH_DHO</code>), <code>idArea</code>, <code>iat</code> (instante de emissão) e <code>exp</code> (expiração curta, ex.: 30 minutos).</li>
+        <li>Em vez de expor o JWT no <code>localStorage</code> (onde ficaria vulnerável a roubo por scripts via ataques XSS), o servidor entrega o token no cabeçalho <code>Set-Cookie: sgc_session_jwt=&lt;token&gt;; HttpOnly; Secure; SameSite=Strict; Path=/api</code>. Assim, o Browser anexa o cookie automaticamente em cada requisição subsequente, permitindo que o Backend mantenha sua camada de aplicação <em>stateless</em> (facilitando o escalonamento horizontal exigido pelo <code>RNF-015</code>) ao mesmo tempo em que reconhece com segurança o estado autenticado do usuário.</li>
+      </ul>
+    </li>
+    <li><strong>Persistência de Rascunhos Transacionais no Banco de Dados (Estado de Conversação/Negócio de Longa Duração):</strong>
+      <ul>
+        <li>Processos de feedback como o preenchimento de uma avaliação 360º (<code>UC07</code> — Fluxo Alternativo A1) ou a configuração de um questionário/ciclo (<code>UC03</code> e <code>UC04</code>) podem ser iniciados em um computador e concluídos horas depois ou no celular (<code>RNF-008</code>).</li>
+        <li>Por isso, o estado intermediário do trabalho do usuário não fica preso à memória volátil da sessão HTTP: ele é persistido no SGBD com atributo de estado explícito (<code>status = 'RASCUNHO'</code> ou <code>'EM_ANDAMENTO'</code>), vinculado ao <code>idUsuario</code>, garantindo continuidade entre dispositivos.</li>
+      </ul>
+    </li>
+    <li><strong>Estado Efêmero de Interface no Cliente (<em>Client-Side UI State</em>):</strong>
+      <ul>
+        <li>Filtros de tela (ex.: filtro por setor no painel de pendências da <code>TELA-04</code>), aba ativa, paginação e validação instantânea de campos de formulário são mantidos em memória JavaScript pelo componente <code>UI_Controller</code> no Browser durante a navegação na página.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h3>4.5 Formas de Invocação da Aplicação e Resultados Gerados em Cada Etapa do Processamento</h3>
+  <p>A aplicação Web é invocada por diferentes formas de interação, produzindo resultados específicos em cada camada da arquitetura. A Tabela 4.2 sintetiza as cinco formas de invocação presentes no sistema, cobrindo tanto o domínio de <strong>Autenticação de Usuário</strong> quanto os <strong>Casos de Uso de Feedback e Desenvolvimento</strong>.</p>
+
+  <table class="matrix-table">
+    <caption><strong>Tabela 4.2 — Formas de invocação da aplicação Web e resultados gerados em cada etapa do processamento arquitetural.</strong> Fonte: elaborada pelos autores.</caption>
+    <thead>
+      <tr>
+        <th style="width:16%;">Forma de Invocação e Caso de Uso</th>
+        <th style="width:18%;">Ação no Browser e Endpoint HTTP Invocado</th>
+        <th style="width:22%;">Resultado no Servidor Web e Camada <code>Web_API</code></th>
+        <th style="width:22%;">Resultado na Camada <code>Business_Logic</code> e <code>Persistence</code> (SGBD)</th>
+        <th style="width:22%;">Resultado Gerado e Renderizado no Cliente</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Navegação Inicial por URL Direta</strong><br>(Carregamento da Aplicação)</td>
+        <td>Usuário digita a URL no navegador:<br><code>GET /app/login</code></td>
+        <td>Servidor Web valida TLS 1.3 e localiza os artefatos estáticos da interface.</td>
+        <td>Sem acesso ao SGBD nesta etapa (entrega otimizada por cache de borda).</td>
+        <td>Resposta <code>200 OK</code> (<code>text/html</code>, <code>text/css</code>, <code>application/javascript</code>); Browser monta o DOM da tela de login.</td>
+      </tr>
+      <tr>
+        <td><strong>2. Submissão de Formulário de Autenticação</strong><br>(<code>RF-002</code>, <code>RF-003</code>)</td>
+        <td>Envio de credenciais:<br><code>POST /api/v1/auth/login</code><br>(JSON: <code>email</code>, <code>senha</code>)</td>
+        <td><code>Request_Validator</code> sanitiza entrada e aplica limite de tentativas de login.</td>
+        <td><code>AuthService</code> busca <code>Usuario</code> via <code>UsuarioDAO</code>, verifica hash <code>Argon2id</code>, gera JWT com perfil RBAC e grava login em <code>LogAuditoria</code>.</td>
+        <td>Resposta <code>200 OK</code> + cabeçalho <code>Set-Cookie: sgc_session_jwt (HttpOnly)</code> + JSON do perfil; redireciona para o painel do perfil.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Invocação Assíncrona de Escrita Transacional (Fetch/AJAX)</strong><br>(<code>UC03</code>, <code>UC04</code>, <code>UC07</code>, <code>UC14</code>, <code>UC15</code>)</td>
+        <td>Clique em botão de ação:<br>• <code>POST /api/v1/questionarios</code><br>• <code>PATCH /api/v1/ciclos/{id}/encerrar</code><br>• <code>POST /api/v1/avaliacoes-pares</code><br>• <code>POST /api/v1/reunioes-1a1</code><br>• <code>PATCH /api/v1/pdi/acoes/{id}</code></td>
+        <td>Filtro de segurança valida JWT e perfil RBAC; <code>REST_Controller</code> converte JSON para comando de domínio.</td>
+        <td><code>Domain_Service</code> valida regras (versionamento, bloqueio de ciclo, vínculo gestor ou anonimato), executa escrita ACID via DAO e grava hash SHA-256 em <code>LogAuditoria</code>.</td>
+        <td>Resposta <code>200 OK</code> ou <code>201 Created</code> com DTO JSON; <code>UI_Controller</code> atualiza o DOM sem recarregar a página inteira (ex.: exibe <code>TELA-07</code> de envio confirmado).</td>
+      </tr>
+      <tr>
+        <td><strong>4. Consulta Analítica Parametrizada (Query String)</strong><br>(<code>UC04</code>, <code>UC07</code>, <code>UC15</code>)</td>
+        <td>Seleção de filtros:<br><code>GET /api/v1/ciclos/14/resultados?idAvaliado=108</code></td>
+        <td>Validação do token JWT e autorização de visibilidade (próprio avaliado, gestor direto ou RH).</td>
+        <td><code>Avaliacao360Service</code> consulta respostas via DAO e aplica regra de <em>k-anonimato</em>: só calcula média de pares se <em>n</em> &ge; 3 (ou limiar configurado).</td>
+        <td>Resposta <code>200 OK</code> com DTO agregado (sem <code>idAvaliador</code>) ou aviso de respostas insuficientes; renderiza gráficos/tabelas no DOM.</td>
+      </tr>
+      <tr>
+        <td><strong>5. Gatilho Interno / Agendador de Prazos e Integração</strong><br>(<code>RF-037</code>, <code>RF-050</code>, <code>RF-051</code>)</td>
+        <td>Evento de criação/prazo de ciclo, reunião 1:1 ou ação de PDI no servidor.</td>
+        <td>Chamada interna assíncrona ou adaptador REST de saída (Webhooks/SMTP/Calendário).</td>
+        <td>Persiste alerta na tabela interna de notificações e, se habilitado, envia ao conector externo com isolamento de falha (<em>Circuit Breaker</em>).</td>
+        <td>Ao consultar <code>GET /api/v1/notificações</code>, o Browser exibe o badge de pendências de ciclo/PDI para o destinatário.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>

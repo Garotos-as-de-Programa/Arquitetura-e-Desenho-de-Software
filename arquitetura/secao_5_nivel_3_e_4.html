@@ -1,0 +1,1692 @@
+<!-- ===================================================================== -->
+<!-- PARTE III — SEÇÃO 5: PROJETO DA ARQUITETURA E DESENHO DETALHADO       -->
+<!-- NÍVEL 3 (COMPONENTES, ECBD/DCD/DDC E DSeq) E NÍVEL 4 (CÓDIGO/EOBD/CO) -->
+<!-- ===================================================================== -->
+
+<section class="doc-page" id="parte3-secao5-n3">
+  <div class="marco-badge">Parte III — Seção 5.3: Nível 3 — Modelos de Componentes, Dados Conceituais e Comportamentos</div>
+  <h3>5.3. Nível 3: Modelos de Componentes e Comportamentos</h3>
+  <p>O Nível 3 detalha a estrutura interna de componentes de cada pacote definido em <code>DPac-01</code>, o Esquema Conceitual de Banco de Dados (<code>ECBD-01</code>, composto pelo Diagrama de Classes de Dados <code>DCD-01</code> sem operações e pelo Dicionário de Dados Conceituais <code>DDC-01</code>) e os Diagramas UML de Sequência (<code>DSeq-Cmp</code>) que modelam as mensagens trocadas entre componentes.</p>
+
+  <!-- =================================================================== -->
+  <!-- 5.3.1 DIAGRAMAS UML DE COMPONENTES (DCmp-01 A DCmp-04)              -->
+  <!-- =================================================================== -->
+  <h4>5.3.1 Diagramas UML de Componentes para cada Pacote de <code>DPac-01</code> (<code>DCmp-01</code> a <code>DCmp-04</code>)</h4>
+  <div class="meta-tag" style="background:#eff6ff; border-left:4px solid #2563eb; padding:5px 10px; font-size:8pt; margin-bottom:8px;">
+    <strong>IDs dos Modelos:</strong> <code>DCmp-01</code> (Frontend), <code>DCmp-02</code> (Backend - Web_API), <code>DCmp-03</code> (Backend - Business_Logic) e <code>DCmp-04</code> (Backend - Persistence) &nbsp;|&nbsp;
+    <strong>Perspectiva Única:</strong> Estrutura &nbsp;|&nbsp;
+    <strong>Foco Exclusivo:</strong> Projeto (Arquitetura de Componentes da Solução) &nbsp;|&nbsp;
+    <strong>Propósito:</strong> Detalhar os 12 componentes internos dos 4 pacotes de <code>DPac-01</code>, as classes que cada componente agrupa (Apêndice 2, item <code>l</code>) e a dependência explícita com o Esquema Conceitual de Banco de Dados <code>ECBD-01</code> (Apêndice 2, itens <code>d</code>, <code>j</code>, <code>k</code>) &nbsp;|&nbsp;
+    <strong>Público-Alvo:</strong> Arquitetos e Desenvolvedores (<code>STK-08</code>) &nbsp;|&nbsp;
+    <strong>Acrônimos Definidos:</strong> DCmp (Diagrama de Componentes), REST (Representational State Transfer), DTO (Data Transfer Object), RBAC (Role-Based Access Control), DAO (Data Access Object), ECBD (Esquema Conceitual de Banco de Dados) &nbsp;|&nbsp;
+    <strong>Referências:</strong> (LARMAN, 2007; BROWN, 2018; OMG, 2017)
+  </div>
+
+  <div class="img-box" style="margin:6px 0;">
+    <svg viewBox="0 0 920 350" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-height:102mm; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; font-family:'Segoe UI',Arial,sans-serif;">
+      <defs>
+        <marker id="arr-cmp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="920" height="25" fill="#0f172a"/>
+      <text x="460" y="17" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">[DCmp-01 a DCmp-04] DIAGRAMAS UML DE COMPONENTES POR PACOTE E DEPENDÊNCIA DO ECBD-01</text>
+
+      <!-- Package 1: DCmp-01 Frontend -->
+      <path d="M 12 36 L 92 36 L 98 49 L 12 49 Z" fill="#dbeafe" stroke="#1e40af" stroke-width="1.3"/>
+      <text x="52" y="46" fill="#1e3a8a" font-size="8" font-weight="700" text-anchor="middle">Frontend (DCmp-01)</text>
+      <rect x="12" y="49" width="212" height="190" fill="#f8fafc" stroke="#1e40af" stroke-width="1.3"/>
+
+      <rect x="58" y="62" width="120" height="46" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+      <text x="118" y="76" fill="#1e3a8a" font-size="8" font-weight="700" text-anchor="middle">«component» UI_Controller</text>
+      <text x="118" y="88" fill="#475569" font-size="6.7" text-anchor="middle">Classes: PainelCicloCtrl,</text>
+      <text x="118" y="98" fill="#475569" font-size="6.7" text-anchor="middle">Avaliacao360Ctrl, PDICtrl</text>
+
+      <rect x="18" y="152" width="94" height="52" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+      <text x="65" y="166" fill="#1e3a8a" font-size="7.5" font-weight="700" text-anchor="middle">«component»</text>
+      <text x="65" y="177" fill="#1e3a8a" font-size="7.6" font-weight="700" text-anchor="middle">View_Templates</text>
+      <text x="65" y="190" fill="#475569" font-size="6.4" text-anchor="middle">Classe: ViewRenderer</text>
+      <text x="65" y="199" fill="#475569" font-size="6.3" text-anchor="middle">(TELA-01..12)</text>
+
+      <rect x="122" y="152" width="94" height="52" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+      <text x="169" y="166" fill="#1e3a8a" font-size="7.5" font-weight="700" text-anchor="middle">«component»</text>
+      <text x="169" y="177" fill="#1e3a8a" font-size="7.6" font-weight="700" text-anchor="middle">API_Client</text>
+      <text x="169" y="190" fill="#475569" font-size="6.4" text-anchor="middle">Classe: HttpApiClient</text>
+      <text x="169" y="199" fill="#475569" font-size="6.3" text-anchor="middle">(Fetch + Cookie JWT)</text>
+
+      <line x1="95" y1="108" x2="68" y2="151" stroke="#1e293b" stroke-width="1.3" marker-end="url(#arr-cmp)"/>
+      <line x1="140" y1="108" x2="166" y2="151" stroke="#1e293b" stroke-width="1.3" marker-end="url(#arr-cmp)"/>
+
+      <!-- Package 2: DCmp-02 Backend - Web_API -->
+      <path d="M 238 36 L 368 36 L 374 49 L 238 49 Z" fill="#e0e7ff" stroke="#3730a3" stroke-width="1.3"/>
+      <text x="303" y="46" fill="#312e81" font-size="8" font-weight="700" text-anchor="middle">Backend - Web_API (DCmp-02)</text>
+      <rect x="238" y="49" width="212" height="190" fill="#f8fafc" stroke="#3730a3" stroke-width="1.3"/>
+
+      <rect x="284" y="62" width="120" height="46" rx="3" fill="#ffffff" stroke="#4f46e5" stroke-width="1.3"/>
+      <text x="344" y="76" fill="#312e81" font-size="8" font-weight="700" text-anchor="middle">«component» REST_Controllers</text>
+      <text x="344" y="88" fill="#475569" font-size="6.6" text-anchor="middle">Classes: QuestionarioController,</text>
+      <text x="344" y="98" fill="#475569" font-size="6.6" text-anchor="middle">CicloController, AvaliacaoPDIController</text>
+
+      <rect x="244" y="152" width="94" height="52" rx="3" fill="#ffffff" stroke="#4f46e5" stroke-width="1.3"/>
+      <text x="291" y="166" fill="#312e81" font-size="7.5" font-weight="700" text-anchor="middle">«component»</text>
+      <text x="291" y="177" fill="#312e81" font-size="7.6" font-weight="700" text-anchor="middle">DTO_Mappers</text>
+      <text x="291" y="190" fill="#475569" font-size="6.4" text-anchor="middle">Classe: DTOMapper</text>
+      <text x="291" y="199" fill="#475569" font-size="6.3" text-anchor="middle">(Filtra dados sensíveis)</text>
+
+      <rect x="348" y="152" width="94" height="52" rx="3" fill="#ffffff" stroke="#4f46e5" stroke-width="1.3"/>
+      <text x="395" y="166" fill="#312e81" font-size="7.5" font-weight="700" text-anchor="middle">«component»</text>
+      <text x="395" y="177" fill="#312e81" font-size="7.4" font-weight="700" text-anchor="middle">Request_Validators</text>
+      <text x="395" y="190" fill="#475569" font-size="6.4" text-anchor="middle">Classe: SecurityRBACFilter</text>
+      <text x="395" y="199" fill="#475569" font-size="6.3" text-anchor="middle">(JWT + RBAC RNF-003)</text>
+
+      <line x1="321" y1="108" x2="294" y2="151" stroke="#1e293b" stroke-width="1.3" marker-end="url(#arr-cmp)"/>
+      <line x1="366" y1="108" x2="392" y2="151" stroke="#1e293b" stroke-width="1.3" marker-end="url(#arr-cmp)"/>
+
+      <!-- Package 3: DCmp-03 Backend - Business_Logic -->
+      <path d="M 464 36 L 614 36 L 620 49 L 464 49 Z" fill="#e0e7ff" stroke="#3730a3" stroke-width="1.3"/>
+      <text x="539" y="46" fill="#312e81" font-size="8" font-weight="700" text-anchor="middle">Backend - Business_Logic (DCmp-03)</text>
+      <rect x="464" y="49" width="212" height="190" fill="#f8fafc" stroke="#3730a3" stroke-width="1.3"/>
+
+      <rect x="510" y="62" width="120" height="46" rx="3" fill="#ffffff" stroke="#4f46e5" stroke-width="1.3"/>
+      <text x="570" y="76" fill="#312e81" font-size="8" font-weight="700" text-anchor="middle">«component» Domain_Services</text>
+      <text x="570" y="88" fill="#475569" font-size="6.6" text-anchor="middle">Classes: AuthService, CicloService,</text>
+      <text x="570" y="98" fill="#475569" font-size="6.6" text-anchor="middle">Avaliacao360Service, PDIService</text>
+
+      <rect x="470" y="152" width="94" height="52" rx="3" fill="#ffffff" stroke="#4f46e5" stroke-width="1.3"/>
+      <text x="517" y="166" fill="#312e81" font-size="7.5" font-weight="700" text-anchor="middle">«component»</text>
+      <text x="517" y="177" fill="#312e81" font-size="7.6" font-weight="700" text-anchor="middle">Domain_Entities</text>
+      <text x="517" y="189" fill="#475569" font-size="6.2" text-anchor="middle">8 Classes: Usuario, Competencia,</text>
+      <text x="517" y="198" fill="#475569" font-size="6.2" text-anchor="middle">Questionario, CicloAvaliacao...</text>
+
+      <rect x="574" y="152" width="94" height="52" rx="3" fill="#ffffff" stroke="#4f46e5" stroke-width="1.3"/>
+      <text x="621" y="165" fill="#312e81" font-size="7.2" font-weight="700" text-anchor="middle">«component»</text>
+      <text x="621" y="175" fill="#312e81" font-size="6.9" font-weight="700" text-anchor="middle">Business_Rules_Validator</text>
+      <text x="621" y="189" fill="#475569" font-size="6.3" text-anchor="middle">Classe: RegraNegocioValidator</text>
+      <text x="621" y="198" fill="#475569" font-size="6.2" text-anchor="middle">(k-Anonimato ≥ 3, RN-01..08)</text>
+
+      <line x1="547" y1="108" x2="520" y2="151" stroke="#1e293b" stroke-width="1.3" marker-end="url(#arr-cmp)"/>
+      <line x1="592" y1="108" x2="618" y2="151" stroke="#1e293b" stroke-width="1.3" marker-end="url(#arr-cmp)"/>
+
+      <!-- Package 4: DCmp-04 Backend - Persistence -->
+      <path d="M 690 36 L 826 36 L 832 49 L 690 49 Z" fill="#e0e7ff" stroke="#3730a3" stroke-width="1.3"/>
+      <text x="758" y="46" fill="#312e81" font-size="8" font-weight="700" text-anchor="middle">Backend - Persistence (DCmp-04)</text>
+      <rect x="690" y="49" width="218" height="190" fill="#f8fafc" stroke="#3730a3" stroke-width="1.3"/>
+
+      <rect x="738" y="62" width="122" height="46" rx="3" fill="#ffffff" stroke="#4f46e5" stroke-width="1.3"/>
+      <text x="799" y="76" fill="#312e81" font-size="7.8" font-weight="700" text-anchor="middle">«component» DAO_Implementation</text>
+      <text x="799" y="88" fill="#475569" font-size="6.4" text-anchor="middle">Classes: UsuarioDAO, QuestionarioDAO,</text>
+      <text x="799" y="98" fill="#475569" font-size="6.4" text-anchor="middle">CicloDAO, AvaliacaoParDAO, PDIDAO...</text>
+
+      <rect x="696" y="152" width="98" height="52" rx="3" fill="#ffffff" stroke="#4f46e5" stroke-width="1.3"/>
+      <text x="745" y="166" fill="#312e81" font-size="7.4" font-weight="700" text-anchor="middle">«component»</text>
+      <text x="745" y="177" fill="#312e81" font-size="7.2" font-weight="700" text-anchor="middle">Database_Connector</text>
+      <text x="745" y="190" fill="#475569" font-size="6.3" text-anchor="middle">Classe: JdbcConnectionPool</text>
+      <text x="745" y="199" fill="#475569" font-size="6.2" text-anchor="middle">(Transações ACID)</text>
+
+      <rect x="804" y="152" width="98" height="52" rx="3" fill="#ffffff" stroke="#4f46e5" stroke-width="1.3"/>
+      <text x="853" y="166" fill="#312e81" font-size="7.4" font-weight="700" text-anchor="middle">«component»</text>
+      <text x="853" y="177" fill="#312e81" font-size="7.5" font-weight="700" text-anchor="middle">Query_Builder</text>
+      <text x="853" y="190" fill="#475569" font-size="6.3" text-anchor="middle">Classe: SqlQueryBuilder</text>
+      <text x="853" y="199" fill="#475569" font-size="6.2" text-anchor="middle">(Prepared Statements)</text>
+
+      <line x1="775" y1="108" x2="748" y2="151" stroke="#1e293b" stroke-width="1.3" marker-end="url(#arr-cmp)"/>
+      <line x1="822" y1="108" x2="849" y2="151" stroke="#1e293b" stroke-width="1.3" marker-end="url(#arr-cmp)"/>
+
+      <!-- Inter-package component connectors -->
+      <line x1="216" y1="178" x2="283" y2="85" stroke="#1e40af" stroke-width="1.4" stroke-dasharray="4,2" marker-end="url(#arr-cmp)"/>
+      <line x1="404" y1="85" x2="509" y2="85" stroke="#3730a3" stroke-width="1.4" stroke-dasharray="4,2" marker-end="url(#arr-cmp)"/>
+      <line x1="630" y1="85" x2="737" y2="85" stroke="#3730a3" stroke-width="1.4" stroke-dasharray="4,2" marker-end="url(#arr-cmp)"/>
+
+      <!-- ECBD-01 Dependency Bar (Apêndice 2 item d) -->
+      <rect x="464" y="255" width="444" height="44" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="686" y="273" fill="#14532d" font-size="8.8" font-weight="700" text-anchor="middle">«database schema» Esquema Conceitual de Banco de Dados [ECBD-01 / DCD-01 / DDC-01]</text>
+      <text x="686" y="288" fill="#166534" font-size="7.1" text-anchor="middle">Dependência explícita (Apêndice 2, item d): Domain_Entities, DAO_Implementation, Query_Builder e Database_Connector</text>
+
+      <line x1="517" y1="204" x2="565" y2="254" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="4,2" marker-end="url(#arr-cmp)"/>
+      <line x1="745" y1="204" x2="745" y2="254" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="4,2" marker-end="url(#arr-cmp)"/>
+      <line x1="853" y1="204" x2="825" y2="254" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="4,2" marker-end="url(#arr-cmp)"/>
+
+      <!-- Legend -->
+      <rect x="12" y="307" width="896" height="36" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="22" y="320" fill="#0f172a" font-size="7.6" font-weight="700">LEGENDA (UML 2.5 — DIAGRAMA DE COMPONENTES — APÊNDICE 2, ITENS d, j, k, l):</text>
+      <text x="22" y="333" fill="#334155" font-size="7.3">■ Retângulo «component»: Componente de software listando suas classes internas de DCla &nbsp;|&nbsp; ━━▶ Dependência interna de componente &nbsp;|&nbsp; ┅┅▶ Dependência entre pacotes e com o ECBD-01.</text>
+    </svg>
+  </div>
+  <p style="font-size:8pt; color:#475569; text-align:center; margin-top:2px;"><strong>Figura 5.8 — Diagramas UML de Componentes (<code>DCmp-01</code> a <code>DCmp-04</code>) e suas dependências com o Esquema Conceitual de Banco de Dados (<code>ECBD-01</code>).</strong> Fonte: elaborada pelos autores.</p>
+
+  <!-- =================================================================== -->
+  <!-- 5.3.2 ESQUEMA CONCEITUAL DE BANCO DE DADOS (ECBD-01: DCD-01 + DDC-01)-->
+  <!-- =================================================================== -->
+  <h4>5.3.2 Esquema Conceitual de Banco de Dados (<code>ECBD-01</code>): Diagrama de Classes de Dados sem Operações (<code>DCD-01</code>)</h4>
+  <div class="meta-tag" style="background:#eff6ff; border-left:4px solid #2563eb; padding:5px 10px; font-size:8pt; margin-bottom:8px;">
+    <strong>ID do Modelo:</strong> <code>ECBD-01 / DCD-01</code> &nbsp;|&nbsp;
+    <strong>Título:</strong> Diagrama UML de Classes de Dados Persistentes (sem operações) &nbsp;|&nbsp;
+    <strong>Perspectiva Única:</strong> Dados &nbsp;|&nbsp;
+    <strong>Foco Exclusivo:</strong> Projeto (Esquema Conceitual de Dados Persistentes da Solução) &nbsp;|&nbsp;
+    <strong>Propósito:</strong> Especificar as 8 classes de dados persistentes do sistema, seus atributos conceituais e relacionamentos de multiplicidade (princípio 7 &plusmn; 2: 8 classes), em correspondência 1:1 com o Dicionário de Dados <code>DDC-01</code> e com o Esquema Operacional <code>EOBD-01</code> (Apêndice 2, itens <code>a</code>, <code>b</code>, <code>c</code>, <code>d</code>, <code>e</code>) &nbsp;|&nbsp;
+    <strong>Público-Alvo:</strong> Administradores de Dados, Arquitetos e Desenvolvedores (<code>STK-05</code>, <code>STK-08</code>) &nbsp;|&nbsp;
+    <strong>Acrônimos Definidos:</strong> ECBD (Esquema Conceitual de Banco de Dados), DCD (Diagrama de Classes de Dados), PK (Primary Key / Identificador Único), FK (Foreign Key / Referência), SHA-256 (Secure Hash Algorithm 256 bits) &nbsp;|&nbsp;
+    <strong>Referências:</strong> (LARMAN, 2007; OMG, 2017)
+  </div>
+
+  <div class="img-box" style="margin:6px 0;">
+    <svg viewBox="0 0 920 430" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-height:125mm; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; font-family:'Segoe UI',Arial,sans-serif;">
+      <rect x="0" y="0" width="920" height="25" fill="#0f172a"/>
+      <text x="460" y="17" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">[ECBD-01 / DCD-01] DIAGRAMA UML DE CLASSES DE DADOS PERSISTENTES (SEM OPERAÇÕES — 8 CLASSES CONCEITUAIS)</text>
+
+      <!-- Row 1: Usuario, Competencia, Questionario, CicloAvaliacao -->
+      <!-- Class 1: Usuario -->
+      <rect x="20" y="38" width="195" height="145" fill="#ffffff" stroke="#1e40af" stroke-width="1.5"/>
+      <rect x="20" y="38" width="195" height="22" fill="#dbeafe" stroke="#1e40af"/>
+      <text x="117" y="53" fill="#1e3a8a" font-size="9" font-weight="700" text-anchor="middle">Usuario</text>
+      <text x="26" y="73" fill="#0f172a" font-size="7.4">- idUsuario: int [PK, unique]</text>
+      <text x="26" y="85" fill="#0f172a" font-size="7.4">- nome: string</text>
+      <text x="26" y="97" fill="#0f172a" font-size="7.4">- email: string [unique]</text>
+      <text x="26" y="109" fill="#0f172a" font-size="7.4">- senhaHash: string</text>
+      <text x="26" y="121" fill="#0f172a" font-size="7.4">- perfilRBAC: string</text>
+      <text x="26" y="133" fill="#0f172a" font-size="7.4">- cargo: string</text>
+      <text x="26" y="145" fill="#0f172a" font-size="7.4">- area: string</text>
+      <text x="26" y="157" fill="#0f172a" font-size="7.4">- senioridade: string</text>
+      <text x="26" y="169" fill="#0f172a" font-size="7.4">- idGestor: int [0..1, FK auto]</text>
+      <text x="26" y="180" fill="#0f172a" font-size="7.4">- ativo: boolean</text>
+
+      <!-- Self-Association Gestor -> Liderado -->
+      <polyline points="20,90 6,90 6,165 20,165" fill="none" stroke="#1e40af" stroke-width="1.2"/>
+      <text x="12" y="85" fill="#1e3a8a" font-size="6.8" font-weight="700">1</text>
+      <text x="12" y="176" fill="#1e3a8a" font-size="6.8" font-weight="700">0..*</text>
+
+      <!-- Class 2: Competencia -->
+      <rect x="260" y="38" width="185" height="115" fill="#ffffff" stroke="#1e40af" stroke-width="1.5"/>
+      <rect x="260" y="38" width="185" height="22" fill="#dbeafe" stroke="#1e40af"/>
+      <text x="352" y="53" fill="#1e3a8a" font-size="9" font-weight="700" text-anchor="middle">Competencia</text>
+      <text x="266" y="73" fill="#0f172a" font-size="7.4">- idCompetencia: int [PK, unique]</text>
+      <text x="266" y="86" fill="#0f172a" font-size="7.4">- codigo: string [unique]</text>
+      <text x="266" y="99" fill="#0f172a" font-size="7.4">- nome: string</text>
+      <text x="266" y="112" fill="#0f172a" font-size="7.4">- categoria: string (TECNICA/COMP)</text>
+      <text x="266" y="125" fill="#0f172a" font-size="7.4">- areaAlvo: string</text>
+      <text x="266" y="138" fill="#0f172a" font-size="7.4">- cargoAlvo: string</text>
+
+      <!-- Class 3: Questionario -->
+      <rect x="490" y="38" width="195" height="132" fill="#ffffff" stroke="#1e40af" stroke-width="1.5"/>
+      <rect x="490" y="38" width="195" height="22" fill="#dbeafe" stroke="#1e40af"/>
+      <text x="587" y="53" fill="#1e3a8a" font-size="9" font-weight="700" text-anchor="middle">Questionario</text>
+      <text x="496" y="73" fill="#0f172a" font-size="7.4">- idQuestionario: int [PK, unique]</text>
+      <text x="496" y="85" fill="#0f172a" font-size="7.4">- titulo: string</text>
+      <text x="496" y="97" fill="#0f172a" font-size="7.4">- versao: int [imutável]</text>
+      <text x="496" y="109" fill="#0f172a" font-size="7.4">- cargoElegivel: string</text>
+      <text x="496" y="121" fill="#0f172a" font-size="7.4">- areaElegivel: string</text>
+      <text x="496" y="133" fill="#0f172a" font-size="7.4">- senioridadeElegivel: string</text>
+      <text x="496" y="145" fill="#0f172a" font-size="7.4">- perguntasJson: text (escala 1..5)</text>
+      <text x="496" y="157" fill="#0f172a" font-size="7.4">- statusPublicacao: string</text>
+
+      <!-- Class 4: CicloAvaliacao -->
+      <rect x="725" y="38" width="180" height="132" fill="#ffffff" stroke="#1e40af" stroke-width="1.5"/>
+      <rect x="725" y="38" width="180" height="22" fill="#dbeafe" stroke="#1e40af"/>
+      <text x="815" y="53" fill="#1e3a8a" font-size="9" font-weight="700" text-anchor="middle">CicloAvaliacao</text>
+      <text x="731" y="73" fill="#0f172a" font-size="7.4">- idCiclo: int [PK, unique]</text>
+      <text x="731" y="85" fill="#0f172a" font-size="7.4">- nomeCiclo: string [unique]</text>
+      <text x="731" y="97" fill="#0f172a" font-size="7.4">- periodicidade: string</text>
+      <text x="731" y="109" fill="#0f172a" font-size="7.4">- dataInicio: date</text>
+      <text x="731" y="121" fill="#0f172a" font-size="7.4">- dataFim: date</text>
+      <text x="731" y="133" fill="#0f172a" font-size="7.4">- limiarAnonimatoK: int (default 3)</text>
+      <text x="731" y="145" fill="#0f172a" font-size="7.4">- statusCiclo: string</text>
+      <text x="731" y="157" fill="#0f172a" font-size="7.4">- idQuestionario: int [FK]</text>
+
+      <!-- Row 2: LogAuditoria, Reuniao1a1, PlanoPDI, AvaliacaoPar -->
+      <!-- Class 5: LogAuditoria -->
+      <rect x="20" y="232" width="195" height="130" fill="#ffffff" stroke="#166534" stroke-width="1.5"/>
+      <rect x="20" y="232" width="195" height="22" fill="#dcfce7" stroke="#166534"/>
+      <text x="117" y="247" fill="#14532d" font-size="9" font-weight="700" text-anchor="middle">LogAuditoria</text>
+      <text x="26" y="267" fill="#0f172a" font-size="7.4">- idLog: int [PK, unique]</text>
+      <text x="26" y="280" fill="#0f172a" font-size="7.4">- idUsuarioSolicitante: int [FK]</text>
+      <text x="26" y="293" fill="#0f172a" font-size="7.4">- idEntidadeAlvo: int</text>
+      <text x="26" y="306" fill="#0f172a" font-size="7.4">- tipoOperacao: string</text>
+      <text x="26" y="319" fill="#0f172a" font-size="7.4">- dataHora: datetime</text>
+      <text x="26" y="332" fill="#0f172a" font-size="7.4">- hashIntegridade: string (SHA-256)</text>
+
+      <!-- Class 6: Reuniao1a1 -->
+      <rect x="260" y="232" width="185" height="130" fill="#ffffff" stroke="#1e40af" stroke-width="1.5"/>
+      <rect x="260" y="232" width="185" height="22" fill="#dbeafe" stroke="#1e40af"/>
+      <text x="352" y="247" fill="#1e3a8a" font-size="9" font-weight="700" text-anchor="middle">Reuniao1a1</text>
+      <text x="266" y="267" fill="#0f172a" font-size="7.4">- idReuniao: int [PK, unique]</text>
+      <text x="266" y="279" fill="#0f172a" font-size="7.4">- idGestor: int [FK]</text>
+      <text x="266" y="291" fill="#0f172a" font-size="7.4">- idColaborador: int [FK]</text>
+      <text x="266" y="303" fill="#0f172a" font-size="7.4">- dataReuniao: date</text>
+      <text x="266" y="315" fill="#0f172a" font-size="7.4">- periodicidade: string</text>
+      <text x="266" y="327" fill="#0f172a" font-size="7.4">- pautaEAnotacoes: text</text>
+      <text x="266" y="339" fill="#0f172a" font-size="7.4">- encaminhamentos: text</text>
+      <text x="266" y="351" fill="#0f172a" font-size="7.4">- idPlanoPDIVinculado: int [0..1, FK]</text>
+
+      <!-- Class 7: PlanoPDI -->
+      <rect x="490" y="232" width="195" height="130" fill="#ffffff" stroke="#1e40af" stroke-width="1.5"/>
+      <rect x="490" y="232" width="195" height="22" fill="#dbeafe" stroke="#1e40af"/>
+      <text x="587" y="247" fill="#1e3a8a" font-size="9" font-weight="700" text-anchor="middle">PlanoPDI</text>
+      <text x="496" y="267" fill="#0f172a" font-size="7.4">- idPlanoPDI: int [PK, unique]</text>
+      <text x="496" y="279" fill="#0f172a" font-size="7.4">- idColaborador: int [FK]</text>
+      <text x="496" y="291" fill="#0f172a" font-size="7.4">- idCompetencia: int [FK]</text>
+      <text x="496" y="303" fill="#0f172a" font-size="7.4">- objetivoDesenvolvimento: string</text>
+      <text x="496" y="315" fill="#0f172a" font-size="7.4">- descricaoAcao: string</text>
+      <text x="496" y="327" fill="#0f172a" font-size="7.4">- responsavelAcao: string</text>
+      <text x="496" y="339" fill="#0f172a" font-size="7.4">- prazoLimite: date</text>
+      <text x="496" y="351" fill="#0f172a" font-size="7.4">- percentualProgresso: int (0..100)</text>
+      <text x="615" y="267" fill="#1e3a8a" font-size="7.1">- statusAcao: string</text>
+
+      <!-- Class 8: AvaliacaoPar -->
+      <rect x="725" y="232" width="180" height="130" fill="#ffffff" stroke="#1e40af" stroke-width="1.5"/>
+      <rect x="725" y="232" width="180" height="22" fill="#dbeafe" stroke="#1e40af"/>
+      <text x="815" y="247" fill="#1e3a8a" font-size="9" font-weight="700" text-anchor="middle">AvaliacaoPar</text>
+      <text x="731" y="267" fill="#0f172a" font-size="7.4">- idAvaliacaoPar: int [PK, unique]</text>
+      <text x="731" y="279" fill="#0f172a" font-size="7.4">- idCiclo: int [FK]</text>
+      <text x="731" y="291" fill="#0f172a" font-size="7.4">- idAvaliadorHash: string</text>
+      <text x="731" y="303" fill="#0f172a" font-size="7.4">- idAvaliado: int [FK]</text>
+      <text x="731" y="315" fill="#0f172a" font-size="7.4">- notaEscala: float (1.0 a 5.0)</text>
+      <text x="731" y="327" fill="#0f172a" font-size="7.4">- comentarioAnonimo: text</text>
+      <text x="731" y="339" fill="#0f172a" font-size="7.4">- statusTarefa: string</text>
+      <text x="731" y="351" fill="#0f172a" font-size="7.4">- dataSubmissao: datetime</text>
+
+      <!-- Associations between classes with Multiplicities and Labels -->
+      <!-- Competencia 1..* <-> 0..* Questionario -->
+      <line x1="445" y1="95" x2="490" y2="95" stroke="#0f172a" stroke-width="1.3"/>
+      <text x="452" y="90" fill="#0f172a" font-size="7" font-weight="700">1..*</text>
+      <text x="474" y="90" fill="#0f172a" font-size="7" font-weight="700">0..*</text>
+      <text x="467" y="106" fill="#1e3a8a" font-size="6.8" text-anchor="middle">avalia ▶</text>
+
+      <!-- Questionario 1 <-> 0..* CicloAvaliacao -->
+      <line x1="685" y1="95" x2="725" y2="95" stroke="#0f172a" stroke-width="1.3"/>
+      <text x="690" y="90" fill="#0f172a" font-size="7" font-weight="700">1</text>
+      <text x="710" y="90" fill="#0f172a" font-size="7" font-weight="700">0..*</text>
+      <text x="705" y="106" fill="#1e3a8a" font-size="6.8" text-anchor="middle">aplica ▶</text>
+
+      <!-- CicloAvaliacao 1 <-> 1..* AvaliacaoPar -->
+      <line x1="815" y1="170" x2="815" y2="232" stroke="#0f172a" stroke-width="1.3"/>
+      <text x="822" y="182" fill="#0f172a" font-size="7" font-weight="700">1</text>
+      <text x="822" y="226" fill="#0f172a" font-size="7" font-weight="700">1..*</text>
+      <text x="785" y="203" fill="#1e3a8a" font-size="6.8">contém ▼</text>
+
+      <!-- Usuario 1 <-> 0..* LogAuditoria -->
+      <line x1="117" y1="183" x2="117" y2="232" stroke="#0f172a" stroke-width="1.3"/>
+      <text x="123" y="194" fill="#0f172a" font-size="7" font-weight="700">1</text>
+      <text x="123" y="226" fill="#0f172a" font-size="7" font-weight="700">0..*</text>
+      <text x="88" y="210" fill="#14532d" font-size="6.8">gera ▼</text>
+
+      <!-- Usuario 1..2 <-> 0..* Reuniao1a1 (routed via middle corridor y=206) -->
+      <polyline points="175,183 175,206 310,206 310,232" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+      <text x="181" y="194" fill="#0f172a" font-size="7" font-weight="700">1</text>
+      <text x="315" y="226" fill="#0f172a" font-size="7" font-weight="700">0..*</text>
+      <text x="242" y="202" fill="#1e3a8a" font-size="6.8" text-anchor="middle">participa ▶</text>
+
+      <!-- Reuniao1a1 0..* <-> 0..1 PlanoPDI -->
+      <line x1="445" y1="295" x2="490" y2="295" stroke="#0f172a" stroke-width="1.3"/>
+      <text x="450" y="290" fill="#0f172a" font-size="7" font-weight="700">0..*</text>
+      <text x="474" y="290" fill="#0f172a" font-size="7" font-weight="700">0..1</text>
+      <text x="467" y="306" fill="#1e3a8a" font-size="6.8" text-anchor="middle">vincula ▶</text>
+
+      <!-- Competencia 1 <-> 0..* PlanoPDI (routed via middle corridor y=194) -->
+      <polyline points="352,153 352,194 540,194 540,232" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+      <text x="358" y="165" fill="#0f172a" font-size="7" font-weight="700">1</text>
+      <text x="545" y="226" fill="#0f172a" font-size="7" font-weight="700">0..*</text>
+      <text x="446" y="190" fill="#1e3a8a" font-size="6.8" text-anchor="middle">desenvolve ▶</text>
+
+      <!-- Usuario 1 <-> 0..* PlanoPDI (routed via corridor y=218) -->
+      <polyline points="205,183 205,218 510,218 510,232" fill="none" stroke="#0f172a" stroke-width="1.1" stroke-dasharray="4,2"/>
+      <text x="415" y="215" fill="#1e3a8a" font-size="6.6" text-anchor="middle">possui PDI ▶</text>
+
+      <!-- Legend -->
+      <rect x="20" y="376" width="885" height="44" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="30" y="390" fill="#0f172a" font-size="7.6" font-weight="700">LEGENDA (UML 2.5 — DIAGRAMA DE CLASSES DE DADOS SEM OPERAÇÕES — APÊNDICE 2, ITENS a, e):</text>
+      <text x="30" y="403" fill="#334155" font-size="7.3">■ Retângulo em 2 compartimentos: Classe de Dados Persistente (Nome + Atributos conceituais sem métodos) &nbsp;|&nbsp; [PK]: Identificador &nbsp;|&nbsp; [FK]: Referência &nbsp;|&nbsp; [unique]: Unicidade</text>
+      <text x="30" y="414" fill="#334155" font-size="7.3">━━ Linha contínua com multiplicidade (1, 0..1, 0..*, 1..*) e seta de sentido de leitura (▶ / ▼): Associação entre classes de dados persistentes.</text>
+    </svg>
+  </div>
+  <p style="font-size:8pt; color:#475569; text-align:center; margin-top:2px;"><strong>Figura 5.9 — Diagrama UML de Classes de Dados (<code>DCD-01</code>) sem operações, integrando o Esquema Conceitual de Banco de Dados (<code>ECBD-01</code>).</strong> Fonte: elaborada pelos autores.</p>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 5.3.3 DICIONÁRIO DE DADOS CONCEITUAIS (DDC-01)                        -->
+<!-- ===================================================================== -->
+<section class="doc-page" id="parte3-secao5-ddc">
+  <div class="marco-badge">Parte III — Seção 5.3.3: Dicionário de Dados Conceituais (DDC-01)</div>
+  <h4>5.3.3 Dicionário de Dados Conceituais (<code>DDC-01</code>)</h4>
+  <div class="meta-tag" style="background:#eff6ff; border-left:4px solid #2563eb; padding:5px 10px; font-size:8pt; margin-bottom:8px;">
+    <strong>ID do Modelo:</strong> <code>DDC-01</code> (integrante do <code>ECBD-01</code>) &nbsp;|&nbsp;
+    <strong>Título:</strong> Dicionário de Dados Conceituais das 8 Classes Persistentes &nbsp;|&nbsp;
+    <strong>Perspectiva Única:</strong> Dados &nbsp;|&nbsp;
+    <strong>Foco Exclusivo:</strong> Projeto (Dicionário Conceitual de Dados Persistentes — Especificação Textual Não-UML) &nbsp;|&nbsp;
+    <strong>Propósito:</strong> Definir semântica, domínio, obrigatoriedade e correspondência com os protótipos de IHC (<code>PIhc-01</code> a <code>PIhc-05</code>) para todas as 8 classes de <code>DCD-01</code> (Apêndice 2, itens <code>a</code> e <code>f</code>) &nbsp;|&nbsp;
+    <strong>Público-Alvo:</strong> Administradores de Dados (<code>STK-05</code>), DPO (<code>STK-04</code>) e Desenvolvedores (<code>STK-08</code>) &nbsp;|&nbsp;
+    <strong>Acrônimos Definidos:</strong> DDC (Dicionário de Dados Conceituais), PK (Chave Primária), FK (Chave Estrangeira), PIhc (Protótipo de IHC), UTC (Tempo Universal Coordenado) &nbsp;|&nbsp;
+    <strong>Referências:</strong> (LARMAN, 2007; BRASIL, 2018)
+  </div>
+
+  <table class="matrix-table">
+    <caption><strong>Tabela 5.2 — Dicionário de Dados Conceituais (<code>DDC-01</code>) com mapeamento 1:1 para as classes de <code>DCD-01</code> e telas de <code>PIhc</code>.</strong> Fonte: elaborada pelos autores.</caption>
+    <thead>
+      <tr>
+        <th style="width:13%;">Classe (<code>DCD-01</code>)</th>
+        <th style="width:17%;">Atributo Conceitual</th>
+        <th style="width:14%;">Domínio / Restrição</th>
+        <th style="width:42%;">Descrição Semântica no Domínio de Feedback e Competências</th>
+        <th style="width:14%;">Consistência com IHC (<code>PIhc</code>)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="5"><strong>1. <code>Usuario</code></strong><br>Representa todo colaborador, gestor ou analista de RH/DHO cadastrado.</td>
+        <td><code>idUsuario</code></td>
+        <td>Inteiro [PK, Unique]</td>
+        <td>Identificador único permanente da conta de usuário no sistema.</td>
+        <td>Sessão JWT / Todas</td>
+      </tr>
+      <tr>
+        <td><code>nome</code>, <code>email</code></td>
+        <td>Texto [Email Unique]</td>
+        <td>Nome civil completo e endereço de e-mail corporativo usado como login (<code>RF-001</code>, <code>RF-002</code>).</td>
+        <td><code>TELA-03</code>, <code>TELA-05</code>, <code>TELA-12</code></td>
+      </tr>
+      <tr>
+        <td><code>senhaHash</code></td>
+        <td>Texto (Hash Argon2id)</td>
+        <td>Credencial criptografada com sal; jamais trafega em DTOs ou logs (<code>RNF-002</code>).</td>
+        <td>Oculto (Login)</td>
+      </tr>
+      <tr>
+        <td><code>perfilRBAC</code></td>
+        <td>Enum (<code>COLABORADOR</code>, <code>GESTOR</code>, <code>RH_DHO</code>)</td>
+        <td>Papel de controle de acesso validado no servidor em toda requisição (<code>RF-003</code>, <code>RNF-003</code>).</td>
+        <td>Menus <code>TELA-01..12</code></td>
+      </tr>
+      <tr>
+        <td><code>cargo</code>, <code>area</code>, <code>senioridade</code>, <code>idGestor</code>, <code>ativo</code></td>
+        <td>Texto / FK Auto / Booleano</td>
+        <td>Lotação organizacional para elegibilidade de questionários e vínculo hierárquico com o líder direto (<code>RF-004</code>).</td>
+        <td><code>TELA-03</code>, <code>TELA-04</code>, <code>TELA-11</code>, <code>TELA-12</code></td>
+      </tr>
+      <tr>
+        <td rowspan="3"><strong>2. <code>Competencia</code></strong><br>Item do catálogo de habilidades avaliadas.</td>
+        <td><code>idCompetencia</code>, <code>codigo</code></td>
+        <td>Inteiro [PK] / Texto [Unique]</td>
+        <td>Identificador interno e código mnemônico da competência (ex.: <code>COMP-TEC-04</code>).</td>
+        <td><code>TELA-06</code>, <code>TELA-11</code></td>
+      </tr>
+      <tr>
+        <td><code>nome</code>, <code>categoria</code></td>
+        <td>Texto / Enum (<code>TECNICA</code>, <code>COMPORTAMENTAL</code>)</td>
+        <td>Título e natureza da competência avaliada nos questionários e desenvolvida no PDI (<code>RF-007</code>).</td>
+        <td><code>TELA-06</code>, <code>TELA-08</code>, <code>TELA-09</code>, <code>TELA-11</code></td>
+      </tr>
+      <tr>
+        <td><code>areaAlvo</code>, <code>cargoAlvo</code></td>
+        <td>Texto</td>
+        <td>Área e cargo aos quais a competência é aplicável (<code>RF-009</code>).</td>
+        <td><code>TELA-11</code></td>
+      </tr>
+      <tr>
+        <td rowspan="4"><strong>3. <code>Questionario</code></strong><br>Instrumento avaliativo versionado e imutável.</td>
+        <td><code>idQuestionario</code>, <code>titulo</code></td>
+        <td>Inteiro [PK] / Texto</td>
+        <td>Identificador único da versão do instrumento e seu título descritivo (<code>RF-008</code>).</td>
+        <td><code>TELA-02</code>, <code>TELA-11</code></td>
+      </tr>
+      <tr>
+        <td><code>versao</code></td>
+        <td>Inteiro (&ge; 1, Imutável)</td>
+        <td>Número sequencial da versão publicada; preserva histórico de ciclos encerrados (<code>RF-011</code>).</td>
+        <td><code>TELA-11</code> (v2.0)</td>
+      </tr>
+      <tr>
+        <td><code>cargoElegivel</code>, <code>areaElegivel</code>, <code>senioridadeElegivel</code></td>
+        <td>Texto</td>
+        <td>Critérios de perfil profissional a que o modelo se aplica (<code>RF-009</code>, <code>RN-02</code>).</td>
+        <td><code>TELA-02</code>, <code>TELA-11</code></td>
+      </tr>
+      <tr>
+        <td><code>perguntasJson</code>, <code>statusPublicacao</code></td>
+        <td>Texto Estruturado / Enum (<code>RASCUNHO</code>, <code>PROPOSTA_GESTOR</code>, <code>PUBLICADO</code>)</td>
+        <td>Estrutura de enunciados, tipos de resposta (escala 1..5, múltipla escolha, texto) e estado de aprovação pelo RH (<code>RF-008</code>, <code>RF-010</code>).</td>
+        <td><code>TELA-06</code>, <code>TELA-11</code></td>
+      </tr>
+      <tr>
+        <td rowspan="4"><strong>4. <code>CicloAvaliacao</code></strong><br>Período oficial de avaliação de desempenho.</td>
+        <td><code>idCiclo</code>, <code>nomeCiclo</code></td>
+        <td>Inteiro [PK] / Texto [Unique]</td>
+        <td>Identificador e nome oficial do ciclo (ex.: "Ciclo de Avaliação 2026/2" — <code>RF-012</code>).</td>
+        <td><code>TELA-01</code>, <code>TELA-02</code>, <code>TELA-04</code></td>
+      </tr>
+      <tr>
+        <td><code>periodicidade</code>, <code>dataInicio</code>, <code>dataFim</code></td>
+        <td>Texto / Data (<code>dataInicio &lt;= dataFim</code>)</td>
+        <td>Periodicidade (semestral/anual) e janela temporal de vigência do ciclo (<code>RN-UC04-01</code>).</td>
+        <td><code>TELA-01</code>, <code>TELA-02</code></td>
+      </tr>
+      <tr>
+        <td><code>limiarAnonimatoK</code></td>
+        <td>Inteiro (&ge; 3, padrão 3)</td>
+        <td>Quantidade mínima de respostas de pares exigida para exibir resultados agregados (<code>RF-019</code>, <code>RNF-005</code>).</td>
+        <td><code>TELA-03</code>, <code>TELA-06</code></td>
+      </tr>
+      <tr>
+        <td><code>statusCiclo</code>, <code>idQuestionario</code></td>
+        <td>Enum (<code>CONFIGURADO</code>, <code>ABERTO</code>, <code>ENCERRADO</code>) / FK</td>
+        <td>Estado operacional do ciclo (quando <code>ENCERRADO</code>, bloqueia alterações de notas — <code>RF-022</code>) e modelo associado.</td>
+        <td><code>TELA-01</code>, <code>TELA-04</code>, <code>TELA-07</code></td>
+      </tr>
+      <tr>
+        <td rowspan="4"><strong>5. <code>AvaliacaoPar</code></strong><br>Registro de avaliação 360º com proteção de identidade.</td>
+        <td><code>idAvaliacaoPar</code>, <code>idCiclo</code>, <code>idAvaliado</code></td>
+        <td>Inteiro [PK] / FKs</td>
+        <td>Identificador da avaliação, ciclo a que pertence e colaborador avaliado (<code>RF-015</code>).</td>
+        <td><code>TELA-05</code>, <code>TELA-06</code>, <code>TELA-07</code></td>
+      </tr>
+      <tr>
+        <td><code>idAvaliadorHash</code></td>
+        <td>Texto (Hash SHA-256 c/ Sal do Ciclo)</td>
+        <td>Token unidirecional que impede submissão duplicada (<code>CA-UC07-04</code>) sem expor o autor nos relatórios ao avaliado/gestor (<code>RNF-005</code>).</td>
+        <td>Oculto por Sigilo (<code>TELA-06</code>)</td>
+      </tr>
+      <tr>
+        <td><code>notaEscala</code>, <code>comentarioAnonimo</code></td>
+        <td>Decimal (1,0 &le; nota &le; 5,0) / Texto</td>
+        <td>Nota atribuída na escala de 1 a 5 e feedback qualitativo (só liberados em agregado se <em>n</em> &ge; <em>k</em> — <code>RF-044</code>).</td>
+        <td><code>TELA-06</code></td>
+      </tr>
+      <tr>
+        <td><code>statusTarefa</code>, <code>dataSubmissao</code></td>
+        <td>Enum (<code>NAO_INICIADO</code>, <code>EM_ANDAMENTO</code>, <code>CONCLUIDO</code>, <code>ATRASADO</code>) / DataHora</td>
+        <td>Situação da tarefa para acompanhamento de pendências sem revelar a nota (<code>RF-020</code>, <code>RF-036</code>).</td>
+        <td><code>TELA-04</code>, <code>TELA-05</code>, <code>TELA-07</code></td>
+      </tr>
+      <tr>
+        <td rowspan="3"><strong>6. <code>Reuniao1a1</code></strong><br>Registro de sessão <em>one-on-one</em> gestor–liderado.</td>
+        <td><code>idReuniao</code>, <code>idGestor</code>, <code>idColaborador</code></td>
+        <td>Inteiro [PK] / FKs</td>
+        <td>Identificador da sessão 1:1 e vínculo estrito entre o gestor e seu liderado direto (<code>RF-026</code>).</td>
+        <td><code>TELA-12</code></td>
+      </tr>
+      <tr>
+        <td><code>dataReuniao</code>, <code>periodicidade</code></td>
+        <td>Data / Enum (<code>SEMANAL</code>, <code>QUINZENAL</code>, <code>MENSAL</code>)</td>
+        <td>Data de realização e cadência configurada para emissão de lembretes (<code>RF-026</code>, <code>RF-037</code>).</td>
+        <td><code>TELA-12</code></td>
+      </tr>
+      <tr>
+        <td><code>pautaEAnotacoes</code>, <code>encaminhamentos</code>, <code>idPlanoPDIVinculado</code></td>
+        <td>Texto / FK Opcional [0..1]</td>
+        <td>Pontos discutidos, feedbacks alinhados e vínculo rastreável com a ação do PDI (<code>RF-025</code>, <code>RF-027</code>).</td>
+        <td><code>TELA-12</code>, <code>TELA-08</code></td>
+      </tr>
+      <tr>
+        <td rowspan="3"><strong>7. <code>PlanoPDI</code></strong><br>Plano e ação de desenvolvimento individual.</td>
+        <td><code>idPlanoPDI</code>, <code>idColaborador</code>, <code>idCompetencia</code></td>
+        <td>Inteiro [PK] / FKs</td>
+        <td>Identificador da ação de desenvolvimento, titular do PDI e competência trabalhada (<code>RF-028</code>).</td>
+        <td><code>TELA-08</code>, <code>TELA-09</code></td>
+      </tr>
+      <tr>
+        <td><code>objetivoDesenvolvimento</code>, <code>descricaoAcao</code>, <code>responsavelAcao</code></td>
+        <td>Texto (Obrigatórios)</td>
+        <td>Meta formativa, descrição da atividade prática e responsável designado (<code>RN-UC15-01</code>).</td>
+        <td><code>TELA-08</code>, <code>TELA-09</code>, <code>TELA-10</code></td>
+      </tr>
+      <tr>
+        <td><code>prazoLimite</code>, <code>percentualProgresso</code>, <code>statusAcao</code></td>
+        <td>Data / Inteiro (0 &le; <em>p</em> &le; 100) / Enum (<code>NAO_INICIADO</code>, <code>EM_ANDAMENTO</code>, <code>CONCLUIDO</code>)</td>
+        <td>Prazo pactuado, percentual de evolução e estado corrente da ação do PDI (<code>RF-029</code>, <code>RF-030</code>).</td>
+        <td><code>TELA-08</code>, <code>TELA-09</code>, <code>TELA-10</code></td>
+      </tr>
+      <tr>
+        <td rowspan="3"><strong>8. <code>LogAuditoria</code></strong><br>Trilha imutável de auditoria e conformidade LGPD.</td>
+        <td><code>idLog</code>, <code>idUsuarioSolicitante</code>, <code>idEntidadeAlvo</code></td>
+        <td>Inteiro [PK] / FK / Inteiro</td>
+        <td>Número sequencial do evento, autor da operação autenticada e registro afetado (<code>RF-046</code>).</td>
+        <td>Painel Auditoria DPO</td>
+      </tr>
+      <tr>
+        <td><code>tipoOperacao</code>, <code>dataHora</code></td>
+        <td>Texto / Timestamp UTC</td>
+        <td>Código da operação executada (ex.: <code>ENCERRAR_CICLO</code>, <code>SUBMETER_PAR_360</code>, <code>ATUALIZAR_PDI</code>) e instante exato.</td>
+        <td>Comprovante <code>TELA-07</code></td>
+      </tr>
+      <tr>
+        <td><code>hashIntegridade</code></td>
+        <td>Texto Fixo (64 chars Hex SHA-256)</td>
+        <td>Resumo criptográfico SHA-256 do estado gravado para detecção de adulteração (<code>RNF-006</code>).</td>
+        <td>Invisível (Backend)</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 5.3.4 DIAGRAMAS UML DE SEQUÊNCIA ENTRE COMPONENTES (DSeq-Cmp-01..05)  -->
+<!-- ===================================================================== -->
+<section class="doc-page" id="parte3-secao5-dseq-cmp">
+  <div class="marco-badge">Parte III — Seção 5.3.4: Diagramas UML de Sequência entre Componentes (Nível 3)</div>
+  <h4>5.3.4 Diagramas UML de Sequência com Mensagens entre Componentes (<code>DSeq-Cmp-01</code> a <code>DSeq-Cmp-05</code>)</h4>
+  <div class="meta-tag" style="background:#eff6ff; border-left:4px solid #2563eb; padding:5px 10px; font-size:8pt; margin-bottom:8px;">
+    <strong>IDs dos Modelos:</strong> <code>DSeq-Cmp-01</code> a <code>DSeq-Cmp-05</code> &nbsp;|&nbsp;
+    <strong>Perspectiva Única:</strong> Comportamento &nbsp;|&nbsp;
+    <strong>Foco Exclusivo:</strong> Projeto (Interações entre Componentes Arquiteturais da Solução — Nível 3) &nbsp;|&nbsp;
+    <strong>Propósito:</strong> Detalhar as mensagens síncronas e retornos trocados entre os 12 componentes de <code>DCmp-01..04</code> e o <code>ECBD-01</code> para realizar as atividades de software dos processos <code>DPN-01..05</code>, referenciando todas as 8 classes de dados de <code>DCD-01</code> (Apêndice 2, itens <code>e</code> e <code>n</code>) &nbsp;|&nbsp;
+    <strong>Público-Alvo:</strong> Arquitetos e Desenvolvedores (<code>STK-08</code>) &nbsp;|&nbsp;
+    <strong>Acrônimos Definidos:</strong> sd (Sequence Diagram), JWT (JSON Web Token), RBAC (Role-Based Access Control), DTO (Data Transfer Object), JDBC (Java Database Connectivity), ACID (Atomicidade, Consistência, Isolamento e Durabilidade) &nbsp;|&nbsp;
+    <strong>Referências:</strong> (LARMAN, 2007; OMG, 2017)
+  </div>
+
+  <!-- Diagram 1: DSeq-Cmp-01 (UC03) e DSeq-Cmp-02 (UC04) -->
+  <div class="img-box" style="margin:6px 0;">
+    <svg viewBox="0 0 920 355" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-height:102mm; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; font-family:'Segoe UI',Arial,sans-serif;">
+      <defs>
+        <marker id="arr-seq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+        </marker>
+        <marker id="arr-seq-ret" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9" fill="none" stroke="#15803d" stroke-width="1.5"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="920" height="24" fill="#0f172a"/>
+      <text x="460" y="16" fill="#ffffff" font-size="9.5" font-weight="700" text-anchor="middle">[DSeq-Cmp-01 e DSeq-Cmp-02] SEQUÊNCIA ENTRE COMPONENTES — UC03 (QUESTIONÁRIOS) E UC04 (CICLOS DE AVALIAÇÃO)</text>
+
+      <!-- 7 Lifelines (7 ± 2 rule: 7 lifelines!) -->
+      <rect x="18" y="32" width="110" height="28" rx="3" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="73" y="45" fill="#1e3a8a" font-size="7.5" font-weight="700" text-anchor="middle">:UI_Controller /</text>
+      <text x="73" y="55" fill="#1e3a8a" font-size="7.2" text-anchor="middle">:View_Templates</text>
+
+      <rect x="148" y="32" width="105" height="28" rx="3" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="200" y="45" fill="#1e3a8a" font-size="7.5" font-weight="700" text-anchor="middle">:API_Client</text>
+      <text x="200" y="55" fill="#475569" font-size="6.8" text-anchor="middle">(Frontend Boundary)</text>
+
+      <rect x="273" y="32" width="115" height="28" rx="3" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="330" y="45" fill="#312e81" font-size="7.3" font-weight="700" text-anchor="middle">:Request_Validators /</text>
+      <text x="330" y="55" fill="#312e81" font-size="7.2" text-anchor="middle">:REST_Controllers</text>
+
+      <rect x="408" y="32" width="118" height="28" rx="3" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="467" y="45" fill="#312e81" font-size="7.3" font-weight="700" text-anchor="middle">:Domain_Services /</text>
+      <text x="467" y="55" fill="#312e81" font-size="6.8" text-anchor="middle">:Business_Rules_Val</text>
+
+      <rect x="546" y="32" width="112" height="28" rx="3" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="602" y="45" fill="#312e81" font-size="7.3" font-weight="700" text-anchor="middle">:Domain_Entities /</text>
+      <text x="602" y="55" fill="#312e81" font-size="7.2" text-anchor="middle">:DTO_Mappers</text>
+
+      <rect x="678" y="32" width="115" height="28" rx="3" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="735" y="45" fill="#312e81" font-size="7.2" font-weight="700" text-anchor="middle">:DAO_Implementation /</text>
+      <text x="735" y="55" fill="#312e81" font-size="7" text-anchor="middle">:Query_Builder</text>
+
+      <rect x="810" y="32" width="96" height="28" rx="3" fill="#dcfce7" stroke="#16a34a"/>
+      <text x="858" y="45" fill="#14532d" font-size="7.2" font-weight="700" text-anchor="middle">:DB_Connector</text>
+      <text x="858" y="55" fill="#166534" font-size="6.8" text-anchor="middle">[ECBD-01]</text>
+
+      <!-- Lifeline vertical dashed lines -->
+      <line x1="73" y1="60" x2="73" y2="315" stroke="#94a3b8" stroke-dasharray="4,3"/>
+      <line x1="200" y1="60" x2="200" y2="315" stroke="#94a3b8" stroke-dasharray="4,3"/>
+      <line x1="330" y1="60" x2="330" y2="315" stroke="#94a3b8" stroke-dasharray="4,3"/>
+      <line x1="467" y1="60" x2="467" y2="315" stroke="#94a3b8" stroke-dasharray="4,3"/>
+      <line x1="602" y1="60" x2="602" y2="315" stroke="#94a3b8" stroke-dasharray="4,3"/>
+      <line x1="735" y1="60" x2="735" y2="315" stroke="#94a3b8" stroke-dasharray="4,3"/>
+      <line x1="858" y1="60" x2="858" y2="315" stroke="#94a3b8" stroke-dasharray="4,3"/>
+
+      <!-- Frame 1: DSeq-Cmp-01 (UC03 - Configurar e Publicar Questionário Versionado) -->
+      <rect x="8" y="66" width="904" height="114" fill="none" stroke="#2563eb" stroke-width="1.2"/>
+      <rect x="8" y="66" width="235" height="15" fill="#dbeafe" stroke="#2563eb"/>
+      <text x="14" y="77" fill="#1e3a8a" font-size="7.2" font-weight="700">sd DSeq-Cmp-01 (UC03 / DPN-01: Publicar Questionário)</text>
+
+      <line x1="73" y1="90" x2="198" y2="90" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq)"/>
+      <text x="135" y="86" fill="#0f172a" font-size="6.8" text-anchor="middle">1: submeterModelo(dto)</text>
+
+      <line x1="200" y1="102" x2="328" y2="102" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq)"/>
+      <text x="264" y="98" fill="#0f172a" font-size="6.8" text-anchor="middle">2: POST /api/v1/questionarios (JWT)</text>
+
+      <line x1="330" y1="115" x2="465" y2="115" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq)"/>
+      <text x="397" y="111" fill="#0f172a" font-size="6.8" text-anchor="middle">3: validarRBAC(RH_DHO) + publicar()</text>
+
+      <line x1="467" y1="128" x2="600" y2="128" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq)"/>
+      <text x="533" y="124" fill="#0f172a" font-size="6.8" text-anchor="middle">4: vincular(Competencia, Questionario v++)</text>
+
+      <line x1="467" y1="143" x2="733" y2="143" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq)"/>
+      <text x="600" y="139" fill="#0f172a" font-size="6.8" text-anchor="middle">5: salvarVersaoImutavel(Questionario, LogAuditoria)</text>
+
+      <line x1="735" y1="155" x2="856" y2="155" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq)"/>
+      <text x="795" y="151" fill="#0f172a" font-size="6.8" text-anchor="middle">6: INSERT JDBC ACID</text>
+
+      <line x1="856" y1="170" x2="75" y2="170" stroke="#15803d" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arr-seq-ret)"/>
+      <text x="465" y="166" fill="#15803d" font-size="6.8" font-weight="700" text-anchor="middle">7: Retorno HTTP 201 Created (QuestionarioPublicadoDTO v2.0 → Atualiza View_Templates TELA-11)</text>
+
+      <!-- Frame 2: DSeq-Cmp-02 (UC04 - Gerenciar e Encerrar Ciclo de Avaliação) -->
+      <rect x="8" y="188" width="904" height="122" fill="none" stroke="#4f46e5" stroke-width="1.2"/>
+      <rect x="8" y="188" width="250" height="15" fill="#e0e7ff" stroke="#4f46e5"/>
+      <text x="14" y="199" fill="#312e81" font-size="7.2" font-weight="700">sd DSeq-Cmp-02 (UC04 / DPN-02: Abrir e Encerrar Ciclo)</text>
+
+      <line x1="73" y1="212" x2="328" y2="212" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq)"/>
+      <text x="200" y="208" fill="#0f172a" font-size="6.8" text-anchor="middle">1: PATCH /api/v1/ciclos/14/encerrar (Cookie JWT RH_DHO)</text>
+
+      <line x1="330" y1="226" x2="465" y2="226" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq)"/>
+      <text x="397" y="222" fill="#0f172a" font-size="6.8" text-anchor="middle">2: encerrarCicloAvaliacao(idUsuarioRH, idCiclo)</text>
+
+      <line x1="467" y1="240" x2="733" y2="240" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq)"/>
+      <text x="600" y="236" fill="#0f172a" font-size="6.8" text-anchor="middle">3: buscarCicloEAvaliacoes(CicloAvaliacao, AvaliacaoPar, Usuario)</text>
+
+      <line x1="467" y1="255" x2="600" y2="255" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq)"/>
+      <text x="533" y="251" fill="#0f172a" font-size="6.8" text-anchor="middle">4: consolidarNotas() + bloquearEdicao(ENCERRADO)</text>
+
+      <line x1="467" y1="270" x2="733" y2="270" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq)"/>
+      <text x="600" y="266" fill="#0f172a" font-size="6.8" text-anchor="middle">5: atualizarStatusCiclo() + gravarAuditoria(LogAuditoria SHA-256)</text>
+
+      <line x1="735" y1="283" x2="856" y2="283" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq)"/>
+      <text x="795" y="279" fill="#0f172a" font-size="6.8" text-anchor="middle">6: COMMIT Transação ACID</text>
+
+      <line x1="856" y1="299" x2="75" y2="299" stroke="#15803d" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arr-seq-ret)"/>
+      <text x="465" y="295" fill="#15803d" font-size="6.8" font-weight="700" text-anchor="middle">7: Retorno HTTP 200 OK (CicloResumoDTO status="ENCERRADO" → Atualiza View_Templates TELA-04)</text>
+
+      <!-- Legend -->
+      <rect x="8" y="316" width="904" height="32" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="18" y="329" fill="#0f172a" font-size="7.4" font-weight="700">LEGENDA (UML 2.5 — DIAGRAMA DE SEQUÊNCIA DE COMPONENTES):</text>
+      <text x="275" y="329" fill="#334155" font-size="7.2">▭ Topo: Instância de Componente (:Nome) &nbsp;|&nbsp; ┆ Linha tracejada vertical: Linha de vida &nbsp;|&nbsp; ━━▶ Chamada síncrona &nbsp;|&nbsp; ┅┅▶ Mensagem de retorno.</text>
+      <text x="18" y="341" fill="#475569" font-size="7.1">Consistência Apêndice 2 (itens e, n): Referencia as classes Usuario, Competencia, Questionario, CicloAvaliacao, AvaliacaoPar e LogAuditoria de DCD-01.</text>
+    </svg>
+  </div>
+  <p style="font-size:8pt; color:#475569; text-align:center; margin-top:2px;"><strong>Figura 5.10 — Diagramas UML de Sequência entre Componentes <code>DSeq-Cmp-01</code> (<code>UC03</code>) e <code>DSeq-Cmp-02</code> (<code>UC04</code>).</strong> Fonte: elaborada pelos autores.</p>
+
+  <!-- Diagram 2: DSeq-Cmp-03 (UC07), DSeq-Cmp-04 (UC14) e DSeq-Cmp-05 (UC15) -->
+  <div class="img-box" style="margin:6px 0;">
+    <svg viewBox="0 0 920 365" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-height:105mm; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; font-family:'Segoe UI',Arial,sans-serif;">
+      <defs>
+        <marker id="arr-seq2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+        </marker>
+        <marker id="arr-seq-ret2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9" fill="none" stroke="#15803d" stroke-width="1.5"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="920" height="24" fill="#0f172a"/>
+      <text x="460" y="16" fill="#ffffff" font-size="9.5" font-weight="700" text-anchor="middle">[DSeq-Cmp-03 a DSeq-Cmp-05] SEQUÊNCIA ENTRE COMPONENTES — UC07 (360º), UC14 (REUNIÃO 1:1) E UC15 (PDI)</text>
+
+      <!-- 7 Lifelines -->
+      <rect x="18" y="30" width="110" height="26" rx="3" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="73" y="46" fill="#1e3a8a" font-size="7.3" font-weight="700" text-anchor="middle">:UI_Controller / View</text>
+
+      <rect x="148" y="30" width="105" height="26" rx="3" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="200" y="46" fill="#1e3a8a" font-size="7.3" font-weight="700" text-anchor="middle">:API_Client</text>
+
+      <rect x="273" y="30" width="115" height="26" rx="3" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="330" y="46" fill="#312e81" font-size="7.3" font-weight="700" text-anchor="middle">:REST_Ctrl / Req_Val</text>
+
+      <rect x="408" y="30" width="118" height="26" rx="3" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="467" y="46" fill="#312e81" font-size="7.3" font-weight="700" text-anchor="middle">:Domain_Services / Val</text>
+
+      <rect x="546" y="30" width="112" height="26" rx="3" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="602" y="46" fill="#312e81" font-size="7.3" font-weight="700" text-anchor="middle">:Domain_Entities / DTO</text>
+
+      <rect x="678" y="30" width="115" height="26" rx="3" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="735" y="46" fill="#312e81" font-size="7.3" font-weight="700" text-anchor="middle">:DAO_Impl / Query_Bld</text>
+
+      <rect x="810" y="30" width="96" height="26" rx="3" fill="#dcfce7" stroke="#16a34a"/>
+      <text x="858" y="46" fill="#14532d" font-size="7.3" font-weight="700" text-anchor="middle">:DB_Conn [ECBD-01]</text>
+
+      <line x1="73" y1="56" x2="73" y2="330" stroke="#94a3b8" stroke-dasharray="4,3"/>
+      <line x1="200" y1="56" x2="200" y2="330" stroke="#94a3b8" stroke-dasharray="4,3"/>
+      <line x1="330" y1="56" x2="330" y2="330" stroke="#94a3b8" stroke-dasharray="4,3"/>
+      <line x1="467" y1="56" x2="467" y2="330" stroke="#94a3b8" stroke-dasharray="4,3"/>
+      <line x1="602" y1="56" x2="602" y2="330" stroke="#94a3b8" stroke-dasharray="4,3"/>
+      <line x1="735" y1="56" x2="735" y2="330" stroke="#94a3b8" stroke-dasharray="4,3"/>
+      <line x1="858" y1="56" x2="858" y2="330" stroke="#94a3b8" stroke-dasharray="4,3"/>
+
+      <!-- Frame 1: DSeq-Cmp-03 (UC07 - Avaliar Pares 360º com k-Anonimato) -->
+      <rect x="8" y="62" width="904" height="86" fill="none" stroke="#2563eb" stroke-width="1.2"/>
+      <rect x="8" y="62" width="255" height="14" fill="#dbeafe" stroke="#2563eb"/>
+      <text x="14" y="72" fill="#1e3a8a" font-size="7" font-weight="700">sd DSeq-Cmp-03 (UC07 / DPN-03: Avaliar Pares 360º)</text>
+
+      <line x1="73" y1="84" x2="328" y2="84" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq2)"/>
+      <text x="200" y="80" fill="#0f172a" font-size="6.7" text-anchor="middle">1: POST /api/v1/avaliacoes-pares (nota 1..5, comentario)</text>
+      <line x1="330" y1="96" x2="465" y2="96" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq2)"/>
+      <text x="397" y="92" fill="#0f172a" font-size="6.7" text-anchor="middle">2: submeterAvaliacaoPar() + gerarHashAvaliador()</text>
+      <line x1="467" y1="109" x2="733" y2="109" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq2)"/>
+      <text x="600" y="105" fill="#0f172a" font-size="6.7" text-anchor="middle">3: gravarRespostaAnonima(AvaliacaoPar, CicloAvaliacao) + verificarLimiar(k ≥ 3)</text>
+      <line x1="735" y1="121" x2="856" y2="121" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq2)"/>
+      <text x="795" y="117" fill="#0f172a" font-size="6.7" text-anchor="middle">4: INSERT JDBC + Audit</text>
+      <line x1="856" y1="138" x2="75" y2="138" stroke="#15803d" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arr-seq-ret2)"/>
+      <text x="465" y="134" fill="#15803d" font-size="6.7" font-weight="700" text-anchor="middle">5: HTTP 201 Created (ComprovanteAvaliacaoDTO sem idAvaliador → Renderiza TELA-07)</text>
+
+      <!-- Frame 2: DSeq-Cmp-04 (UC14 - Registrar Reunião 1:1 vinculada ao PDI) -->
+      <rect x="8" y="153" width="904" height="84" fill="none" stroke="#4f46e5" stroke-width="1.2"/>
+      <rect x="8" y="153" width="265" height="14" fill="#e0e7ff" stroke="#4f46e5"/>
+      <text x="14" y="163" fill="#312e81" font-size="7" font-weight="700">sd DSeq-Cmp-04 (UC14 / DPN-04: Registrar Reunião 1:1)</text>
+
+      <line x1="73" y1="175" x2="328" y2="175" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq2)"/>
+      <text x="200" y="171" fill="#0f172a" font-size="6.7" text-anchor="middle">1: POST /api/v1/reunioes-1a1 (idColaborador, pauta, idPlanoPDI)</text>
+      <line x1="330" y1="187" x2="465" y2="187" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq2)"/>
+      <text x="397" y="183" fill="#0f172a" font-size="6.7" text-anchor="middle">2: validarVinculoHierarquico(Usuario.idGestor) + registrar1a1()</text>
+      <line x1="467" y1="200" x2="733" y2="200" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq2)"/>
+      <text x="600" y="196" fill="#0f172a" font-size="6.7" text-anchor="middle">3: persistirReuniaoEVinculo(Reuniao1a1, PlanoPDI, LogAuditoria)</text>
+      <line x1="735" y1="212" x2="856" y2="212" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq2)"/>
+      <text x="795" y="208" fill="#0f172a" font-size="6.7" text-anchor="middle">4: INSERT / UPDATE JDBC</text>
+      <line x1="856" y1="228" x2="75" y2="228" stroke="#15803d" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arr-seq-ret2)"/>
+      <text x="465" y="224" fill="#15803d" font-size="6.7" font-weight="700" text-anchor="middle">5: HTTP 201 Created (Reuniao1a1DTO vinculada ao PDI → Atualiza TELA-12)</text>
+
+      <!-- Frame 3: DSeq-Cmp-05 (UC15 - Gerenciar e Atualizar Progresso do PDI) -->
+      <rect x="8" y="242" width="904" height="86" fill="none" stroke="#16a34a" stroke-width="1.2"/>
+      <rect x="8" y="242" width="255" height="14" fill="#dcfce7" stroke="#16a34a"/>
+      <text x="14" y="252" fill="#14532d" font-size="7" font-weight="700">sd DSeq-Cmp-05 (UC15 / DPN-05: Gerenciar Ação do PDI)</text>
+
+      <line x1="73" y1="264" x2="328" y2="264" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq2)"/>
+      <text x="200" y="260" fill="#0f172a" font-size="6.7" text-anchor="middle">1: PATCH /api/v1/pdi/acoes/8 (percentualProgresso=60, status="EM_ANDAMENTO")</text>
+      <line x1="330" y1="276" x2="465" y2="276" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq2)"/>
+      <text x="397" y="272" fill="#0f172a" font-size="6.7" text-anchor="middle">2: atualizarProgressoAcaoPDI() + validarIntervalo(0..100%)</text>
+      <line x1="467" y1="289" x2="733" y2="289" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq2)"/>
+      <text x="600" y="285" fill="#0f172a" font-size="6.7" text-anchor="middle">3: atualizarEntidade(PlanoPDI, Competencia) + gravarAuditoria(LogAuditoria)</text>
+      <line x1="735" y1="301" x2="856" y2="301" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr-seq2)"/>
+      <text x="795" y="297" fill="#0f172a" font-size="6.7" text-anchor="middle">4: UPDATE JDBC ACID</text>
+      <line x1="856" y1="318" x2="75" y2="318" stroke="#15803d" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arr-seq-ret2)"/>
+      <text x="465" y="314" fill="#15803d" font-size="6.7" font-weight="700" text-anchor="middle">5: HTTP 200 OK (PlanoPDIDTO atualizado → Atualiza Barra de Progresso na TELA-10)</text>
+
+      <!-- Footer -->
+      <rect x="8" y="333" width="904" height="26" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="18" y="349" fill="#0f172a" font-size="7.3" font-weight="700">Consistência Total (Apêndice 2, item e): Todas as 8 classes de DCD-01 (Usuario, Competencia, Questionario, CicloAvaliacao, AvaliacaoPar, Reuniao1a1, PlanoPDI, LogAuditoria) são referenciadas nos DSeq.</text>
+    </svg>
+  </div>
+  <p style="font-size:8pt; color:#475569; text-align:center; margin-top:2px;"><strong>Figura 5.11 — Diagramas UML de Sequência entre Componentes <code>DSeq-Cmp-03</code> (<code>UC07</code>), <code>DSeq-Cmp-04</code> (<code>UC14</code>) e <code>DSeq-Cmp-05</code> (<code>UC15</code>).</strong> Fonte: elaborada pelos autores.</p>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 5.4 NÍVEL 4: MODELOS DE CÓDIGO (EOBD, DCla, DSeq-Cod E CONTRATOS)     -->
+<!-- ===================================================================== -->
+<section class="doc-page" id="parte3-secao5-n4">
+  <div class="marco-badge">Parte III — Seção 5.4: Nível 4 — Modelos de Código (EOBD, DCla, DSeq e Contratos)</div>
+  <h3>5.4. Nível 4: Modelos de Código</h3>
+  <p>O Nível 4 apresenta o detalhamento físico e lógico necessário para a implementação e sustentação do software: o Esquema Operacional de Banco de Dados (<code>EOBD-01</code>), os Diagramas UML de Classes de Projeto (<code>DCla-01</code> a <code>DCla-04</code>) para cada componente de <code>DCmp</code>, três Diagramas UML de Sequência de Operações de Classe (<code>DSeq-Cod-01</code> a <code>DSeq-Cod-03</code>) e os respectivos Contratos de Operação completos conforme Larman, Capítulo 11 (<code>CO-01</code> a <code>CO-03</code>).</p>
+
+  <!-- =================================================================== -->
+  <!-- 5.4.1 ESQUEMA OPERACIONAL DE BANCO DE DADOS (EOBD-01)               -->
+  <!-- =================================================================== -->
+  <h4>5.4.1 Esquema Operacional de Banco de Dados (<code>EOBD-01</code>)</h4>
+  <div class="meta-tag" style="background:#eff6ff; border-left:4px solid #2563eb; padding:5px 10px; font-size:8pt; margin-bottom:8px;">
+    <strong>ID do Modelo:</strong> <code>EOBD-01</code> (derivado de <code>ECBD-01</code>) &nbsp;|&nbsp;
+    <strong>Título:</strong> Esquema Operacional Relacional (PostgreSQL 16) — Tabelas, Atributos, Tipos, Tamanhos e Restrições &nbsp;|&nbsp;
+    <strong>Perspectiva Única:</strong> Dados &nbsp;|&nbsp;
+    <strong>Foco Exclusivo:</strong> Projeto (Implementação Física do Banco de Dados Relacional da Solução) &nbsp;|&nbsp;
+    <strong>Propósito:</strong> Especificar a estrutura física das 8 tabelas relacionais correspondentes às 8 classes conceituais de <code>DCD-01</code> e <code>DDC-01</code> &nbsp;|&nbsp;
+    <strong>Público-Alvo:</strong> DBAs, Operadores (<code>STK-05</code>) e Desenvolvedores Backend (<code>STK-08</code>) &nbsp;|&nbsp;
+    <strong>Acrônimos Definidos:</strong> EOBD (Esquema Operacional de Banco de Dados), PK (PRIMARY KEY), FK (FOREIGN KEY), JSONB (Binary JSON), TIMESTAMPTZ (Timestamp com Fuso Horário) &nbsp;|&nbsp;
+    <strong>Referências:</strong> (LARMAN, 2007)
+  </div>
+
+  <table class="matrix-table">
+    <caption><strong>Tabela 5.3 — Esquema Operacional de Banco de Dados (<code>EOBD-01</code>): descrição física de tabelas, colunas, tipos, tamanhos e restrições de integridade.</strong> Fonte: elaborada pelos autores.</caption>
+    <thead>
+      <tr>
+        <th style="width:14%;">Tabela Física (Ref. <code>DCD-01</code>)</th>
+        <th style="width:18%;">Coluna / Atributo Físico</th>
+        <th style="width:16%;">Tipo SQL e Tamanho</th>
+        <th style="width:20%;">Restrições (PK / FK / Unique / Check)</th>
+        <th style="width:32%;">Regra Operacional e Índice Associado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="5"><strong>1. <code>tb_usuario</code></strong><br>(Classe <code>Usuario</code>)</td>
+        <td><code>id_usuario</code></td>
+        <td><code>BIGSERIAL (8 bytes)</code></td>
+        <td><code>PRIMARY KEY, NOT NULL</code></td>
+        <td>Chave primária autoincremental (<code>idx_pk_usuario</code>).</td>
+      </tr>
+      <tr>
+        <td><code>nome</code> / <code>email</code></td>
+        <td><code>VARCHAR(120)</code> / <code>VARCHAR(150)</code></td>
+        <td><code>NOT NULL</code> / <code>UNIQUE, NOT NULL</code></td>
+        <td>Índice único <code>idx_uq_usuario_email</code> para busca rápida no login.</td>
+      </tr>
+      <tr>
+        <td><code>senha_hash</code></td>
+        <td><code>VARCHAR(255)</code></td>
+        <td><code>NOT NULL</code></td>
+        <td>String codificada do hash <code>Argon2id</code> + sal (<code>RNF-002</code>).</td>
+      </tr>
+      <tr>
+        <td><code>perfil_rbac</code></td>
+        <td><code>VARCHAR(20)</code></td>
+        <td><code>NOT NULL, CHECK (IN ('COLABORADOR','GESTOR','RH_DHO'))</code></td>
+        <td>Controla autorização RBAC no servidor (<code>RNF-003</code>).</td>
+      </tr>
+      <tr>
+        <td><code>cargo</code>, <code>area</code>, <code>senioridade</code>, <code>id_gestor</code>, <code>ativo</code></td>
+        <td><code>VARCHAR(80)</code>, <code>VARCHAR(80)</code>, <code>VARCHAR(30)</code>, <code>BIGINT</code>, <code>BOOLEAN</code></td>
+        <td><code>FK (id_gestor) REFERENCES tb_usuario(id_usuario)</code></td>
+        <td>Auto-relacionamento hierárquico; índice <code>idx_usuario_gestor</code>.</td>
+      </tr>
+      <tr>
+        <td rowspan="3"><strong>2. <code>tb_competencia</code></strong><br>(Classe <code>Competencia</code>)</td>
+        <td><code>id_competencia</code> / <code>codigo</code></td>
+        <td><code>BIGSERIAL</code> / <code>VARCHAR(30)</code></td>
+        <td><code>PRIMARY KEY</code> / <code>UNIQUE, NOT NULL</code></td>
+        <td>Código único da competência no catálogo (<code>RF-007</code>).</td>
+      </tr>
+      <tr>
+        <td><code>nome</code> / <code>categoria</code></td>
+        <td><code>VARCHAR(120)</code> / <code>VARCHAR(25)</code></td>
+        <td><code>NOT NULL, CHECK (categoria IN ('TECNICA','COMPORTAMENTAL'))</code></td>
+        <td>Classificação da habilidade técnica ou comportamental.</td>
+      </tr>
+      <tr>
+        <td><code>area_alvo</code> / <code>cargo_alvo</code></td>
+        <td><code>VARCHAR(80)</code> / <code>VARCHAR(80)</code></td>
+        <td><code>NOT NULL</code></td>
+        <td>Filtro de elegibilidade para montagem de questionários.</td>
+      </tr>
+      <tr>
+        <td rowspan="4"><strong>3. <code>tb_questionario</code></strong><br>(Classe <code>Questionario</code>)</td>
+        <td><code>id_questionario</code> / <code>titulo</code></td>
+        <td><code>BIGSERIAL</code> / <code>VARCHAR(150)</code></td>
+        <td><code>PRIMARY KEY</code> / <code>NOT NULL</code></td>
+        <td>Identificador da versão específica do modelo.</td>
+      </tr>
+      <tr>
+        <td><code>versao</code></td>
+        <td><code>INTEGER (4 bytes)</code></td>
+        <td><code>NOT NULL, CHECK (versao &gt;= 1)</code></td>
+        <td>Constraint <code>UNIQUE (titulo, versao)</code>; imutável após publicado.</td>
+      </tr>
+      <tr>
+        <td><code>cargo_elegivel</code>, <code>area_elegivel</code>, <code>senioridade_elegivel</code></td>
+        <td><code>VARCHAR(80)</code>, <code>VARCHAR(80)</code>, <code>VARCHAR(30)</code></td>
+        <td><code>NOT NULL</code></td>
+        <td>Garante vínculo obrigatório de perfil (<code>RN-UC03-01</code>).</td>
+      </tr>
+      <tr>
+        <td><code>perguntas_json</code> / <code>status_publicacao</code></td>
+        <td><code>JSONB (até 64 KB)</code> / <code>VARCHAR(20)</code></td>
+        <td><code>NOT NULL, CHECK (status_publicacao IN ('RASCUNHO','PROPOSTA_GESTOR','PUBLICADO'))</code></td>
+        <td>Armazena itens validados e controla aprovação exclusiva pelo RH.</td>
+      </tr>
+      <tr>
+        <td rowspan="4"><strong>4. <code>tb_ciclo_avaliacao</code></strong><br>(Classe <code>CicloAvaliacao</code>)</td>
+        <td><code>id_ciclo</code> / <code>nome_ciclo</code></td>
+        <td><code>BIGSERIAL</code> / <code>VARCHAR(120)</code></td>
+        <td><code>PRIMARY KEY</code> / <code>UNIQUE, NOT NULL</code></td>
+        <td>Identificação oficial do ciclo avaliativo (<code>RF-012</code>).</td>
+      </tr>
+      <tr>
+        <td><code>periodicidade</code>, <code>data_inicio</code>, <code>data_fim</code></td>
+        <td><code>VARCHAR(20)</code>, <code>DATE (4 bytes)</code>, <code>DATE (4 bytes)</code></td>
+        <td><code>NOT NULL, CHECK (data_inicio &lt;= data_fim)</code></td>
+        <td>Impede abertura de ciclo com datas invertidas (<code>RN-UC04-01</code>).</td>
+      </tr>
+      <tr>
+        <td><code>limiar_anonimato_k</code></td>
+        <td><code>SMALLINT (2 bytes)</code></td>
+        <td><code>NOT NULL DEFAULT 3, CHECK (limiar_anonimato_k &gt;= 3)</code></td>
+        <td>Parâmetro de proteção de <em>k-anonimato</em> 360º (<code>RF-019</code>).</td>
+      </tr>
+      <tr>
+        <td><code>status_ciclo</code> / <code>id_questionario</code></td>
+        <td><code>VARCHAR(20)</code> / <code>BIGINT</code></td>
+        <td><code>CHECK (IN ('CONFIGURADO','ABERTO','ENCERRADO')), FK tb_questionario</code></td>
+        <td>Quando <code>ENCERRADO</code>, trigger/serviço bloqueia escrita de notas.</td>
+      </tr>
+      <tr>
+        <td rowspan="4"><strong>5. <code>tb_avaliacao_par</code></strong><br>(Classe <code>AvaliacaoPar</code>)</td>
+        <td><code>id_avaliacao_par</code> / <code>id_ciclo</code> / <code>id_avaliado</code></td>
+        <td><code>BIGSERIAL</code> / <code>BIGINT</code> / <code>BIGINT</code></td>
+        <td><code>PK</code> / <code>FK tb_ciclo_avaliacao</code> / <code>FK tb_usuario(id_usuario)</code></td>
+        <td>Índice composto <code>idx_aval_ciclo_avaliado</code> para consolidação rápida.</td>
+      </tr>
+      <tr>
+        <td><code>id_avaliador_hash</code></td>
+        <td><code>CHAR(64)</code></td>
+        <td><code>NOT NULL, UNIQUE (id_ciclo, id_avaliado, id_avaliador_hash)</code></td>
+        <td>Hash SHA-256 com sal do ciclo: impede duplicidade sem revelar autor.</td>
+      </tr>
+      <tr>
+        <td><code>nota_escala</code> / <code>comentario_anonimo</code></td>
+        <td><code>NUMERIC(3,1)</code> / <code>TEXT (até 4000 chars)</code></td>
+        <td><code>CHECK (nota_escala BETWEEN 1.0 AND 5.0)</code></td>
+        <td>Valida escala numérica 1..5 no nível do SGBD (<code>CA-UC07-01</code>).</td>
+      </tr>
+      <tr>
+        <td><code>status_tarefa</code> / <code>data_submissao</code></td>
+        <td><code>VARCHAR(20)</code> / <code>TIMESTAMPTZ (8 bytes)</code></td>
+        <td><code>NOT NULL, CHECK (IN ('NAO_INICIADO','EM_ANDAMENTO','CONCLUIDO','ATRASADO'))</code></td>
+        <td>Permite painel de pendências por setor sem ler notas (<code>RF-036</code>).</td>
+      </tr>
+      <tr>
+        <td rowspan="3"><strong>6. <code>tb_reuniao_1a1</code></strong><br>(Classe <code>Reuniao1a1</code>)</td>
+        <td><code>id_reuniao</code>, <code>id_gestor</code>, <code>id_colaborador</code></td>
+        <td><code>BIGSERIAL</code>, <code>BIGINT</code>, <code>BIGINT</code></td>
+        <td><code>PK</code>, <code>FK tb_usuario(id_usuario)</code>, <code>CHECK (id_gestor &lt;&gt; id_colaborador)</code></td>
+        <td>Índice <code>idx_1a1_dupla</code> para histórico da dupla gestor–liderado.</td>
+      </tr>
+      <tr>
+        <td><code>data_reuniao</code> / <code>periodicidade</code></td>
+        <td><code>DATE</code> / <code>VARCHAR(20)</code></td>
+        <td><code>NOT NULL, CHECK (IN ('SEMANAL','QUINZENAL','MENSAL'))</code></td>
+        <td>Controla agendamento de lembretes internos (<code>RF-026</code>, <code>RF-037</code>).</td>
+      </tr>
+      <tr>
+        <td><code>pauta_anotacoes</code>, <code>encaminhamentos</code>, <code>id_plano_pdi_vinculado</code></td>
+        <td><code>TEXT</code>, <code>TEXT</code>, <code>BIGINT NULL</code></td>
+        <td><code>NOT NULL</code>, <code>FK tb_plano_pdi(id_plano_pdi) ON DELETE SET NULL</code></td>
+        <td>Materializa o vínculo 1:1 → avaliação → PDI (<code>RF-027</code>).</td>
+      </tr>
+      <tr>
+        <td rowspan="3"><strong>7. <code>tb_plano_pdi</code></strong><br>(Classe <code>PlanoPDI</code>)</td>
+        <td><code>id_plano_pdi</code>, <code>id_colaborador</code>, <code>id_competencia</code></td>
+        <td><code>BIGSERIAL</code>, <code>BIGINT</code>, <code>BIGINT</code></td>
+        <td><code>PK</code>, <code>FK tb_usuario</code>, <code>FK tb_competencia</code></td>
+        <td>Associa cada ação de PDI ao titular e à competência desenvolvida.</td>
+      </tr>
+      <tr>
+        <td><code>objetivo_desenvolvimento</code>, <code>descricao_acao</code>, <code>responsavel_acao</code></td>
+        <td><code>VARCHAR(200)</code>, <code>VARCHAR(500)</code>, <code>VARCHAR(120)</code></td>
+        <td><code>NOT NULL</code></td>
+        <td>Impede criação de ação sem objetivo ou responsável (<code>RN-UC15-01</code>).</td>
+      </tr>
+      <tr>
+        <td><code>prazo_limite</code>, <code>percentual_progresso</code>, <code>status_acao</code></td>
+        <td><code>DATE</code>, <code>SMALLINT</code>, <code>VARCHAR(20)</code></td>
+        <td><code>NOT NULL, CHECK (percentual_progresso BETWEEN 0 AND 100)</code></td>
+        <td>Garante consistência de progresso percentual e status (<code>RF-029</code>).</td>
+      </tr>
+      <tr>
+        <td rowspan="3"><strong>8. <code>tb_log_auditoria</code></strong><br>(Classe <code>LogAuditoria</code>)</td>
+        <td><code>id_log</code>, <code>id_usuario_solicitante</code>, <code>id_entidade_alvo</code></td>
+        <td><code>BIGSERIAL</code>, <code>BIGINT</code>, <code>BIGINT</code></td>
+        <td><code>PK</code>, <code>FK tb_usuario(id_usuario)</code>, <code>NOT NULL</code></td>
+        <td>Tabela <em>append-only</em> (sem permissão de <code>UPDATE</code>/<code>DELETE</code>).</td>
+      </tr>
+      <tr>
+        <td><code>tipo_operacao</code> / <code>data_hora</code></td>
+        <td><code>VARCHAR(50)</code> / <code>TIMESTAMPTZ</code></td>
+        <td><code>NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td>
+        <td>Registra evento para auditoria LGPD art. 37 (<code>RF-046</code>).</td>
+      </tr>
+      <tr>
+        <td><code>hash_integridade</code></td>
+        <td><code>CHAR(64)</code></td>
+        <td><code>NOT NULL</code></td>
+        <td>Hash SHA-256 do payload auditado (<code>RNF-006</code>).</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 5.4.2 DIAGRAMAS UML DE CLASSES DE PROJETO (DCla-01 A DCla-04)         -->
+<!-- ===================================================================== -->
+<section class="doc-page" id="parte3-secao5-dcla">
+  <div class="marco-badge">Parte III — Seção 5.4.2: Diagramas UML de Classes para cada Componente (DCla-01 a DCla-04)</div>
+  <h4>5.4.2 Diagramas UML de Classes para cada Componente em <code>DCmp</code> (<code>DCla-01</code> a <code>DCla-04</code>)</h4>
+  <div class="meta-tag" style="background:#eff6ff; border-left:4px solid #2563eb; padding:5px 10px; font-size:8pt; margin-bottom:8px;">
+    <strong>IDs dos Modelos:</strong> <code>DCla-01</code> (Classes de Frontend), <code>DCla-02</code> (Classes de Web_API), <code>DCla-03</code> (Classes de Business_Logic) e <code>DCla-04</code> (Classes de Persistence) &nbsp;|&nbsp;
+    <strong>Perspectiva Única:</strong> Estrutura &nbsp;|&nbsp;
+    <strong>Foco Exclusivo:</strong> Projeto (Desenho Detalhado de Classes de Código da Solução) &nbsp;|&nbsp;
+    <strong>Propósito:</strong> Detalhar os atributos tipados, operações/métodos com assinaturas e restrições de integridade das classes de cada componente de <code>DCmp-01..04</code> (Apêndice 2, itens <code>g</code>, <code>l</code>, <code>o</code>, <code>p</code>) &nbsp;|&nbsp;
+    <strong>Público-Alvo:</strong> Desenvolvedores e Engenheiros de Teste (<code>STK-08</code>) &nbsp;|&nbsp;
+    <strong>Acrônimos Definidos:</strong> DCla (Diagrama de Classes), DTO (Data Transfer Object), DAO (Data Access Object), JDBC (Java Database Connectivity), RBAC (Role-Based Access Control) &nbsp;|&nbsp;
+    <strong>Referências:</strong> (LARMAN, 2007; OMG, 2017)
+  </div>
+
+  <!-- Diagram 1: DCla-03 (Backend - Business_Logic: 8 Classes de Domínio + Serviços, no estilo exato da pág. 13 do PDF) -->
+  <div class="img-box" style="margin:6px 0;">
+    <svg viewBox="0 0 920 435" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-height:126mm; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; font-family:'Segoe UI',Arial,sans-serif;">
+      <rect x="0" y="0" width="920" height="24" fill="#0f172a"/>
+      <text x="460" y="16" fill="#ffffff" font-size="9.5" font-weight="700" text-anchor="middle">[DCla-03] DIAGRAMA UML DE CLASSES — PACOTE BACKEND :: BUSINESS_LOGIC (COMPONENTES DE DOMÍNIO E SERVIÇOS)</text>
+
+      <!-- Package Frame -->
+      <path d="M 10 32 L 175 32 L 183 45 L 10 45 Z" fill="#e0e7ff" stroke="#3730a3" stroke-width="1.3"/>
+      <text x="94" y="42" fill="#312e81" font-size="8" font-weight="700" text-anchor="middle">Backend - Business_Logic</text>
+      <rect x="10" y="45" width="900" height="335" fill="#f8fafc" stroke="#3730a3" stroke-width="1.3"/>
+
+      <!-- Class 1: Usuario -->
+      <rect x="20" y="54" width="205" height="146" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+      <rect x="20" y="54" width="205" height="20" fill="#dbeafe" stroke="#1e293b"/>
+      <circle cx="82" cy="64" r="6" fill="#2563eb"/><text x="82" y="67" fill="#ffffff" font-size="7" font-weight="700" text-anchor="middle">C</text>
+      <text x="128" y="68" fill="#0f172a" font-size="8.5" font-weight="700" text-anchor="middle">Usuario</text>
+      <text x="26" y="86" fill="#334155" font-size="7">- idUsuario: int [unique]</text>
+      <text x="26" y="96" fill="#334155" font-size="7">- email: string [unique]</text>
+      <text x="26" y="106" fill="#334155" font-size="7">- nome: string</text>
+      <text x="26" y="116" fill="#334155" font-size="7">- senhaHash: string</text>
+      <text x="26" y="126" fill="#334155" font-size="7">- perfilRBAC: string</text>
+      <text x="26" y="136" fill="#334155" font-size="7">- cargoAreaSenioridade: string</text>
+      <text x="26" y="146" fill="#334155" font-size="7">- idGestor: int [0..1]</text>
+      <line x1="20" y1="152" x2="225" y2="152" stroke="#1e293b"/>
+      <text x="26" y="164" fill="#15803d" font-size="7" font-weight="700">+ autenticarCredenciais(senha): TokenJWT</text>
+      <text x="26" y="175" fill="#15803d" font-size="7" font-weight="700">+ verificarPermissaoRBAC(papel): boolean</text>
+      <text x="26" y="186" fill="#15803d" font-size="7" font-weight="700">+ possuiVinculoLiderado(idColab): boolean</text>
+
+      <!-- Class 2: Competencia -->
+      <rect x="255" y="54" width="195" height="122" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+      <rect x="255" y="54" width="195" height="20" fill="#dbeafe" stroke="#1e293b"/>
+      <circle cx="305" cy="64" r="6" fill="#2563eb"/><text x="305" y="67" fill="#ffffff" font-size="7" font-weight="700" text-anchor="middle">C</text>
+      <text x="358" y="68" fill="#0f172a" font-size="8.5" font-weight="700" text-anchor="middle">Competencia</text>
+      <text x="261" y="86" fill="#334155" font-size="7">- idCompetencia: int [unique]</text>
+      <text x="261" y="97" fill="#334155" font-size="7">- codigo: string [unique]</text>
+      <text x="261" y="108" fill="#334155" font-size="7">- nome: string</text>
+      <text x="261" y="119" fill="#334155" font-size="7">- categoria: string</text>
+      <text x="261" y="130" fill="#334155" font-size="7">- cargoAreaAlvo: string</text>
+      <line x1="255" y1="137" x2="450" y2="137" stroke="#1e293b"/>
+      <text x="261" y="150" fill="#15803d" font-size="7" font-weight="700">+ validarElegibilidadePerfil(cargo): boolean</text>
+      <text x="261" y="162" fill="#15803d" font-size="7" font-weight="700">+ vincularAoQuestionario(idQuest): void</text>
+
+      <!-- Class 3: Questionario -->
+      <rect x="480" y="54" width="200" height="136" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+      <rect x="480" y="54" width="200" height="20" fill="#dbeafe" stroke="#1e293b"/>
+      <circle cx="530" cy="64" r="6" fill="#2563eb"/><text x="530" y="67" fill="#ffffff" font-size="7" font-weight="700" text-anchor="middle">C</text>
+      <text x="585" y="68" fill="#0f172a" font-size="8.5" font-weight="700" text-anchor="middle">Questionario</text>
+      <text x="486" y="86" fill="#334155" font-size="7">- idQuestionario: int [unique]</text>
+      <text x="486" y="97" fill="#334155" font-size="7">- titulo: string</text>
+      <text x="486" y="108" fill="#334155" font-size="7">- versao: int [unique c/ titulo]</text>
+      <text x="486" y="119" fill="#334155" font-size="7">- perfilElegivel: string</text>
+      <text x="486" y="130" fill="#334155" font-size="7">- perguntasJson: string</text>
+      <text x="486" y="141" fill="#334155" font-size="7">- statusPublicacao: string</text>
+      <line x1="480" y1="147" x2="680" y2="147" stroke="#1e293b"/>
+      <text x="486" y="160" fill="#15803d" font-size="7" font-weight="700">+ publicarVersaoImutavel(idRH): QuestionarioDTO</text>
+      <text x="486" y="172" fill="#15803d" font-size="7" font-weight="700">+ validarEstruturaPerguntas(): boolean</text>
+
+      <!-- Class 4: CicloAvaliacao -->
+      <rect x="705" y="54" width="195" height="146" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+      <rect x="705" y="54" width="195" height="20" fill="#dbeafe" stroke="#1e293b"/>
+      <circle cx="752" cy="64" r="6" fill="#2563eb"/><text x="752" y="67" fill="#ffffff" font-size="7" font-weight="700" text-anchor="middle">C</text>
+      <text x="808" y="68" fill="#0f172a" font-size="8.5" font-weight="700" text-anchor="middle">CicloAvaliacao</text>
+      <text x="711" y="86" fill="#334155" font-size="7">- idCiclo: int [unique]</text>
+      <text x="711" y="97" fill="#334155" font-size="7">- nomeCiclo: string [unique]</text>
+      <text x="711" y="108" fill="#334155" font-size="7">- dataInicio: date</text>
+      <text x="711" y="119" fill="#334155" font-size="7">- dataFim: date</text>
+      <text x="711" y="130" fill="#334155" font-size="7">- limiarAnonimatoK: int</text>
+      <text x="711" y="141" fill="#334155" font-size="7">- statusCiclo: string</text>
+      <line x1="705" y1="147" x2="900" y2="147" stroke="#1e293b"/>
+      <text x="711" y="160" fill="#15803d" font-size="6.9" font-weight="700">+ abrirCicloGerarTarefas(): void</text>
+      <text x="711" y="172" fill="#15803d" font-size="6.9" font-weight="700">+ encerrarCicloAvaliacao(idRH, idCiclo): DTO</text>
+      <text x="711" y="184" fill="#15803d" font-size="6.9" font-weight="700">+ permiteAlteracaoNotas(): boolean</text>
+
+      <!-- Row 2: LogAuditoria, Reuniao1a1, PlanoPDI, AvaliacaoPar -->
+      <!-- Class 5: LogAuditoria -->
+      <rect x="20" y="226" width="205" height="138" fill="#ffffff" stroke="#166534" stroke-width="1.3"/>
+      <rect x="20" y="226" width="205" height="20" fill="#dcfce7" stroke="#166534"/>
+      <circle cx="72" cy="236" r="6" fill="#16a34a"/><text x="72" y="239" fill="#ffffff" font-size="7" font-weight="700" text-anchor="middle">C</text>
+      <text x="128" y="240" fill="#14532d" font-size="8.5" font-weight="700" text-anchor="middle">LogAuditoria</text>
+      <text x="26" y="258" fill="#334155" font-size="7">- idLog: int [unique]</text>
+      <text x="26" y="269" fill="#334155" font-size="7">- idUsuarioSolicitante: int</text>
+      <text x="26" y="280" fill="#334155" font-size="7">- idEntidadeAlvo: int</text>
+      <text x="26" y="291" fill="#334155" font-size="7">- tipoOperacao: string</text>
+      <text x="26" y="302" fill="#334155" font-size="7">- dataHora: datetime [unique c/ idLog]</text>
+      <text x="26" y="313" fill="#334155" font-size="7">- hashIntegridade: string</text>
+      <line x1="20" y1="320" x2="225" y2="320" stroke="#166534"/>
+      <text x="26" y="334" fill="#15803d" font-size="7" font-weight="700">+ registrarEventoAuditoria(op, alvo): void</text>
+      <text x="26" y="346" fill="#15803d" font-size="7" font-weight="700">+ calcularHashSHA256(payload): string</text>
+
+      <!-- Class 6: Reuniao1a1 -->
+      <rect x="255" y="226" width="195" height="138" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+      <rect x="255" y="226" width="195" height="20" fill="#dbeafe" stroke="#1e293b"/>
+      <circle cx="305" cy="236" r="6" fill="#2563eb"/><text x="305" y="239" fill="#ffffff" font-size="7" font-weight="700" text-anchor="middle">C</text>
+      <text x="358" y="240" fill="#0f172a" font-size="8.5" font-weight="700" text-anchor="middle">Reuniao1a1</text>
+      <text x="261" y="258" fill="#334155" font-size="7">- idReuniao: int [unique]</text>
+      <text x="261" y="269" fill="#334155" font-size="7">- idGestor: int</text>
+      <text x="261" y="280" fill="#334155" font-size="7">- idColaborador: int</text>
+      <text x="261" y="291" fill="#334155" font-size="7">- dataReuniao: date</text>
+      <text x="261" y="302" fill="#334155" font-size="7">- pautaEEncaminhamentos: string</text>
+      <text x="261" y="313" fill="#334155" font-size="7">- idPlanoPDIVinculado: int [0..1]</text>
+      <line x1="255" y1="320" x2="450" y2="320" stroke="#1e293b"/>
+      <text x="261" y="334" fill="#15803d" font-size="7" font-weight="700">+ registrarReuniao1a1(dto): Reuniao1a1DTO</text>
+      <text x="261" y="346" fill="#15803d" font-size="7" font-weight="700">+ vincularEncaminhamentoAoPDI(idPDI): void</text>
+
+      <!-- Class 7: PlanoPDI -->
+      <rect x="480" y="226" width="200" height="138" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+      <rect x="480" y="226" width="200" height="20" fill="#dbeafe" stroke="#1e293b"/>
+      <circle cx="535" cy="236" r="6" fill="#2563eb"/><text x="535" y="239" fill="#ffffff" font-size="7" font-weight="700" text-anchor="middle">C</text>
+      <text x="585" y="240" fill="#0f172a" font-size="8.5" font-weight="700" text-anchor="middle">PlanoPDI</text>
+      <text x="486" y="258" fill="#334155" font-size="7">- idPlanoPDI: int [unique]</text>
+      <text x="486" y="269" fill="#334155" font-size="7">- idColaborador: int</text>
+      <text x="486" y="280" fill="#334155" font-size="7">- objetivoEAcao: string</text>
+      <text x="486" y="291" fill="#334155" font-size="7">- responsavelAcao: string</text>
+      <text x="486" y="302" fill="#334155" font-size="7">- prazoLimite: date</text>
+      <text x="486" y="313" fill="#334155" font-size="7">- percentualProgresso: int (0..100)</text>
+      <text x="605" y="258" fill="#334155" font-size="6.8">- status: string</text>
+      <line x1="480" y1="320" x2="680" y2="320" stroke="#1e293b"/>
+      <text x="486" y="334" fill="#15803d" font-size="6.8" font-weight="700">+ criarAcaoDesenvolvimento(dto): PlanoPDIDTO</text>
+      <text x="486" y="346" fill="#15803d" font-size="6.8" font-weight="700">+ atualizarProgressoAcaoPDI(id, p, st): DTO</text>
+
+      <!-- Class 8: AvaliacaoPar -->
+      <rect x="705" y="226" width="195" height="138" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+      <rect x="705" y="226" width="195" height="20" fill="#dbeafe" stroke="#1e293b"/>
+      <circle cx="755" cy="236" r="6" fill="#2563eb"/><text x="755" y="239" fill="#ffffff" font-size="7" font-weight="700" text-anchor="middle">C</text>
+      <text x="808" y="240" fill="#0f172a" font-size="8.5" font-weight="700" text-anchor="middle">AvaliacaoPar</text>
+      <text x="711" y="258" fill="#334155" font-size="7">- idAvaliacaoPar: int [unique]</text>
+      <text x="711" y="269" fill="#334155" font-size="7">- idCiclo: int</text>
+      <text x="711" y="280" fill="#334155" font-size="7">- idAvaliadorHash: string [unique c/ ciclo]</text>
+      <text x="711" y="291" fill="#334155" font-size="7">- idAvaliado: int</text>
+      <text x="711" y="302" fill="#334155" font-size="7">- notaEscala: float (1.0..5.0)</text>
+      <text x="711" y="313" fill="#334155" font-size="7">- comentarioAnonimo: string</text>
+      <line x1="705" y1="320" x2="900" y2="320" stroke="#1e293b"/>
+      <text x="711" y="334" fill="#15803d" font-size="6.8" font-weight="700">+ submeterAvaliacaoPar(idAv, dto): DTO</text>
+      <text x="711" y="346" fill="#15803d" font-size="6.8" font-weight="700">+ consolidarAnonimato360(idCiclo, k): DTO</text>
+
+      <!-- Associations -->
+      <line x1="122" y1="200" x2="122" y2="226" stroke="#0f172a" stroke-width="1.2"/>
+      <text x="128" y="215" fill="#0f172a" font-size="6.8">1 .. *</text>
+      <line x1="225" y1="160" x2="290" y2="226" stroke="#0f172a" stroke-width="1.2"/>
+      <text x="272" y="195" fill="#0f172a" font-size="6.8">conduz 1..*</text>
+      <line x1="450" y1="295" x2="480" y2="295" stroke="#0f172a" stroke-width="1.2"/>
+      <line x1="450" y1="115" x2="480" y2="115" stroke="#0f172a" stroke-width="1.2"/>
+      <line x1="680" y1="115" x2="705" y2="115" stroke="#0f172a" stroke-width="1.2"/>
+      <line x1="802" y1="200" x2="802" y2="226" stroke="#0f172a" stroke-width="1.2"/>
+      <text x="808" y="215" fill="#0f172a" font-size="6.8">1 .. *</text>
+
+      <!-- Integrity Constraints Banner (exact style of PDF page 13) -->
+      <rect x="10" y="386" width="900" height="42" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+      <text x="20" y="401" fill="#78350f" font-size="8" font-weight="700">Restrições de Integridade do Modelo de Classes (Padrão Página 13 do Anexo I):</text>
+      <text x="20" y="413" fill="#78350f" font-size="7.3">1) O colaborador realiza a reunião 1:1 e tem seu PDI supervisionado exclusivamente pelo mesmo Gestor (idGestor) que possui vínculo hierárquico ativo com ele (RN-01, RNF-003).</text>
+      <text x="20" y="423" fill="#78350f" font-size="7.3">2) Resultados de AvaliacaoPar só são expostos quando a contagem de respostas concluídas no CicloAvaliacao for ≥ limiarAnonimatoK (k ≥ 3), e nenhuma nota é editável após statusCiclo == 'ENCERRADO'.</text>
+    </svg>
+  </div>
+  <p style="font-size:8pt; color:#475569; text-align:center; margin-top:2px;"><strong>Figura 5.12 — Diagrama UML de Classes do Backend <code>DCla-03</code> (<code>Business_Logic</code>) com atributos, métodos e restrições de integridade.</strong> Fonte: elaborada pelos autores.</p>
+
+  <!-- Diagram 2: DCla-01 (Frontend), DCla-02 (Web_API) e DCla-04 (Persistence) -->
+  <div class="img-box" style="margin:6px 0;">
+    <svg viewBox="0 0 920 270" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-height:78mm; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; font-family:'Segoe UI',Arial,sans-serif;">
+      <rect x="0" y="0" width="920" height="24" fill="#0f172a"/>
+      <text x="460" y="16" fill="#ffffff" font-size="9.5" font-weight="700" text-anchor="middle">[DCla-01, DCla-02 e DCla-04] DIAGRAMAS UML DE CLASSES DOS DEMAIS COMPONENTES (FRONTEND, WEB_API E PERSISTENCE)</text>
+
+      <!-- Panel 1: DCla-01 (Frontend) -->
+      <rect x="10" y="32" width="290" height="202" fill="#f8fafc" stroke="#1e40af" stroke-width="1.3"/>
+      <rect x="10" y="32" width="290" height="18" fill="#dbeafe" stroke="#1e40af"/>
+      <text x="155" y="44" fill="#1e3a8a" font-size="8" font-weight="700" text-anchor="middle">DCla-01 — Pacote Frontend (DCmp-01)</text>
+
+      <rect x="20" y="56" width="270" height="52" fill="#ffffff" stroke="#2563eb"/>
+      <text x="155" y="68" fill="#0f172a" font-size="7.6" font-weight="700" text-anchor="middle">UI_Controller :: PainelCicloCtrl / Avaliacao360Ctrl / PDICtrl</text>
+      <text x="26" y="80" fill="#334155" font-size="6.8">- estadoTelaAtiva: string (TELA-01..12) &nbsp;|&nbsp; - filtroSetor: string</text>
+      <text x="26" y="91" fill="#15803d" font-size="6.8" font-weight="700">+ capturarEventoSubmissao(form): void</text>
+      <text x="26" y="102" fill="#15803d" font-size="6.8" font-weight="700">+ acionarTransicaoEstado(idTela, dto): void</text>
+
+      <rect x="20" y="114" width="130" height="54" fill="#ffffff" stroke="#2563eb"/>
+      <text x="85" y="126" fill="#0f172a" font-size="7.3" font-weight="700" text-anchor="middle">View_Templates :: ViewRenderer</text>
+      <text x="25" y="138" fill="#334155" font-size="6.6">- viewportWidth: int (360px+)</text>
+      <text x="25" y="150" fill="#15803d" font-size="6.6" font-weight="700">+ renderizarDOM(dto): void</text>
+      <text x="25" y="161" fill="#15803d" font-size="6.6" font-weight="700">+ exibirAlertaErro(msg): void</text>
+
+      <rect x="160" y="114" width="130" height="54" fill="#ffffff" stroke="#2563eb"/>
+      <text x="225" y="126" fill="#0f172a" font-size="7.3" font-weight="700" text-anchor="middle">API_Client :: HttpApiClient</text>
+      <text x="165" y="138" fill="#334155" font-size="6.6">- baseUrl: string (/api/v1)</text>
+      <text x="165" y="150" fill="#15803d" font-size="6.6" font-weight="700">+ enviarRequisicaoHTTPS(): JSON</text>
+      <text x="165" y="161" fill="#15803d" font-size="6.6" font-weight="700">+ anexarCookieSessao(): void</text>
+
+      <text x="20" y="185" fill="#1e3a8a" font-size="6.8" font-weight="700">Consistência Apêndice 2 (item l):</text>
+      <text x="20" y="196" fill="#334155" font-size="6.7">As classes de DCla-01 correspondem 1:1 aos 3 componentes</text>
+      <text x="20" y="207" fill="#334155" font-size="6.7">de DCmp-01 (UI_Controller, View_Templates e API_Client).</text>
+
+      <!-- Panel 2: DCla-02 (Backend - Web_API) -->
+      <rect x="315" y="32" width="290" height="202" fill="#f8fafc" stroke="#3730a3" stroke-width="1.3"/>
+      <rect x="315" y="32" width="290" height="18" fill="#e0e7ff" stroke="#3730a3"/>
+      <text x="460" y="44" fill="#312e81" font-size="8" font-weight="700" text-anchor="middle">DCla-02 — Pacote Backend :: Web_API (DCmp-02)</text>
+
+      <rect x="325" y="56" width="270" height="52" fill="#ffffff" stroke="#4f46e5"/>
+      <text x="460" y="68" fill="#0f172a" font-size="7.4" font-weight="700" text-anchor="middle">REST_Controllers :: CicloController / AvaliacaoPDIController</text>
+      <text x="331" y="80" fill="#334155" font-size="6.8">- rotaBase: string &nbsp;|&nbsp; - domainService: Domain_Services</text>
+      <text x="331" y="91" fill="#15803d" font-size="6.8" font-weight="700">+ postSubmeterAvaliacaoPar(req): HttpResponse&lt;DTO&gt;</text>
+      <text x="331" y="102" fill="#15803d" font-size="6.8" font-weight="700">+ patchEncerrarCiclo(idCiclo): HttpResponse&lt;DTO&gt;</text>
+
+      <rect x="325" y="114" width="130" height="54" fill="#ffffff" stroke="#4f46e5"/>
+      <text x="390" y="126" fill="#0f172a" font-size="7.1" font-weight="700" text-anchor="middle">Request_Validators :: SecurityRBACFilter</text>
+      <text x="330" y="138" fill="#334155" font-size="6.5">- chavePublicaJWT: string</text>
+      <text x="330" y="150" fill="#15803d" font-size="6.5" font-weight="700">+ validarTokenJWT(cookie): Claims</text>
+      <text x="330" y="161" fill="#15803d" font-size="6.5" font-weight="700">+ autorizarPerfilRBAC(p): void</text>
+
+      <rect x="465" y="114" width="130" height="54" fill="#ffffff" stroke="#4f46e5"/>
+      <text x="530" y="126" fill="#0f172a" font-size="7.2" font-weight="700" text-anchor="middle">DTO_Mappers :: DTOMapper</text>
+      <text x="470" y="138" fill="#334155" font-size="6.5">- politicaMascaraAnonimato: boolean</text>
+      <text x="470" y="150" fill="#15803d" font-size="6.5" font-weight="700">+ paraCicloResumoDTO(ent): DTO</text>
+      <text x="470" y="161" fill="#15803d" font-size="6.5" font-weight="700">+ paraAvaliacaoAnonimaDTO(): DTO</text>
+
+      <text x="325" y="185" fill="#312e81" font-size="6.8" font-weight="700">Proteção de Fronteira (RNF-003 e RNF-005):</text>
+      <text x="325" y="196" fill="#334155" font-size="6.7">SecurityRBACFilter rejeita chamadas sem token válido (401/403)</text>
+      <text x="325" y="207" fill="#334155" font-size="6.7">e DTOMapper remove senhaHash e idAvaliador antes da resposta.</text>
+
+      <!-- Panel 3: DCla-04 (Backend - Persistence) -->
+      <rect x="620" y="32" width="290" height="202" fill="#f8fafc" stroke="#166534" stroke-width="1.3"/>
+      <rect x="620" y="32" width="290" height="18" fill="#dcfce7" stroke="#166534"/>
+      <text x="765" y="44" fill="#14532d" font-size="8" font-weight="700" text-anchor="middle">DCla-04 — Pacote Backend :: Persistence (DCmp-04)</text>
+
+      <rect x="630" y="56" width="270" height="52" fill="#ffffff" stroke="#16a34a"/>
+      <text x="765" y="68" fill="#0f172a" font-size="7.3" font-weight="700" text-anchor="middle">DAO_Implementation :: CicloDAO / AvaliacaoParDAO / PDIDAO / AuditoriaDAO</text>
+      <text x="636" y="80" fill="#334155" font-size="6.8">- dbConnector: JdbcConnectionPool &nbsp;|&nbsp; - queryBuilder: SqlQueryBuilder</text>
+      <text x="636" y="91" fill="#15803d" font-size="6.8" font-weight="700">+ salvarEmTransacaoACID(entidade, logAuditoria): int</text>
+      <text x="636" y="102" fill="#15803d" font-size="6.8" font-weight="700">+ contarRespostasConcluidasPar(idCiclo, idAvaliado): int</text>
+
+      <rect x="630" y="114" width="130" height="54" fill="#ffffff" stroke="#16a34a"/>
+      <text x="695" y="126" fill="#0f172a" font-size="7.1" font-weight="700" text-anchor="middle">Database_Connector :: JdbcPool</text>
+      <text x="635" y="138" fill="#334155" font-size="6.5">- urlJdbcPostgres: string</text>
+      <text x="635" y="150" fill="#15803d" font-size="6.5" font-weight="700">+ iniciarTransacaoACID(): Conn</text>
+      <text x="635" y="161" fill="#15803d" font-size="6.5" font-weight="700">+ commitOuRollback(): void</text>
+
+      <rect x="770" y="114" width="130" height="54" fill="#ffffff" stroke="#16a34a"/>
+      <text x="835" y="126" fill="#0f172a" font-size="7.1" font-weight="700" text-anchor="middle">Query_Builder :: SqlQueryBuilder</text>
+      <text x="775" y="138" fill="#334155" font-size="6.5">- schemaAlvo: string (EOBD-01)</text>
+      <text x="775" y="150" fill="#15803d" font-size="6.5" font-weight="700">+ montarPreparedStmt(sql): Stmt</text>
+      <text x="775" y="161" fill="#15803d" font-size="6.5" font-weight="700">+ bindParametrosSeguros(): void</text>
+
+      <text x="630" y="185" fill="#14532d" font-size="6.8" font-weight="700">Persistência Segura (EOBD-01):</text>
+      <text x="630" y="196" fill="#334155" font-size="6.7">Todas as leituras/escritas usam Prepared Statements contra SQL</text>
+      <text x="630" y="207" fill="#334155" font-size="6.7">Injection e gravam LogAuditoria na mesma transação ACID.</text>
+
+      <!-- Legend -->
+      <rect x="10" y="240" width="900" height="24" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="20" y="255" fill="#0f172a" font-size="7.3" font-weight="700">LEGENDA (UML 2.5 — DIAGRAMA DE CLASSES): [-] Atributo privado &nbsp;|&nbsp; [+] Operação pública com assinatura tipada &nbsp;|&nbsp; Cobertura 100% dos 12 componentes de DCmp-01..04.</text>
+    </svg>
+  </div>
+  <p style="font-size:8pt; color:#475569; text-align:center; margin-top:2px;"><strong>Figura 5.13 — Diagramas UML de Classes <code>DCla-01</code> (Frontend), <code>DCla-02</code> (Web_API) e <code>DCla-04</code> (Persistence).</strong> Fonte: elaborada pelos autores.</p>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 5.4.3 DIAGRAMAS UML DE SEQUÊNCIA DE CÓDIGO (3 EXEMPLOS: DSeq-Cod-01..03)-->
+<!-- ===================================================================== -->
+<section class="doc-page" id="parte3-secao5-dseq-cod">
+  <div class="marco-badge">Parte III — Seção 5.4.3: Diagramas UML de Sequência de Operações de Classe (3 Exemplos — Nível 4)</div>
+  <h4>5.4.3 Diagramas UML de Sequência de Operações de Classe com Mensagens a Componentes Externos — 3 Exemplos Escolhidos (<code>DSeq-Cod-01</code> a <code>DSeq-Cod-03</code>)</h4>
+  <div class="meta-tag" style="background:#eff6ff; border-left:4px solid #2563eb; padding:5px 10px; font-size:8pt; margin-bottom:8px;">
+    <strong>IDs dos Modelos:</strong> <code>DSeq-Cod-01</code> (Operação <code>encerrarCicloAvaliacao</code> — ref. <code>UC04</code>), <code>DSeq-Cod-02</code> (Operação <code>submeterAvaliacaoPar</code> — ref. <code>UC07</code>) e <code>DSeq-Cod-03</code> (Operação <code>atualizarProgressoAcaoPDI</code> — ref. <code>UC15</code>) &nbsp;|&nbsp;
+    <strong>Perspectiva Única:</strong> Comportamento &nbsp;|&nbsp;
+    <strong>Foco Exclusivo:</strong> Projeto (Desenho Detalhado de Sequência de Operações de Classe da Solução) &nbsp;|&nbsp;
+    <strong>Propósito:</strong> Detalhar as interações entre classes do próprio componente (<code>Business_Logic</code>) e mensagens enviadas às classes dos componentes externos (<code>Web_API</code> e <code>Persistence</code>) para as 3 operações detalhadas nos Contratos de Operação <code>CO-01</code>, <code>CO-02</code> e <code>CO-03</code> &nbsp;|&nbsp;
+    <strong>Público-Alvo:</strong> Desenvolvedores e Testadores (<code>STK-08</code>) &nbsp;|&nbsp;
+    <strong>Acrônimos Definidos:</strong> «int» (Classe Interna do Componente), «ext» (Classe de Componente Externo), CO (Contrato de Operação), ACID (Transação Atômica, Consistente, Isolada e Durável) &nbsp;|&nbsp;
+    <strong>Referências:</strong> (LARMAN, 2007, cap. 11; OMG, 2017)
+  </div>
+
+  <div class="img-box" style="margin:6px 0;">
+    <svg viewBox="0 0 920 475" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-height:142mm; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; font-family:'Segoe UI',Arial,sans-serif;">
+      <defs>
+        <marker id="arr-cod" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+        </marker>
+        <marker id="arr-cod-ret" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9" fill="none" stroke="#15803d" stroke-width="1.5"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="920" height="24" fill="#0f172a"/>
+      <text x="460" y="16" fill="#ffffff" font-size="9.5" font-weight="700" text-anchor="middle">[DSeq-Cod-01, DSeq-Cod-02 e DSeq-Cod-03] DIAGRAMAS DE SEQUÊNCIA DE CÓDIGO (3 EXEMPLOS DE OPERAÇÕES DE DCla)</text>
+
+      <!-- Lifelines Header (7 lifelines: External Web_API -> Internal Business_Logic Classes -> External Persistence Classes) -->
+      <rect x="12" y="30" width="112" height="30" rx="3" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="68" y="43" fill="#1e3a8a" font-size="7" font-weight="700" text-anchor="middle">«ext: Web_API»</text>
+      <text x="68" y="54" fill="#0f172a" font-size="7.1" font-weight="700" text-anchor="middle">:REST_Controller / RBAC</text>
+
+      <rect x="138" y="30" width="116" height="30" rx="3" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="196" y="43" fill="#312e81" font-size="7" font-weight="700" text-anchor="middle">«int: Domain_Services»</text>
+      <text x="196" y="54" fill="#0f172a" font-size="7.1" font-weight="700" text-anchor="middle">:Ciclo / :Aval360 / :PDISvc</text>
+
+      <rect x="268" y="30" width="116" height="30" rx="3" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="326" y="43" fill="#312e81" font-size="7" font-weight="700" text-anchor="middle">«int: Rules_Validator»</text>
+      <text x="326" y="54" fill="#0f172a" font-size="7.1" font-weight="700" text-anchor="middle">:RegraNegocioValidator</text>
+
+      <rect x="398" y="30" width="124" height="30" rx="3" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="460" y="43" fill="#312e81" font-size="7" font-weight="700" text-anchor="middle">«int: Domain_Entities»</text>
+      <text x="460" y="54" fill="#0f172a" font-size="7.1" font-weight="700" text-anchor="middle">:Ciclo / :AvalPar / :PlanoPDI</text>
+
+      <rect x="536" y="30" width="114" height="30" rx="3" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="593" y="43" fill="#312e81" font-size="7" font-weight="700" text-anchor="middle">«int: Domain_Entities»</text>
+      <text x="593" y="54" fill="#0f172a" font-size="7.1" font-weight="700" text-anchor="middle">:LogAuditoria</text>
+
+      <rect x="664" y="30" width="120" height="30" rx="3" fill="#f0fdf4" stroke="#16a34a"/>
+      <text x="724" y="43" fill="#14532d" font-size="7" font-weight="700" text-anchor="middle">«ext: Persistence»</text>
+      <text x="724" y="54" fill="#0f172a" font-size="7.1" font-weight="700" text-anchor="middle">:CicloDAO / :AvalDAO / :PDIDAO</text>
+
+      <rect x="798" y="30" width="110" height="30" rx="3" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="853" y="43" fill="#1e3a8a" font-size="7" font-weight="700" text-anchor="middle">«ext: Web_API»</text>
+      <text x="853" y="54" fill="#0f172a" font-size="7.1" font-weight="700" text-anchor="middle">:DTOMapper</text>
+
+      <!-- Lifeline vertical lines -->
+      <line x1="68" y1="60" x2="68" y2="440" stroke="#94a3b8" stroke-dasharray="4,3"/>
+      <line x1="196" y1="60" x2="196" y2="440" stroke="#94a3b8" stroke-dasharray="4,3"/>
+      <line x1="326" y1="60" x2="326" y2="440" stroke="#94a3b8" stroke-dasharray="4,3"/>
+      <line x1="460" y1="60" x2="460" y2="440" stroke="#94a3b8" stroke-dasharray="4,3"/>
+      <line x1="593" y1="60" x2="593" y2="440" stroke="#94a3b8" stroke-dasharray="4,3"/>
+      <line x1="724" y1="60" x2="724" y2="440" stroke="#94a3b8" stroke-dasharray="4,3"/>
+      <line x1="853" y1="60" x2="853" y2="440" stroke="#94a3b8" stroke-dasharray="4,3"/>
+
+      <!-- EXEMPLO 1: DSeq-Cod-01 (encerrarCicloAvaliacao - Contrato CO-01 / UC04) -->
+      <rect x="8" y="66" width="904" height="118" fill="none" stroke="#1e40af" stroke-width="1.3"/>
+      <rect x="8" y="66" width="350" height="15" fill="#dbeafe" stroke="#1e40af"/>
+      <text x="14" y="77" fill="#1e3a8a" font-size="7.2" font-weight="700">Exemplo 1 — DSeq-Cod-01: encerrarCicloAvaliacao(idUsuarioRH, idCiclo) [Contrato CO-01]</text>
+
+      <line x1="68" y1="90" x2="194" y2="90" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-cod)"/>
+      <text x="131" y="86" fill="#0f172a" font-size="6.6" text-anchor="middle">1: encerrarCicloAvaliacao(idRH, idCiclo)</text>
+      <line x1="196" y1="102" x2="324" y2="102" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-cod)"/>
+      <text x="260" y="98" fill="#0f172a" font-size="6.6" text-anchor="middle">2: verificarPermissaoRBAC(idRH, "RH_DHO")</text>
+      <line x1="196" y1="115" x2="722" y2="115" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-cod)"/>
+      <text x="459" y="111" fill="#0f172a" font-size="6.6" text-anchor="middle">3: carregarCicloAtivo(idCiclo) + consolidarMediasPonderadas(idCiclo)</text>
+      <line x1="196" y1="128" x2="458" y2="128" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-cod)"/>
+      <text x="327" y="124" fill="#0f172a" font-size="6.6" text-anchor="middle">4: definirStatus("ENCERRADO") + bloquearEdicaoNotas()</text>
+      <line x1="196" y1="141" x2="591" y2="141" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-cod)"/>
+      <text x="393" y="137" fill="#0f172a" font-size="6.6" text-anchor="middle">5: registrarEventoAuditoria("ENCERRAR_CICLO", idCiclo) + calcularHashSHA256()</text>
+      <line x1="196" y1="155" x2="722" y2="155" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-cod)"/>
+      <text x="459" y="151" fill="#0f172a" font-size="6.6" text-anchor="middle">6: salvarEmTransacaoACID(cicloEncerrado, logAuditoria)</text>
+      <line x1="196" y1="168" x2="851" y2="168" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-cod)"/>
+      <text x="523" y="164" fill="#0f172a" font-size="6.6" text-anchor="middle">7: paraCicloResumoDTO(cicloEncerrado)</text>
+      <line x1="851" y1="178" x2="70" y2="178" stroke="#15803d" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arr-cod-ret)"/>
+      <text x="460" y="175" fill="#15803d" font-size="6.6" font-weight="700" text-anchor="middle">8: retorna CicloResumoDTO (status="ENCERRADO", hashIntegridade, bloqueioNotas=true)</text>
+
+      <!-- EXEMPLO 2: DSeq-Cod-02 (submeterAvaliacaoPar - Contrato CO-02 / UC07) -->
+      <rect x="8" y="192" width="904" height="118" fill="none" stroke="#4f46e5" stroke-width="1.3"/>
+      <rect x="8" y="192" width="365" height="15" fill="#e0e7ff" stroke="#4f46e5"/>
+      <text x="14" y="203" fill="#312e81" font-size="7.2" font-weight="700">Exemplo 2 — DSeq-Cod-02: submeterAvaliacaoPar(idAvaliador, dto) [Contrato CO-02]</text>
+
+      <line x1="68" y1="216" x2="194" y2="216" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-cod)"/>
+      <text x="131" y="212" fill="#0f172a" font-size="6.6" text-anchor="middle">1: submeterAvaliacaoPar(idAvaliador, dto)</text>
+      <line x1="196" y1="228" x2="324" y2="228" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-cod)"/>
+      <text x="260" y="224" fill="#0f172a" font-size="6.6" text-anchor="middle">2: validarCicloAbertoEEscala(dto.notaEscala 1.0..5.0)</text>
+      <line x1="196" y1="241" x2="458" y2="241" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-cod)"/>
+      <text x="327" y="237" fill="#0f172a" font-size="6.6" text-anchor="middle">3: derivarIdAvaliadorHash(idAvaliador, salCiclo) + instanciar AvaliacaoPar</text>
+      <line x1="196" y1="254" x2="722" y2="254" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-cod)"/>
+      <text x="459" y="250" fill="#0f172a" font-size="6.6" text-anchor="middle">4: verificarDuplicidadeHash(idAvaliadorHash) + contarRespostasConcluidasPar(idCiclo, idAvaliado)</text>
+      <line x1="196" y1="267" x2="324" y2="267" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-cod)"/>
+      <text x="260" y="263" fill="#0f172a" font-size="6.6" text-anchor="middle">5: aplicarRegraKAnonimato(totalRespostas, k=3)</text>
+      <line x1="196" y1="280" x2="591" y2="280" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-cod)"/>
+      <text x="393" y="276" fill="#0f172a" font-size="6.6" text-anchor="middle">6: registrarEventoAuditoria("SUBMETER_AVALIACAO_PAR_360", idCiclo) [sem expor nota/autor]</text>
+      <line x1="196" y1="292" x2="722" y2="292" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-cod)"/>
+      <text x="459" y="288" fill="#0f172a" font-size="6.6" text-anchor="middle">7: salvarEmTransacaoACID(avaliacaoPar, logAuditoria)</text>
+      <line x1="851" y1="304" x2="70" y2="304" stroke="#15803d" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arr-cod-ret)"/>
+      <text x="460" y="301" fill="#15803d" font-size="6.6" font-weight="700" text-anchor="middle">8: retorna ComprovanteAvaliacaoDTO (protocolo, statusTarefa="CONCLUIDO", anonimatoProtegido=true)</text>
+
+      <!-- EXEMPLO 3: DSeq-Cod-03 (atualizarProgressoAcaoPDI - Contrato CO-03 / UC15) -->
+      <rect x="8" y="318" width="904" height="118" fill="none" stroke="#16a34a" stroke-width="1.3"/>
+      <rect x="8" y="318" width="405" height="15" fill="#dcfce7" stroke="#16a34a"/>
+      <text x="14" y="329" fill="#14532d" font-size="7.2" font-weight="700">Exemplo 3 — DSeq-Cod-03: atualizarProgressoAcaoPDI(idUsuario, idPlanoPDI, p, status) [Contrato CO-03]</text>
+
+      <line x1="68" y1="342" x2="194" y2="342" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-cod)"/>
+      <text x="131" y="338" fill="#0f172a" font-size="6.6" text-anchor="middle">1: atualizarProgressoAcaoPDI(idUsuario, idPDI, p, st)</text>
+      <line x1="196" y1="354" x2="722" y2="354" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-cod)"/>
+      <text x="459" y="350" fill="#0f172a" font-size="6.6" text-anchor="middle">2: buscarPlanoPDIPorId(idPlanoPDI) + carregarVinculoHierarquico(idUsuario)</text>
+      <line x1="196" y1="367" x2="324" y2="367" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-cod)"/>
+      <text x="260" y="363" fill="#0f172a" font-size="6.6" text-anchor="middle">3: validarTitularOuGestorDireto() + validarPercentual(0..100)</text>
+      <line x1="196" y1="380" x2="458" y2="380" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-cod)"/>
+      <text x="327" y="376" fill="#0f172a" font-size="6.6" text-anchor="middle">4: atualizarEstadoAcao(novoProgresso, novoStatus)</text>
+      <line x1="196" y1="393" x2="591" y2="393" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-cod)"/>
+      <text x="393" y="389" fill="#0f172a" font-size="6.6" text-anchor="middle">5: registrarEventoAuditoria("ATUALIZAR_PROGRESSO_PDI", idPlanoPDI)</text>
+      <line x1="196" y1="406" x2="722" y2="406" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-cod)"/>
+      <text x="459" y="402" fill="#0f172a" font-size="6.6" text-anchor="middle">6: salvarEmTransacaoACID(planoPDIAtualizado, logAuditoria)</text>
+      <line x1="851" y1="428" x2="70" y2="428" stroke="#15803d" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arr-cod-ret)"/>
+      <text x="460" y="424" fill="#15803d" font-size="6.6" font-weight="700" text-anchor="middle">7: retorna PlanoPDIDTO (idPlanoPDI, percentualProgresso, statusAcao, dataAtualizacao)</text>
+
+      <!-- Legend -->
+      <rect x="8" y="442" width="904" height="27" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="18" y="458" fill="#0f172a" font-size="7.3" font-weight="700">LEGENDA (UML 2.5 — DSeq NÍVEL 4): «int» Classe interna do componente Business_Logic &nbsp;|&nbsp; «ext» Classe de componente externo (Web_API ou Persistence) &nbsp;|&nbsp; Contratos: CO-01 a CO-03.</text>
+    </svg>
+  </div>
+  <p style="font-size:8pt; color:#475569; text-align:center; margin-top:2px;"><strong>Figura 5.14 — Diagramas UML de Sequência de Nível de Código (<code>DSeq-Cod-01</code>, <code>DSeq-Cod-02</code> e <code>DSeq-Cod-03</code>) para as 3 operações de classe escolhidas.</strong> Fonte: elaborada pelos autores.</p>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 5.4.4 CONTRATOS DE OPERAÇÃO (LARMAN CAP. 11 — 3 EXEMPLOS: CO-01..03)  -->
+<!-- ===================================================================== -->
+<section class="doc-page" id="parte3-secao5-contratos">
+  <div class="marco-badge">Parte III — Seção 5.4.4: Contratos de Operação conforme Larman, Capítulo 11 (3 Exemplos + Matriz Completa)</div>
+  <h4>5.4.4 Contratos de Operação conforme Larman, Capítulo 11 — 3 Exemplos Escolhidos (<code>CO-01</code>, <code>CO-02</code> e <code>CO-03</code>)</h4>
+  <p>O Contrato de Operação não é um diagrama da UML; trata-se de uma especificação estruturada que descreve a semântica declarativa (pré-condições e pós-condições de mudança de estado) de uma operação de sistema ou de classe (LARMAN, 2007, cap. 11). A seguir são apresentados os <strong>3 Contratos de Operação completos</strong> correspondentes aos diagramas <code>DSeq-Cod-01</code>, <code>DSeq-Cod-02</code> e <code>DSeq-Cod-03</code>, elaborados exatamente no formato do <strong>Anexo I (páginas 14 a 16 do edital)</strong>.</p>
+
+  <!-- =================================================================== -->
+  <!-- CONTRATO DE OPERAÇÃO 1: CO-01 (encerrarCicloAvaliacao)              -->
+  <!-- =================================================================== -->
+  <div style="border: 1.5px solid #1e3a8a; border-radius: 6px; padding: 10px 14px; margin-bottom: 12px; background: #ffffff;">
+    <div class="meta-tag" style="background:#eff6ff; border-left:4px solid #2563eb; padding:4px 8px; font-size:7.8pt; margin-bottom:6px;">
+      <strong>ID do Contrato:</strong> <code>CO-01</code> &nbsp;|&nbsp;
+      <strong>Operação:</strong> <code>encerrarCicloAvaliacao</code> (Ref. <code>DSeq-Cod-01</code> / <code>DCla-03</code>) &nbsp;|&nbsp;
+      <strong>Perspectiva Única:</strong> Comportamento &nbsp;|&nbsp;
+      <strong>Foco Exclusivo:</strong> Projeto (Especificação Semântica Declarativa Não-UML de Operação de Classe) &nbsp;|&nbsp;
+      <strong>Propósito:</strong> Definir responsabilidades, pré-condições, pós-condições e exceções da operação de fechamento de ciclo &nbsp;|&nbsp;
+      <strong>Público-Alvo:</strong> Desenvolvedores e Engenheiros de QA (<code>STK-08</code>) &nbsp;|&nbsp;
+      <strong>Referência:</strong> (LARMAN, 2007, cap. 11; ISO/IEC 25010, 2011)
+    </div>
+
+    <p style="margin:2px 0;"><strong>1. Nome da Operação:</strong> <code>encerrarCicloAvaliacao(idUsuarioRH: Id, idCiclo: Id): CicloResumoDTO</code></p>
+
+    <p style="margin:4px 0 2px 0;"><strong>2. Responsabilidades:</strong> A operação é responsável por:</p>
+    <ul style="margin-top:2px; margin-bottom:4px;">
+      <li>Localizar o ciclo de avaliação identificado por <code>idCiclo</code> no sistema de persistência (<code>tb_ciclo_avaliacao</code>) e validar que seu estado atual é <code>ABERTO</code>.</li>
+      <li>Verificar se o usuário solicitante identificado por <code>idUsuarioRH</code> possui perfil ativo <code>RH_DHO</code> no módulo de Controle de Acesso Baseado em Papéis (RBAC — <code>RF-003</code>, <code>RNF-003</code>).</li>
+      <li>Consolidar automaticamente as médias ponderadas das avaliações concluídas do ciclo (autoavaliação, avaliação do gestor e avaliação de pares que atingiram o limiar <em>k</em> &ge; 3 — <code>RF-021</code>, <code>RF-019</code>).</li>
+      <li>Alterar o estado do ciclo para <code>ENCERRADO</code>, ativando o bloqueio imutável contra alterações ordinárias de notas (<code>RF-022</code>, <code>RNF-006</code>).</li>
+      <li>Registrar em log de auditoria (<code>tb_log_auditoria</code>) o horário, o analista de RH solicitante, o ciclo encerrado e o hash SHA-256 de integridade do fechamento.</li>
+      <li>Retornar um Objeto de Transferência de Dados (<code>CicloResumoDTO</code>) contendo os metadados de encerramento e totais consolidados, sem expor objetos internos de domínio.</li>
+    </ul>
+
+    <p style="margin:4px 0 2px 0;"><strong>3. Referências Cruzadas:</strong></p>
+    <ul style="margin-top:2px; margin-bottom:4px;">
+      <li><strong>Casos de Uso:</strong> <code>UC04</code> — Gerenciar ciclos de avaliação (<code>RF-012</code>, <code>RF-021</code>, <code>RF-022</code>).</li>
+      <li><strong>Componentes:</strong> <code>Request_Validators</code> (Filtro RBAC), <code>Domain_Services</code> (<code>CicloService</code>), <code>DAO_Implementation</code> (<code>CicloDAO</code>, <code>AuditoriaDAO</code>).</li>
+      <li><strong>Atributos de Qualidade (ISO/IEC 25010):</strong> Integridade, Não Repúdio, Confidencialidade e Analisabilidade (trilha de auditoria — <code>RNF-003</code>, <code>RNF-006</code>).</li>
+    </ul>
+
+    <p style="margin:4px 0 2px 0;"><strong>4. Pré-condições:</strong> O sistema deve satisfazer as seguintes condições antes da execução da operação:</p>
+    <ol style="margin-top:2px; margin-bottom:4px;">
+      <li><strong>Autenticação e Autorização RBAC:</strong> O usuário proprietário de <code>idUsuarioRH</code> deve estar autenticado (sessão ativa com token JWT válido em cookie <code>HttpOnly</code>) e possuir perfil <code>RH_DHO</code>.</li>
+      <li><strong>Ciclo Existente e Aberto:</strong> Deve existir um registro na tabela <code>tb_ciclo_avaliacao</code> para <code>idCiclo</code> com atributo <code>status_ciclo = 'ABERTO'</code>.</li>
+      <li><strong>Questionário Vinculado:</strong> O ciclo deve possuir referência íntegra a uma versão publicada de questionário na tabela <code>tb_questionario</code>.</li>
+    </ol>
+
+    <p style="margin:4px 0 2px 0;"><strong>5. Pós-condições:</strong> Após a execução bem-sucedida da operação, as seguintes condições devem ser verdadeiras:</p>
+    <ol start="4" style="margin-top:2px; margin-bottom:4px;">
+      <li><strong>Instância Localizada e Modificada:</strong> A instância da entidade <code>CicloAvaliacao</code> correspondente a <code>idCiclo</code> teve seu atributo <code>statusCiclo</code> modificado de <code>'ABERTO'</code> para <code>'ENCERRADO'</code> na camada de persistência.</li>
+      <li><strong>Bloqueio Imutável de Notas:</strong> A propriedade lógica <code>permiteAlteracaoNotas()</code> passou a retornar <code>false</code> para todas as avaliações vinculadas a <code>idCiclo</code>.</li>
+      <li><strong>Registro de Auditoria:</strong> Uma nova instância foi inserida na tabela <code>tb_log_auditoria</code> contendo: <code>idUsuarioSolicitante = idUsuarioRH</code>, <code>idEntidadeAlvo = idCiclo</code>, <code>dataHora = timestamp UTC</code>, <code>tipoOperacao = 'ENCERRAR_CICLO'</code> e <code>hashIntegridade = hash SHA-256</code> do resumo consolidado.</li>
+      <li><strong>DTO Retornado:</strong> Um objeto <code>CicloResumoDTO</code> foi instanciado e retornado ao controlador REST sem expor entidades internas do modelo de domínio.</li>
+    </ol>
+
+    <p style="margin:4px 0 2px 0;"><strong>6. Exceções e Tratamento de Erros:</strong></p>
+    <table class="matrix-table" style="margin:2px 0 4px 0;">
+      <thead>
+        <tr><th style="width:45%;">Condição de Exceção</th><th style="width:55%;">Resposta do Sistema</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Usuário não possui perfil <code>RH_DHO</code></td><td>Lançar <code>AcessoNegadoRBACException</code> (<strong>HTTP 403 Forbidden</strong>) e registrar tentativa em log.</td></tr>
+        <tr><td>Ciclo <code>idCiclo</code> não encontrado no banco</td><td>Lançar <code>CicloNaoEncontradoException</code> (<strong>HTTP 404 Not Found</strong>).</td></tr>
+        <tr><td>Ciclo já se encontra com status <code>ENCERRADO</code></td><td>Lançar <code>EstadoCicloInvalidoException</code> (<strong>HTTP 409 Conflict</strong>).</td></tr>
+      </tbody>
+    </table>
+
+    <p style="margin:4px 0 2px 0;"><strong>7. Notas Técnicas Adicionais:</strong> A operação deve ser executada dentro de uma transação ACID com nível de isolamento <code>REPEATABLE READ</code> ou <code>SERIALIZABLE</code> para impedir que novas notas sejam submetidas concorrentemente durante o cálculo de fechamento do ciclo.</p>
+    <p style="margin:4px 0 0 0; font-size:7.5pt; color:#475569; border-top:1px dashed #cbd5e1; padding-top:3px;"><em>Versão 3.0 controlada pelo Sistema de Gestão de Configuração (GitHub).</em></p>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- CONTRATO DE OPERAÇÃO 2: CO-02 (submeterAvaliacaoPar)                -->
+  <!-- =================================================================== -->
+  <div style="border: 1.5px solid #3730a3; border-radius: 6px; padding: 10px 14px; margin-bottom: 12px; background: #ffffff;">
+    <div class="meta-tag" style="background:#eef2ff; border-left:4px solid #4f46e5; padding:4px 8px; font-size:7.8pt; margin-bottom:6px;">
+      <strong>ID do Contrato:</strong> <code>CO-02</code> &nbsp;|&nbsp;
+      <strong>Operação:</strong> <code>submeterAvaliacaoPar</code> (Ref. <code>DSeq-Cod-02</code> / <code>DCla-03</code>) &nbsp;|&nbsp;
+      <strong>Perspectiva Única:</strong> Comportamento &nbsp;|&nbsp;
+      <strong>Foco Exclusivo:</strong> Projeto (Especificação Semântica Declarativa Não-UML de Operação de Classe) &nbsp;|&nbsp;
+      <strong>Propósito:</strong> Definir responsabilidades, pré-condições, pós-condições e exceções da submissão anônima de avaliação de par 360º &nbsp;|&nbsp;
+      <strong>Público-Alvo:</strong> Desenvolvedores, Engenheiros de QA (<code>STK-08</code>) e DPO (<code>STK-04</code>) &nbsp;|&nbsp;
+      <strong>Referência:</strong> (LARMAN, 2007, cap. 11; BRASIL, 2018; ISO/IEC 25010, 2011)
+    </div>
+
+    <p style="margin:2px 0;"><strong>1. Nome da Operação:</strong> <code>submeterAvaliacaoPar(idAvaliador: Id, dto: AvaliacaoParInputDTO): ComprovanteAvaliacaoDTO</code></p>
+
+    <p style="margin:4px 0 2px 0;"><strong>2. Responsabilidades:</strong> A operação é responsável por:</p>
+    <ul style="margin-top:2px; margin-bottom:4px;">
+      <li>Validar que o ciclo de avaliação informado em <code>dto.idCiclo</code> está com status <code>ABERTO</code> e que a nota atribuída pertence à escala numérica válida de <code>1.0</code> a <code>5.0</code> (<code>CA-UC07-01</code>).</li>
+      <li>Derivar exclusivamente em memória volátil o identificador pseudonimizado <code>idAvaliadorHash = SHA-256(idAvaliador + salSecretoDoCiclo)</code>, desacoplando a identidade civil do colaborador avaliador das respostas gravadas (<code>RF-015</code>, <code>RNF-005</code>).</li>
+      <li>Verificar na camada de persistência a ausência de submissão prévia concluída para a tripla <code>(idCiclo, idAvaliado, idAvaliadorHash)</code>, impedindo avaliação duplicada (<code>CA-UC07-04</code>).</li>
+      <li>Persistir a instância de <code>AvaliacaoPar</code> com <code>statusTarefa = 'CONCLUIDO'</code> e acionar a verificação do limiar de <em>k-anonimato</em> (<em>k</em> = limiarAnonimatoK &ge; 3): o agregado de pares permanece bloqueado para visualização enquanto o total de respostas concluídas para <code>idAvaliado</code> for inferior a <em>k</em> (<code>RF-019</code>, <code>RF-044</code>).</li>
+      <li>Registrar o evento de conclusão em <code>tb_log_auditoria</code> sem gravar no log a identidade do avaliador associada à nota ou comentário.</li>
+      <li>Retornar um <code>ComprovanteAvaliacaoDTO</code> confirmando a submissão sob sigilo.</li>
+    </ul>
+
+    <p style="margin:4px 0 2px 0;"><strong>3. Referências Cruzadas:</strong></p>
+    <ul style="margin-top:2px; margin-bottom:4px;">
+      <li><strong>Casos de Uso:</strong> <code>UC07</code> — Avaliar pares (avaliação 360º) (<code>RF-015</code>, <code>RF-019</code>, <code>RF-044</code>).</li>
+      <li><strong>Componentes:</strong> <code>Domain_Services</code> (<code>Avaliacao360Service</code>), <code>Business_Rules_Validator</code> (<code>RegraNegocioValidator</code>), <code>DAO_Implementation</code> (<code>AvaliacaoParDAO</code>).</li>
+      <li><strong>Atributos de Qualidade (ISO/IEC 25010):</strong> Confidencialidade e Anonimato (<code>RNF-004</code>, <code>RNF-005</code>), Integridade (<code>RNF-006</code>) e Segurança de Uso / <em>Safety</em> (prevenção de retaliação).</li>
+    </ul>
+
+    <p style="margin:4px 0 2px 0;"><strong>4. Pré-condições:</strong></p>
+    <ol style="margin-top:2px; margin-bottom:4px;">
+      <li><strong>Autenticação e Elegibilidade:</strong> O colaborador <code>idAvaliador</code> deve estar autenticado com sessão JWT ativa e designado como avaliador de par elegível para <code>dto.idAvaliado</code> no ciclo <code>dto.idCiclo</code> (<code>RN-UC07-01</code>).</li>
+      <li><strong>Ciclo Aberto:</strong> O registro <code>CicloAvaliacao</code> deve estar com <code>statusCiclo = 'ABERTO'</code> e dentro do prazo de vigência.</li>
+      <li><strong>Ausência de Submissão Concluída:</strong> Não deve existir avaliação com <code>statusTarefa = 'CONCLUIDO'</code> para o mesmo par <code>(idAvaliadorHash, idAvaliado)</code> no ciclo.</li>
+    </ol>
+
+    <p style="margin:4px 0 2px 0;"><strong>5. Pós-condições:</strong></p>
+    <ol start="4" style="margin-top:2px; margin-bottom:4px;">
+      <li><strong>Criação de Instância Anonimizada:</strong> Uma nova instância de <code>AvaliacaoPar</code> foi criada e persistida em <code>tb_avaliacao_par</code> contendo <code>idAvaliadorHash</code>, <code>idAvaliado</code>, <code>notaEscala</code>, <code>comentarioAnonimo</code>, <code>statusTarefa = 'CONCLUIDO'</code> e <code>dataSubmissao</code>, sem persistir o <code>idAvaliador</code> em texto claro junto à nota.</li>
+      <li><strong>Aplicação da Trava de <em>k-Anonimato</em>:</strong> O estado de divulgação de resultados de pares para <code>idAvaliado</code> foi atualizado: somente se count(CONCLUIDO) &ge; limiarAnonimatoK (&ge; 3) o agregado anônimo torna-se legível nas consultas de consolidação.</li>
+      <li><strong>Registro de Auditoria Preservador de Sigilo:</strong> Um registro foi inserido em <code>tb_log_auditoria</code> com <code>tipoOperacao = 'SUBMETER_AVALIACAO_PAR_360'</code> e <code>hashIntegridade</code> SHA-256.</li>
+      <li><strong>DTO Retornado:</strong> Um objeto <code>ComprovanteAvaliacaoDTO</code> foi retornado para renderização da tela <code>TELA-07</code>.</li>
+    </ol>
+
+    <p style="margin:4px 0 2px 0;"><strong>6. Exceções e Tratamento de Erros:</strong></p>
+    <table class="matrix-table" style="margin:2px 0 4px 0;">
+      <thead>
+        <tr><th style="width:45%;">Condição de Exceção</th><th style="width:55%;">Resposta do Sistema</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Nota fora do intervalo [1,0; 5,0] ou campo obrigatório vazio</td><td>Lançar <code>EscalaAvaliacaoInvalidaException</code> (<strong>HTTP 400 Bad Request</strong>).</td></tr>
+        <tr><td>Colaborador não designado como avaliador de par do avaliado</td><td>Lançar <code>AvaliadorParNaoAutorizadoException</code> (<strong>HTTP 403 Forbidden</strong>).</td></tr>
+        <tr><td>Ciclo já encerrado ou avaliação já submetida anteriormente</td><td>Lançar <code>SubmissaoConflitanteException</code> (<strong>HTTP 409 Conflict</strong>).</td></tr>
+      </tbody>
+    </table>
+
+    <p style="margin:4px 0 2px 0;"><strong>7. Notas Técnicas Adicionais:</strong> A derivação do <code>idAvaliadorHash</code> utiliza chave secreta por ciclo armazenada em variável de ambiente protegida do Servidor de Aplicação, garantindo que nem consultas SQL diretas à tabela <code>tb_avaliacao_par</code> exponham o nome do colega avaliador.</p>
+    <p style="margin:4px 0 0 0; font-size:7.5pt; color:#475569; border-top:1px dashed #cbd5e1; padding-top:3px;"><em>Versão 3.0 controlada pelo Sistema de Gestão de Configuração (GitHub).</em></p>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- CONTRATO DE OPERAÇÃO 3 (CO-03) + QUADRO DAS DEMAIS OPERAÇÕES DE DCla  -->
+<!-- ===================================================================== -->
+<section class="doc-page" id="parte3-secao5-contratos-cont">
+  <div class="marco-badge">Parte III — Seção 5.4.4 (Continuação): Contrato CO-03 e Contratos Sintéticos das Classes</div>
+
+  <!-- =================================================================== -->
+  <!-- CONTRATO DE OPERAÇÃO 3: CO-03 (atualizarProgressoAcaoPDI)           -->
+  <!-- =================================================================== -->
+  <div style="border: 1.5px solid #166534; border-radius: 6px; padding: 10px 14px; margin-bottom: 12px; background: #ffffff;">
+    <div class="meta-tag" style="background:#f0fdf4; border-left:4px solid #16a34a; padding:4px 8px; font-size:7.8pt; margin-bottom:6px;">
+      <strong>ID do Contrato:</strong> <code>CO-03</code> &nbsp;|&nbsp;
+      <strong>Operação:</strong> <code>atualizarProgressoAcaoPDI</code> (Ref. <code>DSeq-Cod-03</code> / <code>DCla-03</code>) &nbsp;|&nbsp;
+      <strong>Perspectiva Única:</strong> Comportamento &nbsp;|&nbsp;
+      <strong>Foco Exclusivo:</strong> Projeto (Especificação Semântica Declarativa Não-UML de Operação de Classe) &nbsp;|&nbsp;
+      <strong>Propósito:</strong> Definir responsabilidades, pré-condições, pós-condições e exceções da atualização de progresso e status de ação do PDI &nbsp;|&nbsp;
+      <strong>Público-Alvo:</strong> Desenvolvedores e Engenheiros de QA (<code>STK-08</code>) &nbsp;|&nbsp;
+      <strong>Referência:</strong> (LARMAN, 2007, cap. 11; ISO/IEC 25010, 2011)
+    </div>
+
+    <p style="margin:2px 0;"><strong>1. Nome da Operação:</strong> <code>atualizarProgressoAcaoPDI(idUsuario: Id, idPlanoPDI: Id, novoProgresso: int, novoStatus: String): PlanoPDIDTO</code></p>
+
+    <p style="margin:4px 0 2px 0;"><strong>2. Responsabilidades:</strong> A operação é responsável por:</p>
+    <ul style="margin-top:2px; margin-bottom:4px;">
+      <li>Localizar a ação do Plano de Desenvolvimento Individual identificada por <code>idPlanoPDI</code> na tabela <code>tb_plano_pdi</code>.</li>
+      <li>Verificar no servidor se o usuário <code>idUsuario</code> é o próprio colaborador titular do PDI (<code>idColaborador == idUsuario</code>) ou seu gestor hierárquico direto ativo (<code>Usuario.idGestor == idUsuario</code>), negando acesso a terceiros (<code>RN-UC15-02</code>, <code>RNF-003</code>).</li>
+      <li>Validar que o valor de <code>novoProgresso</code> pertence ao intervalo inteiro [0; 100] e que <code>novoStatus</code> é coerente com o percentual informado (ex.: <code>100%</code> corresponde a <code>'CONCLUIDO'</code> — <code>CA-UC15-02</code>, <code>UC15-E3</code>).</li>
+      <li>Atualizar o percentual de evolução e o status da ação do PDI, preservando os vínculos existentes com competências (<code>idCompetencia</code>) e reuniões 1:1 (<code>tb_reuniao_1a1</code> — <code>RF-027</code>).</li>
+      <li>Registrar a atualização na tabela <code>tb_log_auditoria</code> com o valor anterior, o novo valor e o hash SHA-256.</li>
+      <li>Retornar o <code>PlanoPDIDTO</code> atualizado para renderização na tela <code>TELA-10</code>.</li>
+    </ul>
+
+    <p style="margin:4px 0 2px 0;"><strong>3. Referências Cruzadas:</strong></p>
+    <ul style="margin-top:2px; margin-bottom:4px;">
+      <li><strong>Casos de Uso:</strong> <code>UC15</code> — Gerenciar PDI (<code>RF-028</code>, <code>RF-029</code>, <code>RF-030</code>) integrado ao <code>UC14</code> (<code>RF-027</code>).</li>
+      <li><strong>Componentes:</strong> <code>Request_Validators</code> (<code>SecurityRBACFilter</code>), <code>Domain_Services</code> (<code>PDIService</code>), <code>DAO_Implementation</code> (<code>PDIDAO</code>, <code>AuditoriaDAO</code>).</li>
+      <li><strong>Atributos de Qualidade (ISO/IEC 25010):</strong> Confidencialidade/Autorização no servidor (<code>RNF-003</code>), Integridade e Rastreabilidade (<code>RNF-006</code>), Usabilidade Mobile (<code>RNF-008</code>).</li>
+    </ul>
+
+    <p style="margin:4px 0 2px 0;"><strong>4. Pré-condições:</strong></p>
+    <ol style="margin-top:2px; margin-bottom:4px;">
+      <li><strong>Autenticação Ativa:</strong> O usuário <code>idUsuario</code> deve estar autenticado no sistema com token JWT válido.</li>
+      <li><strong>Ação de PDI Existente:</strong> Deve existir um registro ativo em <code>tb_plano_pdi</code> correspondente a <code>idPlanoPDI</code>, com responsável e prazo válidos cadastrados.</li>
+      <li><strong>Vínculo de Titularidade ou Liderança:</strong> O solicitante deve ser o titular do PDI ou seu gestor direto registrado na tabela <code>tb_usuario</code>.</li>
+    </ol>
+
+    <p style="margin:4px 0 2px 0;"><strong>5. Pós-condições:</strong></p>
+    <ol start="4" style="margin-top:2px; margin-bottom:4px;">
+      <li><strong>Modificação de Atributos:</strong> Na instância <code>PlanoPDI</code> localizada, o atributo <code>percentualProgresso</code> assumiu o valor <code>novoProgresso</code> (ex.: de <code>40</code> para <code>60</code>) e <code>statusAcao</code> assumiu o valor <code>novoStatus</code>.</li>
+      <li><strong>Preservação de Associações:</strong> As associações da instância <code>PlanoPDI</code> com <code>Competencia</code> e com <code>Reuniao1a1</code> permaneceram íntegras e inalteradas.</li>
+      <li><strong>Registro de Auditoria:</strong> Um novo registro foi inserido em <code>tb_log_auditoria</code> com <code>idUsuarioSolicitante = idUsuario</code>, <code>idEntidadeAlvo = idPlanoPDI</code>, <code>tipoOperacao = 'ATUALIZAR_PROGRESSO_PDI'</code> e <code>hashIntegridade</code> SHA-256.</li>
+      <li><strong>DTO Retornado:</strong> Um objeto <code>PlanoPDIDTO</code> atualizado foi criado e retornado ao cliente Web.</li>
+    </ol>
+
+    <p style="margin:4px 0 2px 0;"><strong>6. Exceções e Tratamento de Erros:</strong></p>
+    <table class="matrix-table" style="margin:2px 0 4px 0;">
+      <thead>
+        <tr><th style="width:45%;">Condição de Exceção</th><th style="width:55%;">Resposta do Sistema</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Usuário sem vínculo de titularidade ou liderança com o colaborador do PDI</td><td>Lançar <code>AcessoNegadoPDIException</code> (<strong>HTTP 403 Forbidden</strong> — <code>CA-UC15-03</code>).</td></tr>
+        <tr><td>Registro <code>idPlanoPDI</code> inexistente</td><td>Lançar <code>PlanoPDINaoEncontradoException</code> (<strong>HTTP 404 Not Found</strong>).</td></tr>
+        <tr><td><code>novoProgresso &lt; 0</code> ou <code>novoProgresso &gt; 100</code></td><td>Lançar <code>ProgressoPDIInvalidoException</code> (<strong>HTTP 422 Unprocessable Entity</strong> — <code>UC15-E3</code>).</td></tr>
+      </tbody>
+    </table>
+
+    <p style="margin:4px 0 2px 0;"><strong>7. Notas Técnicas Adicionais:</strong> A operação é invocada via requisição <code>PATCH /api/v1/pdi/acoes/{id}</code> tanto em navegadores desktop quanto em dispositivos móveis (viewport 360 px — <code>RNF-008</code>), executando em transação ACID com tempo de resposta P<sub>95</sub> &le; 3 s (<code>RNF-010</code>).</p>
+    <p style="margin:4px 0 0 0; font-size:7.5pt; color:#475569; border-top:1px dashed #cbd5e1; padding-top:3px;"><em>Versão 3.0 controlada pelo Sistema de Gestão de Configuração (GitHub).</em></p>
+  </div>
+
+  <!-- Tabela de Contratos Sintéticos das demais operações de DCla (Apêndice 2 itens g e p) -->
+  <h4>5.4.5 Especificação Semântica das Demais Operações das Classes de <code>DCla-01</code> a <code>DCla-04</code> (Apêndice 2, itens <code>g</code> e <code>p</code>)</h4>
+  <p>Para atender integralmente aos critérios <code>g</code> e <code>p</code> do Apêndice 2 (<em>"Cada operação das classes nos Diagramas de classes possui um contrato definido e aparece em algum Diagrama de Sequência"</em>), além dos 3 contratos expandidos exigidos pela Seção 5.4 (<code>CO-01</code>, <code>CO-02</code> e <code>CO-03</code>), a Tabela 5.4 especifica as pré-condições e pós-condições contratuais de todas as demais operações presentes nos diagramas <code>DCla-01</code> a <code>DCla-04</code>.</p>
+
+  <table class="matrix-table">
+    <caption><strong>Tabela 5.4 — Especificação contratual sintética das demais operações das classes de <code>DCla-01</code> a <code>DCla-04</code>.</strong> Fonte: elaborada pelos autores.</caption>
+    <thead>
+      <tr>
+        <th style="width:20%;">Classe e Operação (<code>DCla</code>)</th>
+        <th style="width:14%;">Ref. <code>DSeq</code></th>
+        <th style="width:30%;">Pré-condições Contratuais</th>
+        <th style="width:36%;">Pós-condições Contratuais e Semântica</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>Usuario :: autenticarCredenciais</code> / <code>verificarPermissaoRBAC</code> / <code>possuiVinculoLiderado</code></td>
+        <td><code>DSeq-Cmp-01..05</code><br><code>DSeq-Cod-01..03</code></td>
+        <td>Conta ativa em <code>tb_usuario</code>; hash <code>Argon2id</code> cadastrado; token JWT presente nas rotas protegidas.</td>
+        <td>Valida senha contra <code>senhaHash</code>, emite JWT assinado com <code>perfilRBAC</code> e confirma booleano de papel ou vínculo <code>idGestor == idUsuario</code>.</td>
+      </tr>
+      <tr>
+        <td><code>Competencia :: validarElegibilidadePerfil</code> / <code>vincularAoQuestionario</code></td>
+        <td><code>DSeq-Cmp-01</code><br><code>DSeq-Cmp-05</code></td>
+        <td>Competência ativa em <code>tb_competencia</code>; usuário autenticado como <code>RH_DHO</code> ou <code>GESTOR</code>.</td>
+        <td>Verifica compatibilidade de cargo/área e associa a competência aos itens do questionário ou à ação do PDI.</td>
+      </tr>
+      <tr>
+        <td><code>Questionario :: validarEstruturaPerguntas</code> / <code>publicarVersaoImutavel</code></td>
+        <td><code>DSeq-Cmp-01</code></td>
+        <td>Usuário com perfil <code>RH_DHO</code>; modelo com pelo menos uma pergunta válida e perfil elegível vinculado (<code>RN-UC03-01</code>).</td>
+        <td>Incrementa atributo <code>versao</code>, transiciona <code>statusPublicacao</code> para <code>'PUBLICADO'</code> sem sobrescrever versões anteriores e grava <code>LogAuditoria</code>.</td>
+      </tr>
+      <tr>
+        <td><code>CicloAvaliacao :: abrirCicloGerarTarefas</code> / <code>permiteAlteracaoNotas</code></td>
+        <td><code>DSeq-Cmp-02</code><br><code>DSeq-Cod-01</code></td>
+        <td>Usuário <code>RH_DHO</code>; <code>dataInicio &lt;= dataFim</code>; questionário publicado vinculado.</td>
+        <td>Altera status para <code>'ABERTO'</code>, instancia tarefas de avaliação para os participantes elegíveis e retorna <code>true</code> enquanto não encerrado.</td>
+      </tr>
+      <tr>
+        <td><code>AvaliacaoPar :: consolidarAnonimato360</code></td>
+        <td><code>DSeq-Cmp-03</code><br><code>DSeq-Cod-02</code></td>
+        <td>Ciclo válido; consulta solicitada pelo avaliado, seu gestor direto ou RH/DHO.</td>
+        <td>Conta respostas <code>CONCLUIDO</code>; se <em>n</em> &ge; <em>k</em> (<em>k</em> &ge; 3), retorna média e comentários sem <code>idAvaliador</code>; se <em>n</em> &lt; <em>k</em>, suprime resultados (<code>RNF-005</code>).</td>
+      </tr>
+      <tr>
+        <td><code>Reuniao1a1 :: registrarReuniao1a1</code> / <code>vincularEncaminhamentoAoPDI</code></td>
+        <td><code>DSeq-Cmp-04</code></td>
+        <td>Gestor e colaborador autenticados com vínculo hierárquico ativo; data e pauta preenchidas.</td>
+        <td>Persiste nova linha em <code>tb_reuniao_1a1</code>, associa chave estrangeira <code>idPlanoPDIVinculado</code> e agenda lembrete de periodicidade.</td>
+      </tr>
+      <tr>
+        <td><code>PlanoPDI :: criarAcaoDesenvolvimento</code></td>
+        <td><code>DSeq-Cmp-05</code><br><code>DSeq-Cod-03</code></td>
+        <td>Colaborador ou gestor direto autenticado; objetivo, responsável e prazo informados (<code>RN-UC15-01</code>).</td>
+        <td>Persiste ação em <code>tb_plano_pdi</code> com <code>statusAcao = 'NAO_INICIADO'</code> e <code>percentualProgresso = 0</code>.</td>
+      </tr>
+      <tr>
+        <td><code>LogAuditoria :: registrarEventoAuditoria</code> / <code>calcularHashSHA256</code></td>
+        <td><code>DSeq-Cmp-01..05</code><br><code>DSeq-Cod-01..03</code></td>
+        <td>Transação de negócio ativa na camada de serviço/persistência.</td>
+        <td>Calcula resumo criptográfico SHA-256 do estado modificado e insere registro imutável em <code>tb_log_auditoria</code>.</td>
+      </tr>
+      <tr>
+        <td>Classes de <code>DCla-01</code> (Frontend), <code>DCla-02</code> (Web_API) e <code>DCla-04</code> (Persistence)</td>
+        <td><code>DSeq-Cmp-01..05</code><br><code>DSeq-Cod-01..03</code></td>
+        <td>Sessão HTTPS ativa; payload JSON sintaticamente válido; pool JDBC conectado ao PostgreSQL.</td>
+        <td>Capturam eventos de IHC, enviam requisições HTTPS com cookie JWT, filtram RBAC, mapeiam DTOs e executam comandos SQL parametrizados em transação ACID.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
