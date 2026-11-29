@@ -1,0 +1,362 @@
+{
+  "usuarios": [
+    {
+      "idUsuario": 1,
+      "nome": "Clara Mendes (RH)",
+      "email": "clara.rh@empresa.com.br",
+      "cargo": "Analista DHO / People Ops",
+      "area": "RH / DHO",
+      "papelRBAC": "RH",
+      "iniciais": "RH",
+      "corAvatar": "#e0e7ff",
+      "ativo": true
+    },
+    {
+      "idUsuario": 3,
+      "nome": "Colaborador (Victor Hugo)",
+      "email": "victor.dev@empresa.com.br",
+      "cargo": "Colaborador",
+      "area": "Tecnologia",
+      "papelRBAC": "COLABORADOR",
+      "iniciais": "CO",
+      "corAvatar": "#e0e7ff",
+      "ativo": true
+    },
+    {
+      "idUsuario": 2,
+      "nome": "Gestor (Kaique Silva)",
+      "email": "kaique.gestor@empresa.com.br",
+      "cargo": "Gestor de Equipe",
+      "area": "Tecnologia",
+      "papelRBAC": "GESTOR",
+      "iniciais": "GE",
+      "corAvatar": "#e0e7ff",
+      "ativo": true
+    },
+    {
+      "idUsuario": 4,
+      "nome": "Pessoa A",
+      "email": "pessoaa@empresa.com.br",
+      "cargo": "Colaborador avaliado (fictício)",
+      "area": "Tecnologia",
+      "papelRBAC": "COLABORADOR",
+      "iniciais": "PA",
+      "corAvatar": "#4f46e5",
+      "ativo": true
+    },
+    {
+      "idUsuario": 5,
+      "nome": "Pessoa B",
+      "email": "pessoab@empresa.com.br",
+      "cargo": "Par Avaliador",
+      "area": "Operações",
+      "papelRBAC": "COLABORADOR",
+      "iniciais": "PB",
+      "corAvatar": "#4f46e5",
+      "ativo": true
+    }
+  ],
+  "competencias": [
+    {
+      "idCompetencia": 1,
+      "nome": "Comunicação",
+      "categoria": "COMPORTAMENTAL",
+      "descricao": "Comunica informações de forma clara e objetiva."
+    },
+    {
+      "idCompetencia": 2,
+      "nome": "Colaboração",
+      "categoria": "COMPORTAMENTAL",
+      "descricao": "Colabora com os colegas para atingir objetivos."
+    },
+    {
+      "idCompetencia": 3,
+      "nome": "Compromisso e Entrega",
+      "categoria": "COMPORTAMENTAL",
+      "descricao": "Cumpre os compromissos acordados com qualidade."
+    },
+    {
+      "idCompetencia": 4,
+      "nome": "Liderança e Protagonismo",
+      "categoria": "LIDERANCA",
+      "descricao": "Iniciativa na resolução de problemas em equipe."
+    }
+  ],
+  "questionarios": [
+    {
+      "idQuestionario": 1,
+      "titulo": "Competências comportamentais",
+      "tipoEscala": "LIKERT_1_A_5",
+      "ativo": true,
+      "perguntas": [
+        {
+          "idPergunta": "q1",
+          "idCompetencia": 1,
+          "competencia": "Comunicação",
+          "enunciado": "1. Comunica informações de forma clara? *"
+        },
+        {
+          "idPergunta": "q2",
+          "idCompetencia": 2,
+          "competencia": "Colaboração",
+          "enunciado": "2. Colabora com os colegas para atingir objetivos? *"
+        },
+        {
+          "idPergunta": "q3",
+          "idCompetencia": 3,
+          "competencia": "Compromisso e Entrega",
+          "enunciado": "3. Cumpre os compromissos acordados? *"
+        }
+      ]
+    }
+  ],
+  "ciclos": [
+    {
+      "idCiclo": 14,
+      "idQuestionario": 1,
+      "nomeCiclo": "Avaliação de competências — 2026",
+      "publicoAlvo": "Todas as áreas (pré-preenchido RF-024)",
+      "dataInicio": "2026-11-16",
+      "dataFim": "2026-12-16",
+      "statusCiclo": "ABERTO",
+      "statusExibicao": "Configuração",
+      "participantesElegiveis": 10,
+      "comGestorVinculado": 10,
+      "tarefasConcluidas": 7,
+      "notaConsolidada": null,
+      "etapas": [
+        {
+          "ordem": 1,
+          "nome": "Autoavaliação",
+          "naoIniciado": 2,
+          "emAndamento": 3,
+          "concluido": 5,
+          "atrasado": 0,
+          "status": "EM_ANDAMENTO",
+          "prazo": "2026-11-30"
+        },
+        {
+          "ordem": 2,
+          "nome": "Avaliação do gestor",
+          "naoIniciado": 3,
+          "emAndamento": 5,
+          "concluido": 2,
+          "atrasado": 0,
+          "status": "EM_ANDAMENTO",
+          "prazo": "2026-12-10"
+        },
+        {
+          "ordem": 3,
+          "nome": "Avaliação entre pares",
+          "naoIniciado": 5,
+          "emAndamento": 3,
+          "concluido": 2,
+          "atrasado": 0,
+          "status": "EM_ANDAMENTO",
+          "prazo": "2026-12-16"
+        }
+      ],
+      "participantes": [
+        {
+          "idUsuario": 3,
+          "nome": "Victor Hugo",
+          "cargo": "Colaborador",
+          "area": "Tecnologia",
+          "statusParticipante": "EM_ANDAMENTO",
+          "progressoEtapas": 67
+        },
+        {
+          "idUsuario": 4,
+          "nome": "Pessoa A",
+          "cargo": "Colaborador",
+          "area": "Tecnologia",
+          "statusParticipante": "CONCLUIDO",
+          "progressoEtapas": 100
+        },
+        {
+          "idUsuario": 5,
+          "nome": "Pessoa B",
+          "cargo": "Colaborador",
+          "area": "Operações",
+          "statusParticipante": "EM_ANDAMENTO",
+          "progressoEtapas": 50
+        },
+        {
+          "idUsuario": 2,
+          "nome": "Kaique Silva",
+          "cargo": "Gestor",
+          "area": "Tecnologia",
+          "statusParticipante": "NAO_INICIADO",
+          "progressoEtapas": 0
+        }
+      ]
+    }
+  ],
+  "avaliacoesPares": [
+    {
+      "idAvaliacaoPar": 101,
+      "idCiclo": 14,
+      "idAvaliador": 5,
+      "idAvaliado": 3,
+      "statusPar": "CONCLUIDA",
+      "notas": {
+        "q1": 5,
+        "q2": 4,
+        "q3": 5
+      },
+      "mediaCalculada": 4.67,
+      "comentarioAnonimo": "Comunica informações técnicas de forma muito clara e apoia a equipe.",
+      "hashSubmissao": "a94f3c8e7b120d4519c2e8b7a6f31490d2c8e1b4f7a2c5d8e9f0a1b2c3d4e5f6",
+      "dataSubmissao": "2026-11-18T14:22:10Z"
+    },
+    {
+      "idAvaliacaoPar": 102,
+      "idCiclo": 14,
+      "idAvaliador": 4,
+      "idAvaliado": 3,
+      "statusPar": "CONCLUIDA",
+      "notas": {
+        "q1": 4,
+        "q2": 5,
+        "q3": 4
+      },
+      "mediaCalculada": 4.33,
+      "comentarioAnonimo": "Cumpre todos os compromissos acordados e colabora ativamente nos objetivos.",
+      "hashSubmissao": "b73e1d9a4c608f2318b5d7e9c2a40182f3b7c9d1e5a8b2c4d6e0f1a3b5c7d9e1",
+      "dataSubmissao": "2026-11-20T09:45:00Z"
+    },
+    {
+      "idAvaliacaoPar": 103,
+      "idCiclo": 14,
+      "idAvaliador": 3,
+      "idAvaliado": 4,
+      "statusPar": "PENDENTE",
+      "notas": null,
+      "mediaCalculada": null,
+      "comentarioAnonimo": null,
+      "hashSubmissao": null,
+      "dataSubmissao": null
+    }
+  ],
+  "planosPDI": [
+    {
+      "idPdi": 1,
+      "idColaborador": 3,
+      "idCicloOrigem": 14,
+      "tituloPlano": "Meu plano de desenvolvimento",
+      "progressoGeral": 40,
+      "acoes": [
+        {
+          "idAcao": 8,
+          "idPdi": 1,
+          "idCompetencia": 1,
+          "competenciaNome": "Comunicação",
+          "objetivo": "Melhorar a clareza da comunicação e a troca de informações na equipe.",
+          "descricaoAcao": "Aprimorar comunicação em equipe",
+          "responsavelApoio": "Colaborador",
+          "prazo": "2027-01-15",
+          "statusAcao": "EM_ANDAMENTO",
+          "percentualProgresso": 40
+        }
+      ]
+    }
+  ],
+  "logsAuditoria": [
+    {
+      "idLog": 1,
+      "timestampUtc": "2026-11-16T09:00:00Z",
+      "hashAtorSha256": "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918",
+      "operacao": "CRIAR_CICLO_AVALIACAO",
+      "entidadeAlvo": "CICLO_AVALIACAO#14",
+      "resumoPayload": "Ciclo 'Avaliação de competências — 2026' configurado (10 participantes elegíveis)."
+    },
+    {
+      "idLog": 2,
+      "timestampUtc": "2026-11-18T14:22:10Z",
+      "hashAtorSha256": "a94f3c8e7b120d4519c2e8b7a6f31490d2c8e1b4f7a2c5d8e9f0a1b2c3d4e5f6",
+      "operacao": "CO-02_SUBMETER_AVALIACAO_PAR",
+      "entidadeAlvo": "AVALIACAO_PAR#101",
+      "resumoPayload": "Submissão pseudonimizada registrada para CICLO#14 (média=4.67, status=CONCLUIDA)."
+    },
+    {
+      "idLog": 3,
+      "timestampUtc": "2026-11-20T09:45:00Z",
+      "hashAtorSha256": "b73e1d9a4c608f2318b5d7e9c2a40182f3b7c9d1e5a8b2c4d6e0f1a3b5c7d9e1",
+      "operacao": "CO-02_SUBMETER_AVALIACAO_PAR",
+      "entidadeAlvo": "AVALIACAO_PAR#102",
+      "resumoPayload": "Submissão pseudonimizada registrada para CICLO#14 (média=4.33, status=CONCLUIDA)."
+    },
+    {
+      "idLog": 4,
+      "timestampUtc": "2026-11-29T08:19:15.087Z",
+      "hashAtorSha256": "688264d9352648dfd2667728663f7feb93ff628c50f1e18a475052fb503ce537",
+      "operacao": "AUTH_LOGIN_RBAC",
+      "entidadeAlvo": "USUARIO#3",
+      "resumoPayload": "Sessão autenticada via Cookie HttpOnly para perfil RBAC 'COLABORADOR' (Colaborador)."
+    },
+    {
+      "idLog": 5,
+      "timestampUtc": "2026-11-29T08:19:17.168Z",
+      "hashAtorSha256": "df44bd51e8a304f1e9ae09f47b2d1b3fbf7072bafb73ad4cb51b872407976cfd",
+      "operacao": "AUTH_LOGIN_RBAC",
+      "entidadeAlvo": "USUARIO#1",
+      "resumoPayload": "Sessão autenticada via Cookie HttpOnly para perfil RBAC 'RH' (Analista DHO / People Ops)."
+    },
+    {
+      "idLog": 6,
+      "timestampUtc": "2026-11-29T08:19:17.821Z",
+      "hashAtorSha256": "688264d9352648dfd2667728663f7feb93ff628c50f1e18a475052fb503ce537",
+      "operacao": "AUTH_LOGIN_RBAC",
+      "entidadeAlvo": "USUARIO#3",
+      "resumoPayload": "Sessão autenticada via Cookie HttpOnly para perfil RBAC 'COLABORADOR' (Colaborador)."
+    },
+    {
+      "idLog": 7,
+      "timestampUtc": "2026-11-29T08:19:18.147Z",
+      "hashAtorSha256": "df44bd51e8a304f1e9ae09f47b2d1b3fbf7072bafb73ad4cb51b872407976cfd",
+      "operacao": "AUTH_LOGIN_RBAC",
+      "entidadeAlvo": "USUARIO#1",
+      "resumoPayload": "Sessão autenticada via Cookie HttpOnly para perfil RBAC 'RH' (Analista DHO / People Ops)."
+    },
+    {
+      "idLog": 8,
+      "timestampUtc": "2026-11-29T08:19:18.341Z",
+      "hashAtorSha256": "688264d9352648dfd2667728663f7feb93ff628c50f1e18a475052fb503ce537",
+      "operacao": "AUTH_LOGIN_RBAC",
+      "entidadeAlvo": "USUARIO#3",
+      "resumoPayload": "Sessão autenticada via Cookie HttpOnly para perfil RBAC 'COLABORADOR' (Colaborador)."
+    },
+    {
+      "idLog": 9,
+      "timestampUtc": "2026-11-29T08:19:18.504Z",
+      "hashAtorSha256": "df44bd51e8a304f1e9ae09f47b2d1b3fbf7072bafb73ad4cb51b872407976cfd",
+      "operacao": "AUTH_LOGIN_RBAC",
+      "entidadeAlvo": "USUARIO#1",
+      "resumoPayload": "Sessão autenticada via Cookie HttpOnly para perfil RBAC 'RH' (Analista DHO / People Ops)."
+    },
+    {
+      "idLog": 10,
+      "timestampUtc": "2026-11-29T08:19:19.018Z",
+      "hashAtorSha256": "688264d9352648dfd2667728663f7feb93ff628c50f1e18a475052fb503ce537",
+      "operacao": "AUTH_LOGIN_RBAC",
+      "entidadeAlvo": "USUARIO#3",
+      "resumoPayload": "Sessão autenticada via Cookie HttpOnly para perfil RBAC 'COLABORADOR' (Colaborador)."
+    },
+    {
+      "idLog": 11,
+      "timestampUtc": "2026-11-29T08:19:19.493Z",
+      "hashAtorSha256": "df44bd51e8a304f1e9ae09f47b2d1b3fbf7072bafb73ad4cb51b872407976cfd",
+      "operacao": "AUTH_LOGIN_RBAC",
+      "entidadeAlvo": "USUARIO#1",
+      "resumoPayload": "Sessão autenticada via Cookie HttpOnly para perfil RBAC 'RH' (Analista DHO / People Ops)."
+    },
+    {
+      "idLog": 12,
+      "timestampUtc": "2026-11-29T08:19:20.156Z",
+      "hashAtorSha256": "688264d9352648dfd2667728663f7feb93ff628c50f1e18a475052fb503ce537",
+      "operacao": "AUTH_LOGIN_RBAC",
+      "entidadeAlvo": "USUARIO#3",
+      "resumoPayload": "Sessão autenticada via Cookie HttpOnly para perfil RBAC 'COLABORADOR' (Colaborador)."
+    }
+  ]
+}

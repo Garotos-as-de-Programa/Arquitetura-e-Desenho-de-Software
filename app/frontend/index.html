@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Gestão de Competências — Protótipo Funcional (TELA-01 a TELA-10)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="figma-shell">
+    <!-- BARRA LATERAL IDÊNTICA AO FIGMA (TELA-01 a TELA-10) -->
+    <aside class="figma-sidebar">
+      <div class="figma-brand">
+        <div class="figma-brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3L21 12L12 21L3 12L12 3Z" stroke="white" stroke-width="2.2" />
+            <circle cx="12" cy="12" r="2.2" fill="white" />
+          </svg>
+        </div>
+        <div class="figma-brand-text">
+          <span class="figma-brand-title">Competências</span>
+          <span class="figma-brand-sub">PROTÓTIPO</span>
+        </div>
+      </div>
+
+      <nav class="figma-nav">
+        <div class="figma-nav-section">UC04 · CICLOS DE AVALIAÇÃO</div>
+        <button type="button" class="figma-nav-item active" data-screen="TELA-01" onclick="window.sgcApp.navegarTela('TELA-01')">
+          <span class="figma-nav-code">TELA-01</span>
+          <span class="figma-nav-label">Ciclos de avaliação</span>
+        </button>
+        <button type="button" class="figma-nav-item" data-screen="TELA-02" onclick="window.sgcApp.navegarTela('TELA-02')">
+          <span class="figma-nav-code">TELA-02</span>
+          <span class="figma-nav-label">Criar ciclo</span>
+        </button>
+        <button type="button" class="figma-nav-item" data-screen="TELA-03" onclick="window.sgcApp.navegarTela('TELA-03')">
+          <span class="figma-nav-code">TELA-03</span>
+          <span class="figma-nav-label">Participantes e etapas</span>
+        </button>
+        <button type="button" class="figma-nav-item" data-screen="TELA-04" onclick="window.sgcApp.navegarTela('TELA-04')">
+          <span class="figma-nav-code">TELA-04</span>
+          <span class="figma-nav-label">Acompanhar ciclo</span>
+        </button>
+
+        <div class="figma-nav-section">UC07 · AVALIAÇÃO ENTRE PARES</div>
+        <button type="button" class="figma-nav-item" data-screen="TELA-05" onclick="window.sgcApp.navegarTela('TELA-05')">
+          <span class="figma-nav-code">TELA-05</span>
+          <span class="figma-nav-label">Avaliações pendentes</span>
+        </button>
+        <button type="button" class="figma-nav-item" data-screen="TELA-06" onclick="window.sgcApp.navegarTela('TELA-06')">
+          <span class="figma-nav-code">TELA-06</span>
+          <span class="figma-nav-label">Avaliar colega</span>
+        </button>
+        <button type="button" class="figma-nav-item" data-screen="TELA-07" onclick="window.sgcApp.navegarTela('TELA-07')">
+          <span class="figma-nav-code">TELA-07</span>
+          <span class="figma-nav-label">Envio confirmado</span>
+        </button>
+
+        <div class="figma-nav-section">UC15 · DESENVOLVIMENTO</div>
+        <button type="button" class="figma-nav-item" data-screen="TELA-08" onclick="window.sgcApp.navegarTela('TELA-08')">
+          <span class="figma-nav-code">TELA-08</span>
+          <span class="figma-nav-label">Meu PDI</span>
+        </button>
+        <button type="button" class="figma-nav-item" data-screen="TELA-09" onclick="window.sgcApp.navegarTela('TELA-09')">
+          <span class="figma-nav-code">TELA-09</span>
+          <span class="figma-nav-label">Nova ação de desenvolvimento</span>
+        </button>
+        <button type="button" class="figma-nav-item" data-screen="TELA-10" onclick="window.sgcApp.navegarTela('TELA-10')">
+          <span class="figma-nav-code">TELA-10</span>
+          <span class="figma-nav-label">Acompanhar ação</span>
+        </button>
+      </nav>
+
+      <div class="figma-sidebar-footer">
+        <div>Projeto acadêmico · Dados fictícios</div>
+        <div>Backend C4 ativo (CO-01, CO-02, CO-03).</div>
+        <div class="sidebar-quick-actions">
+          <button type="button" class="sidebar-mini-btn" onclick="window.sgcApp.toggleInspector()">
+            ⚡ Inspetor C4 / Logs
+          </button>
+          <button type="button" class="sidebar-mini-btn" onclick="window.sgcApp.resetarDemonstracao()">
+            ↺ Resetar Demo
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL FIEL AO FIGMA -->
+    <div class="figma-main">
+      <!-- TOPBAR BRANCA COM BREADCRUMB + AMBIENTE DEMONSTRATIVO + AVATAR RBAC -->
+      <header class="figma-topbar">
+        <div class="figma-breadcrumb">
+          <span class="breadcrumb-root">Sistema de Gestão de Competências /</span>
+          <strong id="breadcrumb-current" class="breadcrumb-current">Ciclos de avaliação</strong>
+        </div>
+
+        <div class="figma-topbar-right">
+          <div class="rbac-switcher" title="Alternar perfil autenticado (Cookie HttpOnly JWT)">
+            <button type="button" class="env-pill" onclick="window.sgcApp.alternarPerfilRapido()">
+              Ambiente demonstrativo · Perfil: <strong id="top-role-label">RH</strong> (Trocar)
+            </button>
+          </div>
+          <div id="top-avatar-badge" class="figma-avatar-badge" onclick="window.sgcApp.alternarPerfilRapido()" title="Clique para alternar entre RH e Colaborador (CO)">
+            RH
+          </div>
+        </div>
+      </header>
+
+      <!-- NOTIFICAÇÃO DE RETORNO DO BACKEND REST -->
+      <div id="toast-notification" class="toast-notification hidden"></div>
+
+      <!-- CONTEÚDO DA TELA ATUAL (TELA-01 A TELA-10) -->
+      <main id="app-view-container" class="figma-content"></main>
+
+      <!-- RODAPÉ DE RASTREABILIDADE DO FIGMA -->
+      <footer class="figma-footer">
+        <span id="figma-footer-trace">Rastreabilidade: RF-012, RF-020, RF-022 • Dados demonstrativos; não representam coleta de pesquisa.</span>
+      </footer>
+
+      <!-- INSPETOR ARQUITETURAL C4 & LOGS (COLAPSÁVEL PARA NÃO POLUIR O VISUAL DO FIGMA) -->
+      <section id="arch-inspector-panel" class="arch-inspector hidden">
+        <div class="inspector-header">
+          <div>
+            <strong>Inspetor Arquitetural C4 (4 Camadas) &amp; Trilha de Auditoria SHA-256</strong>
+            <span id="http-status-pill" class="http-status-pill">HTTP 200</span>
+          </div>
+          <button type="button" class="sidebar-mini-btn" onclick="window.sgcApp.toggleInspector()">Fechar ✕</button>
+        </div>
+        <div class="inspector-grid">
+          <div>
+            <div class="inspector-label">Última Requisição HTTP / Contrato</div>
+            <div id="inspector-request" class="inspector-code">GET /api/v1/state</div>
+          </div>
+          <div>
+            <div class="inspector-label">Prepared Statement SQL (DCmp-04)</div>
+            <div id="inspector-sql" class="inspector-code">SELECT * FROM CICLO_AVALIACAO;</div>
+          </div>
+        </div>
+        <div id="inspector-audit-list" class="inspector-audit-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
