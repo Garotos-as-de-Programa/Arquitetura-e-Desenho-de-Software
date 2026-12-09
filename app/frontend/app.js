@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  * CAMADA 1: CLIENT_FRONTEND (DCmp-01 / DCla-01)
- * 100% Fiel às 10 telas do Protótipo Figma (requisitos/Marco4_Prototipos_Figma/)
+ * 100% Fiel às 10 telas do Protótipo Figma (Marco_4/Marco4_Prototipos_Figma/)
  * Conectado em tempo real ao Backend C4 de 4 Camadas (CO-01, CO-02, CO-03).
  * ============================================================================
  */
