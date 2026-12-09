@@ -1,16 +1,29 @@
-# Sistema de Gestão de Competências (Análogo: Lattice People Platform)
+# Sistema de Gestão de Competências e Feedback (Análogo: Lattice People Platform)
 
-Repositório oficial da disciplina de **Arquitetura e Desenho de Software — Levantamento, Análise e Especificação de Requisitos**.
+Repositório oficial da disciplina de **Desenho e Arquitetura de Software — PUC Goiás (Semestre 2026/2)** — Atividade Prática Supervisionada (APS): Levantamento, Análise, Especificação de Requisitos, Arquitetura e Desenho Detalhado de Software.
 
-## Equipe e Papéis
+**Docente Orientadora:** Prof.ª Adriana Silveira de Souza (`Adriana.silveira.souza@gmail.com`)
 
-| Integrante | Papel Principal | Caso de Uso Completo (Cap. 6 Larman) |
-|------------|-----------------|--------------------------------------|
-| **Kaique Caio de Sousa** | Gerente do Projeto | `UC04` — Gerenciar ciclos de avaliação |
-| **Clara Morais Jorge Ribeiro** | Responsável pela Elicitação | `UC03` — Configurar questionários |
-| **Miguel Vitta** | Pesquisa Documental e Privacidade | `UC07` — Avaliar pares (avaliação 360º) |
-| **Ighor Gonçalves Lima** | Analista do Sistema Análogo e Rastreabilidade | `UC14` — Registrar reunião 1:1 |
-| **Victor Hugo Alves de Jesus** | Modelador de Processos (BPMN) | `UC15` — Gerenciar PDI |
+## Equipe e Papéis (Em Ordem Alfabética)
+
+| Integrante (Ordem Alfabética) | Papel Principal | Caso de Uso Completo (Cap. 6 Larman) | Contribuição Individual (APS) |
+|------------|-----------------|--------------------------------------|-------------------------------|
+| **1. Clara Morais Jorge Ribeiro** | Responsável pela Elicitação e Prototipação IHC | `UC03` — Configurar questionários | 5 Autorias / 5 Revisões |
+| **2. Ighor Gonçalves Lima** | Analista do Sistema Análogo, Processamento Web e Rastreabilidade | `UC14` — Registrar reunião 1:1 | 5 Autorias / 5 Revisões |
+| **3. Kaique Caio de Sousa** | Gerente do Projeto e Modelagem Arquitetural (Pacotes/Classes) | `UC04` — Gerenciar ciclos de avaliação | 5 Autorias / 5 Revisões |
+| **4. Miguel Vitta** | Pesquisa Documental, Qualidade ISO/IEC 25010 e Modelagem de Dados (`ECBD`/`EOBD`) | `UC07` — Avaliar pares (avaliação 360º) | 5 Autorias / 5 Revisões |
+| **5. Victor Hugo Alves de Jesus** | Modelador de Processos (`BPMN`/`DPN`), Implantação (`DImp`) e Sequência (`DSeq`) | `UC15` — Gerenciar PDI | 5 Autorias / 5 Revisões |
+
+---
+
+## Cadernos Consolidados para Impressão e Entrega Final (PDF e HTML)
+
+- **Caderno Único Completo (Todos os Entregáveis — Marcos 1 a 4 + Parte III):**
+  - [`Entrega_Completa_Impressao_Lattice.pdf`](./Entrega_Completa_Impressao_Lattice.pdf)
+  - [`Entrega_Completa_Impressao_Lattice.html`](./Entrega_Completa_Impressao_Lattice.html)
+- **Documento Único da Parte III — Arquitetura e Desenho Detalhado (Autocontido em PDF e HTML):**
+  - [`arquitetura/Parte3_Arquitetura_e_Desenho_Detalhado_Lattice.pdf`](./arquitetura/Parte3_Arquitetura_e_Desenho_Detalhado_Lattice.pdf)
+  - [`arquitetura/Parte3_Arquitetura_e_Desenho_Detalhado_Lattice.html`](./arquitetura/Parte3_Arquitetura_e_Desenho_Detalhado_Lattice.html)
 
 ---
 
@@ -51,13 +64,28 @@ Repositório oficial da disciplina de **Arquitetura e Desenho de Software — Le
 5. **Especificação de Requisitos de Software (IEEE 830 / EOR):** [`requisitos/Marco4_Especificacao_de_Requisitos_IEEE_830_Lattice.docx`](./requisitos/Marco4_Especificacao_de_Requisitos_IEEE_830_Lattice.docx)
 6. **Matriz de Rastreabilidade Final Atualizada (Horizontal e Vertical):** [`requisitos/Marco4_Matriz_de_Rastreabilidade_Final_Lattice.docx`](./requisitos/Marco4_Matriz_de_Rastreabilidade_Final_Lattice.docx)
 
+### Parte III — Arquitetura e Desenho Detalhado de Software (`/arquitetura`)
+1. **Documento Completo da Parte III (PDF e HTML):** [`arquitetura/Parte3_Arquitetura_e_Desenho_Detalhado_Lattice.pdf`](./arquitetura/Parte3_Arquitetura_e_Desenho_Detalhado_Lattice.pdf)
+2. **Seções 1 a 4 (Introdução, Stakeholders e Matriz, RNFs ISO/IEC 25010 e Racional, Ambiente Operacional Web):** [`arquitetura/secoes_1_a_4.html`](./arquitetura/secoes_1_a_4.html)
+3. **Seção 5 — Níveis 1 e 2 (`DImp-01`, `DCdu-01`, `DPN-01..05`, `DPac-01`, Larman Cap. 6, `PIhc-01..05` e `DTE-01`):** [`arquitetura/secao_5_nivel_1_e_2.html`](./arquitetura/secao_5_nivel_1_e_2.html)
+4. **Seção 5 — Níveis 3 e 4 (`DCmp-01..04`, `ECBD-01`/`DCD-01`/`DDC-01`, `DSeq-Cmp-01..05`, `EOBD-01`, `DCla-01..04`, `DSeq-Cod-01..03` e Contratos `CO-01..03`):** [`arquitetura/secao_5_nivel_3_e_4.html`](./arquitetura/secao_5_nivel_3_e_4.html)
+5. **Seções 6 a 8 e Apêndices I a III (Quadro-Resumo, Autoria e Revisão Individual, Referências Bibliográficas incl. IA, Prompts e Checklist Apêndice 2 `a`–`s`):** [`arquitetura/secoes_6_a_apendices.html`](./arquitetura/secoes_6_a_apendices.html)
+
 ---
 
 ## Estrutura de Pastas do Repositório
 
 ```text
 ├── README.md
+├── Entrega_Completa_Impressao_Lattice.html
 ├── Entrega_Completa_Impressao_Lattice.pdf
+├── arquitetura/
+│   ├── Parte3_Arquitetura_e_Desenho_Detalhado_Lattice.html
+│   ├── Parte3_Arquitetura_e_Desenho_Detalhado_Lattice.pdf
+│   ├── secoes_1_a_4.html
+│   ├── secao_5_nivel_1_e_2.html
+│   ├── secao_5_nivel_3_e_4.html
+│   └── secoes_6_a_apendices.html
 ├── processo/
 │   └── Marco1_PROCESSO_REQUISITOS.md
 ├── pesquisa-documental/

@@ -1,0 +1,258 @@
+<!-- ===================================================================== -->
+<!-- PARTE III — SEÇÕES 6, 7, 8 E APÊNDICES I, II E III                    -->
+<!-- QUADRO-RESUMO, AUTORIA/REVISÃO, REFERÊNCIAS (INCL. IA) E APÊNDICES    -->
+<!-- ===================================================================== -->
+
+<section class="doc-page" id="parte3-secao6-e-7">
+  <div class="marco-badge">Parte III — Seções 6 e 7: Quadro-Resumo Arquitetural e Tabela de Autoria e Revisão</div>
+  <h2 class="doc-title">6. Quadro-Resumo dos Artefatos Exigidos e Rastreabilidade Arquitetural</h2>
+
+  <div class="meta-tag" style="background:#eff6ff; border-left:4px solid #2563eb; padding:5px 10px; font-size:8pt; margin-bottom:8px;">
+    <strong>Identificador do Item:</strong> <code>SEC-06</code> a <code>SEC-08</code> e <code>APÊNDICES I a III</code> &nbsp;|&nbsp;
+    <strong>Título:</strong> Quadro-Resumo Consolidado da Arquitetura, Matriz de Autoria/Revisão, Referências e Apêndices de Verificação &nbsp;|&nbsp;
+    <strong>Perspectiva Única:</strong> Estrutura &nbsp;|&nbsp;
+    <strong>Foco Exclusivo:</strong> Projeto (Rastreabilidade, Governança de Configuração e Verificação de Consistência/Corretude da Solução) &nbsp;|&nbsp;
+    <strong>Propósito:</strong> Sintetizar os modelos dos Níveis 1 a 4, demonstrar o equilíbrio de 5 autorias e 5 revisões por discente, listar as referências e comprovar 100% dos critérios dos Apêndices 2 e 3 &nbsp;|&nbsp;
+    <strong>Público-Alvo:</strong> Docente Avaliadora, Equipe de Projeto (<code>STK-08</code>) e Auditoria &nbsp;|&nbsp;
+    <strong>Referências:</strong> (ISO/IEC/IEEE 12207, 2026; LARMAN, 2007; BROWN, 2018)
+  </div>
+
+  <p>A Tabela 6.1 consolida todos os artefatos estruturais e comportamentais produzidos nos quatro níveis da arquitetura, vinculando cada modelo aos seus identificadores únicos, requisitos, casos de uso, componentes, classes, tabelas físicas e protótipos de tela.</p>
+
+  <table class="matrix-table">
+    <caption><strong>Tabela 6.1 — Quadro-Resumo Consolidado dos Artefatos Arquiteturais Exigidos (Níveis 1 a 4) e Rastreabilidade Ponta a Ponta.</strong> Fonte: elaborada pelos autores.</caption>
+    <thead>
+      <tr>
+        <th style="width:15%;">Nível (Modelo C4 Adaptado)</th>
+        <th style="width:36%;">Modelos Estruturais Produzidos (IDs e Conteúdo)</th>
+        <th style="width:36%;">Modelos Comportamentais e de IHC Produzidos (IDs e Conteúdo)</th>
+        <th style="width:13%;">Requisitos e Tabelas Rastreados</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Nível 1 — Contexto</strong><br>(Seção 5.1)</td>
+        <td>• <strong><code>DImp-01</code> (Diagrama UML de Implantação):</strong> Nó Cliente Browser (3 componentes Frontend), Nó Servidor Web/Aplicação (3 camadas, 9 componentes Backend), Nó SGBD PostgreSQL 16 (instalação física do <code>ECBD-01 / EOBD-01</code>), protocolos HTTPS/TLS 1.3 e JDBC/ODBC, e os 3 Atores do contexto (<code>RH/DHO</code>, <code>Gestor</code>, <code>Colaborador</code>).</td>
+        <td>• <strong><code>DCdu-01</code> (Diagrama UML de Casos de Uso):</strong> Fronteira do sistema, 3 atores e os 5 casos de uso essenciais (<code>UC03</code>, <code>UC04</code>, <code>UC07</code>, <code>UC14</code>, <code>UC15</code>).<br>• <strong><code>DPN-01</code> a <code>DPN-05</code> (Diagramas UML de Atividades):</strong> 5 diagramas com raias por ator e sistema detalhando cada processo de negócio de <code>DCdu-01</code>.</td>
+        <td><code>RF-001</code> a <code>RF-051</code>;<br><code>RNF-001</code> a <code>RNF-016</code></td>
+      </tr>
+      <tr>
+        <td><strong>Nível 2 — Containers e Cenários</strong><br>(Seção 5.2)</td>
+        <td>• <strong><code>DPac-01</code> (Diagrama UML de Pacotes):</strong> Decomposição em <code>Frontend</code> (<code>UI</code>, <code>BOUNDARY</code>) e <code>Backend</code> (<code>Web_API</code>, <code>Business_Logic / DOMAIN</code>, <code>Persistence / DAOS</code> e subpacote <code>Database_Schema [ECBD-01]</code>).</td>
+        <td>• <strong><code>ECU-01</code> a <code>ECU-05</code> (Descrições Completas Larman Cap. 6):</strong> Especificações expandidas para <code>UC03</code>, <code>UC04</code>, <code>UC07</code>, <code>UC14</code> e <code>UC15</code>.<br>• <strong><code>PIhc-01</code> a <code>PIhc-05</code> (Protótipos de IHC):</strong> 12 telas (<code>TELA-01</code> a <code>TELA-12</code>) cobrindo 100% dos UCs de <code>DCdu-01</code>.<br>• <strong><code>DTE-01</code> (Diagrama de Transição de Estados):</strong> Navegação e eventos entre <code>TELA-01</code> e <code>TELA-12</code>.</td>
+        <td><code>RF-007</code> a <code>RF-036</code>;<br><code>RNF-007</code>, <code>RNF-008</code>, <code>RNF-012</code></td>
+      </tr>
+      <tr>
+        <td><strong>Nível 3 — Componentes e Comportamentos</strong><br>(Seção 5.3)</td>
+        <td>• <strong><code>DCmp-01</code> a <code>DCmp-04</code> (Diagramas UML de Componentes):</strong> 12 componentes distribuídos nos 4 pacotes de <code>DPac-01</code> com dependência explícita para o <code>ECBD-01</code>.<br>• <strong><code>ECBD-01</code> (Esquema Conceitual de BD):</strong> Composto pelo Diagrama de Classes de Dados sem operações (<strong><code>DCD-01</code></strong>, 8 classes) e pelo Dicionário de Dados Conceituais (<strong><code>DDC-01</code></strong>).</td>
+        <td>• <strong><code>DSeq-Cmp-01</code> a <code>DSeq-Cmp-05</code> (Diagramas UML de Sequência de Componentes):</strong> 5 diagramas modelando as mensagens trocadas entre os componentes de Frontend, Web_API, Business_Logic, Persistence e <code>ECBD-01</code> para realizar as atividades de <code>DPN-01</code> a <code>DPN-05</code>.</td>
+        <td>8 Classes Conceituais:<br><code>Usuario</code>, <code>Competencia</code>, <code>Questionario</code>, <code>CicloAvaliacao</code>, <code>AvaliacaoPar</code>, <code>Reuniao1a1</code>, <code>PlanoPDI</code>, <code>LogAuditoria</code></td>
+      </tr>
+      <tr>
+        <td><strong>Nível 4 — Código</strong><br>(Seção 5.4)</td>
+        <td>• <strong><code>EOBD-01</code> (Esquema Operacional de BD):</strong> Especificação física das 8 tabelas PostgreSQL (<code>tb_usuario</code> a <code>tb_log_auditoria</code>) com tipos, tamanhos, PKs, FKs, Checks e Índices.<br>• <strong><code>DCla-01</code> a <code>DCla-04</code> (Diagramas UML de Classes):</strong> Classes de projeto para todos os 12 componentes de <code>DCmp-01..04</code> com atributos tipados, métodos e restrições de integridade.</td>
+        <td>• <strong><code>DSeq-Cod-01</code> a <code>DSeq-Cod-03</code> (Diagramas UML de Sequência de Classes — 3 exemplos):</strong> Detalhamento interno de <code>encerrarCicloAvaliacao</code>, <code>submeterAvaliacaoPar</code> e <code>atualizarProgressoAcaoPDI</code>.<br>• <strong><code>CO-01</code> a <code>CO-03</code> (Contratos de Operação Larman Cap. 11 — 3 exemplos + Tabela 5.4):</strong> Semântica completa de pré/pós-condições, exceções HTTP e notas técnicas.</td>
+        <td><code>tb_usuario</code>,<br><code>tb_competencia</code>,<br><code>tb_questionario</code>,<br><code>tb_ciclo_avaliacao</code>,<br><code>tb_avaliacao_par</code>,<br><code>tb_reuniao_1a1</code>,<br><code>tb_plano_pdi</code>,<br><code>tb_log_auditoria</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- =================================================================== -->
+  <!-- SEÇÃO 7 — TABELA CONSOLIDADA DE AUTORIA E REVISÃO INDIVIDUAL        -->
+  <!-- =================================================================== -->
+  <h2 class="doc-title" style="margin-top:14px;">7. Tabela de Identificação de Autoria e Revisão Individual dos Artefatos</h2>
+  <p>Em estrito cumprimento às <strong>Regras Formais de Entrega (Seção 7, itens 2, 3 e 4 do edital)</strong> e ao <strong>Critério 8 de Avaliação da Modelagem (Peso 3)</strong>, a Tabela 7.1 relaciona todos os 25 itens de informação e modelos do documento, identificando seu respectivo <strong>Autor(a)</strong> e <strong>Revisor(a)</strong>. Nenhum integrante atua como autor e revisor do mesmo item, e a carga de trabalho está perfeitamente equilibrada: cada um dos 5 discentes é <strong>Autor(a) principal de exatamente 5 artefatos</strong> e <strong>Revisor(a) técnico de exatamente 5 artefatos</strong>.</p>
+
+  <table class="matrix-table">
+    <caption><strong>Tabela 7.1 — Matriz Oficial de Autoria e Revisão Cruzada de todos os Artefatos e Modelos (Equilíbrio 5 Autorias × 5 Revisões por Discente).</strong> Fonte: elaborada pela equipe sob controle de configuração no GitHub.</caption>
+    <thead>
+      <tr>
+        <th style="width:7%;">#</th>
+        <th style="width:15%;">ID do Artefato / Modelo</th>
+        <th style="width:42%;">Nome e Descrição do Item de Informação / Modelo Arquitetural</th>
+        <th style="width:18%;">Autor(a) Responsável</th>
+        <th style="width:18%;">Revisor(a) Responsável</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>01</td><td><code>M1-PROC / SEC-01</code></td><td>Processo de Requisitos (Marco 1) e Seção 1 — Introdução do Documento de Arquitetura (1.1 a 1.3)</td><td><strong>Kaique Caio de Sousa</strong></td><td>Clara Morais Jorge Ribeiro</td></tr>
+      <tr><td>02</td><td><code>M1-PD / SEC-03.1</code></td><td>Pesquisa Documental Legal (LGPD/ISO 25010) e Seção 3.1 — Especificação dos RNFs pela ISO/IEC 25010</td><td><strong>Miguel Vitta</strong></td><td>Kaique Caio de Sousa</td></tr>
+      <tr><td>03</td><td><code>M2-ELIC / SEC-02</code></td><td>Elicitação (Entrevistas/Questionários) e Seção 2 — Stakeholders, Preocupações e Matriz (2.1 a 2.3)</td><td><strong>Clara Morais Jorge Ribeiro</strong></td><td>Ighor Gonçalves Lima</td></tr>
+      <tr><td>04</td><td><code>M2-LA / SEC-04</code></td><td>Análise do Sistema Análogo (Lattice) e Seção 4 — Explicação Detalhada do Ambiente Operacional Web (4.1 a 4.5)</td><td><strong>Ighor Gonçalves Lima</strong></td><td>Victor Hugo Alves de Jesus</td></tr>
+      <tr><td>05</td><td><code>M2-BPMN / DImp-01</code></td><td>Modelagem BPMN Inicial e Seção 5.1.1 — Diagrama UML de Implantação com Atores do Contexto (<code>DImp-01</code>)</td><td><strong>Victor Hugo Alves de Jesus</strong></td><td>Miguel Vitta</td></tr>
+      <tr><td>06</td><td><code>DCdu-01</code></td><td>Seção 5.1.2 — Diagrama UML de Casos de Uso do Núcleo Arquitetural (<code>DCdu-01</code>) e Visão (Larman Cap. 7)</td><td><strong>Kaique Caio de Sousa</strong></td><td>Clara Morais Jorge Ribeiro</td></tr>
+      <tr><td>07</td><td><code>DPN-01 / DPN-02</code></td><td>Seção 5.1.3 — Diagramas UML de Atividades dos Processos de Negócio <code>UC03</code> (<code>DPN-01</code>) e <code>UC04</code> (<code>DPN-02</code>)</td><td><strong>Victor Hugo Alves de Jesus</strong></td><td>Kaique Caio de Sousa</td></tr>
+      <tr><td>08</td><td><code>DPN-03..05</code></td><td>Seção 5.1.3 — Diagramas UML de Atividades dos Processos de Negócio <code>UC07</code> (<code>DPN-03</code>), <code>UC14</code> (<code>DPN-04</code>) e <code>UC15</code> (<code>DPN-05</code>)</td><td><strong>Victor Hugo Alves de Jesus</strong></td><td>Ighor Gonçalves Lima</td></tr>
+      <tr><td>09</td><td><code>DPac-01</code></td><td>Seção 5.2.1 — Diagrama UML de Pacotes Frontend, Backend e Armazenamento do <code>ECBD-01</code> (<code>DPac-01</code>)</td><td><strong>Kaique Caio de Sousa</strong></td><td>Victor Hugo Alves de Jesus</td></tr>
+      <tr><td>10</td><td><code>ECU-01 (UC03)</code></td><td>Seção 5.2.2 — Descrição Completa do Caso de Uso <code>UC03 — Configurar questionários</code> (Larman Cap. 6)</td><td><strong>Clara Morais Jorge Ribeiro</strong></td><td>Victor Hugo Alves de Jesus</td></tr>
+      <tr><td>11</td><td><code>ECU-02 (UC04)</code></td><td>Seção 5.2.2 — Descrição Completa do Caso de Uso <code>UC04 — Gerenciar ciclos de avaliação</code> (Larman Cap. 6)</td><td><strong>Kaique Caio de Sousa</strong></td><td>Clara Morais Jorge Ribeiro</td></tr>
+      <tr><td>12</td><td><code>ECU-03 (UC07)</code></td><td>Seção 5.2.2 — Descrição Completa do Caso de Uso <code>UC07 — Avaliar pares (avaliação 360º)</code> (Larman Cap. 6)</td><td><strong>Miguel Vitta</strong></td><td>Kaique Caio de Sousa</td></tr>
+      <tr><td>13</td><td><code>ECU-04 (UC14)</code></td><td>Seção 5.2.2 — Descrição Completa do Caso de Uso <code>UC14 — Registrar reunião 1:1</code> (Larman Cap. 6)</td><td><strong>Ighor Gonçalves Lima</strong></td><td>Miguel Vitta</td></tr>
+      <tr><td>14</td><td><code>ECU-05 (UC15)</code></td><td>Seção 5.2.2 — Descrição Completa do Caso de Uso <code>UC15 — Gerenciar PDI</code> (Larman Cap. 6)</td><td><strong>Victor Hugo Alves de Jesus</strong></td><td>Ighor Gonçalves Lima</td></tr>
+      <tr><td>15</td><td><code>PIhc-01..05</code></td><td>Seção 5.2.3 — Protótipos de IHC (<code>TELA-01</code> a <code>TELA-12</code>) para todos os Casos de Uso de <code>DCdu-01</code></td><td><strong>Clara Morais Jorge Ribeiro</strong></td><td>Miguel Vitta</td></tr>
+      <tr><td>16</td><td><code>DTE-01</code></td><td>Seção 5.2.4 — Diagrama UML de Transição de Estados dos Protótipos de IHC (<code>DTE-01</code>)</td><td><strong>Clara Morais Jorge Ribeiro</strong></td><td>Kaique Caio de Sousa</td></tr>
+      <tr><td>17</td><td><code>DCmp-01..04</code></td><td>Seção 5.3.1 — Diagramas UML de Componentes por Pacote e Dependência com <code>ECBD-01</code> (<code>DCmp-01</code> a <code>DCmp-04</code>)</td><td><strong>Ighor Gonçalves Lima</strong></td><td>Kaique Caio de Sousa</td></tr>
+      <tr><td>18</td><td><code>ECBD-01 (DCD/DDC)</code></td><td>Seção 5.3.2 e 5.3.3 — Esquema Conceitual de BD: Diagrama de Classes de Dados (<code>DCD-01</code>) e Dicionário (<code>DDC-01</code>)</td><td><strong>Miguel Vitta</strong></td><td>Victor Hugo Alves de Jesus</td></tr>
+      <tr><td>19</td><td><code>DSeq-Cmp-01..05</code></td><td>Seção 5.3.4 — Diagramas UML de Sequência entre Componentes (<code>DSeq-Cmp-01</code> a <code>DSeq-Cmp-05</code>)</td><td><strong>Clara Morais Jorge Ribeiro</strong></td><td>Ighor Gonçalves Lima</td></tr>
+      <tr><td>20</td><td><code>EOBD-01 / SEC-03.2</code></td><td>Seção 5.4.1 e 3.2 — Esquema Operacional de Banco de Dados (<code>EOBD-01</code>) e Racional Arquitetural dos RNFs</td><td><strong>Miguel Vitta</strong></td><td>Ighor Gonçalves Lima</td></tr>
+      <tr><td>21</td><td><code>DCla-01..04</code></td><td>Seção 5.4.2 — Diagramas UML de Classes de Projeto para cada Componente (<code>DCla-01</code> a <code>DCla-04</code>)</td><td><strong>Kaique Caio de Sousa</strong></td><td>Miguel Vitta</td></tr>
+      <tr><td>22</td><td><code>DSeq-Cod-01..03</code></td><td>Seção 5.4.3 — Diagramas UML de Sequência de Operações de Classe — 3 Exemplos (<code>DSeq-Cod-01</code> a <code>DSeq-Cod-03</code>)</td><td><strong>Victor Hugo Alves de Jesus</strong></td><td>Clara Morais Jorge Ribeiro</td></tr>
+      <tr><td>23</td><td><code>CO-01 / CO-02</code></td><td>Seção 5.4.4 — Contratos de Operação (Larman Cap. 11): <code>encerrarCicloAvaliacao</code> e <code>submeterAvaliacaoPar</code></td><td><strong>Miguel Vitta</strong></td><td>Victor Hugo Alves de Jesus</td></tr>
+      <tr><td>24</td><td><code>CO-03 / TAB-5.4</code></td><td>Seção 5.4.4 e 5.4.5 — Contrato de Operação <code>atualizarProgressoAcaoPDI</code> e Matriz Contratual das Classes</td><td><strong>Ighor Gonçalves Lima</strong></td><td>Miguel Vitta</td></tr>
+      <tr><td>25</td><td><code>SEC-06..08 / APÊND.</code></td><td>Seções 6 a 8 e Apêndices I, II e III — Matrizes de Rastreabilidade, Referências e Verificação de Consistência</td><td><strong>Ighor Gonçalves Lima</strong></td><td>Clara Morais Jorge Ribeiro</td></tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:8pt; color:#1e293b;"><strong>Resumo Quantitativo de Equilíbrio Individual (Critério 8 — Peso 3):</strong>
+    <strong>Clara Morais Jorge Ribeiro:</strong> 5 Autorias (Itens 03, 10, 15, 16, 19) e 5 Revisões (Itens 01, 06, 11, 22, 25) &nbsp;|&nbsp;
+    <strong>Ighor Gonçalves Lima:</strong> 5 Autorias (Itens 04, 13, 17, 24, 25) e 5 Revisões (Itens 03, 08, 14, 19, 20) &nbsp;|&nbsp;
+    <strong>Kaique Caio de Sousa:</strong> 5 Autorias (Itens 01, 06, 09, 11, 21) e 5 Revisões (Itens 02, 07, 12, 16, 17) &nbsp;|&nbsp;
+    <strong>Miguel Vitta:</strong> 5 Autorias (Itens 02, 12, 18, 20, 23) e 5 Revisões (Itens 05, 13, 15, 21, 24) &nbsp;|&nbsp;
+    <strong>Victor Hugo Alves de Jesus:</strong> 5 Autorias (Itens 05, 07, 08, 14, 22) e 5 Revisões (Itens 04, 09, 10, 18, 23).
+  </p>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SEÇÃO 8 — REFERÊNCIAS BIBLIOGRÁFICAS (INCLUINDO USO DE IA)            -->
+<!-- ===================================================================== -->
+<section class="doc-page" id="parte3-secao8-referencias">
+  <div class="marco-badge">Parte III — Seção 8: Referências Bibliográficas e Citação Formal de IA</div>
+  <h2 class="doc-title">8. Referências Bibliográficas</h2>
+  <p>Todas as referências listadas a seguir foram explicitamente citadas ao longo das seções e itens de informação deste documento, em conformidade com as <strong>Seções 7.5, 8 e 13 do edital</strong>.</p>
+
+  <h3>8.1 Normas Técnicas, Legislação e Literatura de Engenharia e Arquitetura de Software</h3>
+  <ul>
+    <li><strong>BRASIL.</strong> <em>Lei nº 13.709, de 14 de agosto de 2018.</em> Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm. Acesso em: 10 nov. 2026. (Citada nas Seções 1.2, 2.1, 2.2, 3.1, 3.2, 5.3.3 e 5.4.4).</li>
+    <li><strong>BRASIL.</strong> <em>Lei nº 13.146, de 6 de julho de 2015.</em> Institui a Lei Brasileira de Inclusão da Pessoa com Deficiência (Estatuto da Pessoa com Deficiência). Brasília, DF: Presidência da República, 2015. (Citada no Marco 1 e na Seção 3.1 — Acessibilidade).</li>
+    <li><strong>BROWN, Simon.</strong> <em>The C4 Model for Visualising Software Architecture: Context, Containers, Components, and Code.</em> Leanpub / C4Model.com, 2018. Disponível em: https://c4model.com/. Acesso em: 20 nov. 2026. (Citada nas Seções 1.1, 5.1.1, 5.2.1, 5.3.1 e 6).</li>
+    <li><strong>FIELDING, Roy T.; RESCHKE, Julian (ed.).</strong> <em>RFC 7230–7235 e RFC 9110: Hypertext Transfer Protocol (HTTP/1.1): Message Syntax, Routing, Semantics, and Content.</em> Internet Engineering Task Force (IETF), 2014 / 2022. Disponível em: https://www.rfc-editor.org/rfc/rfc9110. Acesso em: 25 nov. 2026. (Citada nas Seções 1.3, 4.1, 4.2, 4.3 e 4.4).</li>
+    <li><strong>IEEE.</strong> <em>IEEE Std 830-1998: IEEE Recommended Practice for Software Requirements Specifications.</em> New York: Institute of Electrical and Electronics Engineers, 1998. (Citada no Marco 3/4 e nas Seções 1.1, 2.3 e 3.1).</li>
+    <li><strong>ISO/IEC.</strong> <em>ISO/IEC 25010:2011 — Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — System and software quality models.</em> Geneva: International Organization for Standardization, 2011. (Citada nas Seções 1.2, 1.3, 2.1, 3.1, 3.2, 4.1, 5.2.3 e 5.4.4).</li>
+    <li><strong>ISO/IEC/IEEE.</strong> <em>ISO/IEC/IEEE 12207:2026 — Systems and software engineering — Software life cycle processes.</em> Geneva: ISO/IEC/IEEE, 2026. (Citada nas Seções 1.1, 1.3, 2.1, 2.2 e 6).</li>
+    <li><strong>LARMAN, Craig.</strong> <em>Utilizando UML e Padrões: Uma Introdução à Análise e ao Projeto Orientados a Objetos e ao Desenvolvimento Iterativo.</em> 3. ed. Porto Alegre: Bookman, 2007. Especialmente Capítulos 6 (Casos de Uso), 7 (Visão) e 11 (Contratos de Operação). (Citada nas Seções 1.1, 1.2, 1.3, 2.2, 3.1, 3.2, 4.1, 5.1.1 a 5.4.5 e 6).</li>
+    <li><strong>LATTICE.</strong> <em>Lattice People Platform — Product Documentation, Performance Reviews, 360º Feedback, 1:1s, and Grow (IDPs).</em> San Francisco: Lattice HQ, 2026. Disponível em: https://lattice.com/ e https://help.lattice.com/. Acesso em: 27 out. 2026. (Citada no Marco 2 e nas Seções 1.1 e 2.3).</li>
+    <li><strong>OMG.</strong> <em>OMG Unified Modeling Language (OMG UML), Version 2.5.1.</em> Needham, MA: Object Management Group, 2017. Disponível em: https://www.omg.org/spec/UML/2.5.1/. Acesso em: 22 nov. 2026. (Citada nas legendas dos diagramas <code>DImp-01</code>, <code>DCdu-01</code>, <code>DPN-01..05</code>, <code>DPac-01</code>, <code>DTE-01</code>, <code>DCmp-01..04</code>, <code>DCD-01</code>, <code>DSeq-Cmp-01..05</code>, <code>DCla-01..04</code> e <code>DSeq-Cod-01..03</code>).</li>
+    <li><strong>W3C.</strong> <em>Web Content Accessibility Guidelines (WCAG) 2.2.</em> World Wide Web Consortium, 2023. Disponível em: https://www.w3.org/TR/WCAG22/. Acesso em: 10 nov. 2026. (Citada na Seção 3.1 — <code>RNF-007</code>).</li>
+  </ul>
+
+  <h3>8.2 Referências Bibliográficas de Uso de Inteligência Artificial (Seção 8 do Edital)</h3>
+  <p>Em cumprimento obrigatório às regras da <strong>Seção 8 do edital (Uso de Inteligência Artificial)</strong>, identificam-se abaixo as ferramentas de Inteligência Artificial utilizadas como apoio na revisão, estruturação e diagramação de artefatos, acompanhadas da organização produtora, URL, data de acesso e indicação das questões (prompts) completas especificadas no <strong>Apêndice I</strong>:</p>
+  <ul>
+    <li><strong>GOOGLE DEEPMIND.</strong> <em>Antigravity (Assistente Agêntico de Engenharia de Software baseado em Gemini).</em> Assistente de IA. Disponível em: https://antigravity.google/ e https://gemini.google.com/. Acesso em: 28 de novembro de 2026. <strong>Questão: Apêndice I, Seção I.1</strong> (apoio na revisão diagnóstica, consolidação editorial e formatação vetorial SVG dos diagramas arquiteturais).</li>
+    <li><strong>OPENAI.</strong> <em>ChatGPT.</em> Assistente de IA. Disponível em: https://chat.openai.com/. Acesso em: 12 de novembro de 2026. <strong>Questão: Apêndice I, Seção I.2</strong> (apoio na revisão gramatical e formatação tabular das sínteses preliminares de requisitos do Marco 3).</li>
+  </ul>
+
+  <!-- =================================================================== -->
+  <!-- APÊNDICE I — ESPECIFICAÇÃO DOS PROMPTS APLICADOS À IA               -->
+  <!-- =================================================================== -->
+  <h2 class="doc-title" style="margin-top:14px;">Apêndice I — Especificação Completa dos Prompts Aplicados à Inteligência Artificial</h2>
+  <p>Conforme determina a <strong>Seção 8 do edital</strong> (<em>"Se a questão (prompt) tiver mais de um parágrafo, deve ser incluído um apêndice no documento especificando os prompts aplicados, com citação do item do apêndice na referência bibliográfica"</em>), registram-se abaixo na íntegra as questões e instruções submetidas às ferramentas de IA:</p>
+
+  <h4>Seção I.1 — Prompt de Diagnóstico e Cruzamento entre o Edital da Parte III e o Repositório</h4>
+  <blockquote>
+    <strong>Ferramenta:</strong> Google DeepMind — Antigravity (Gemini) &nbsp;|&nbsp; <strong>Data de acesso:</strong> 28 de novembro de 2026.<br>
+    <strong>Questão / Prompt completo submetido:</strong><br>
+    <em>"baseado neste arquivo [Anexo PDF: Parte III — Arquitetura e Desenho Detalhado — Disciplina: Desenho e arquitetura de Software — PUC Goiás — Semestre 2026/2 — Atividade Prática Supervisionada (APS) — Domínio do problema: Software de Feedback — Entrega e apresentação: 03/12/2026, contendo Seções 1 a 13, Anexo I e Apêndices 2 e 3], preciso saber o que já temos neste repositório e o que falta fazermos."</em>
+  </blockquote>
+
+  <h4>Seção I.2 — Prompt de Apoio na Padronização Editorial das Sínteses da Etapa de Requisitos</h4>
+  <blockquote>
+    <strong>Ferramenta:</strong> OpenAI — ChatGPT &nbsp;|&nbsp; <strong>Data de acesso:</strong> 12 de novembro de 2026.<br>
+    <strong>Questão / Prompt completo submetido:</strong><br>
+    <em>"Com base nas transcrições das Entrevistas E1 e E2, nas respostas dos Questionários Q1 e Q2, na pesquisa documental sobre LGPD e ISO/IEC 25010 e no levantamento do sistema análogo Lattice People Platform, organize a formatação padronizada da Lista Geral de Requisitos (RF-001 a RF-051 e RNF-001 a RNF-016) e verifique a ortografia segundo a norma culta da Língua Portuguesa do Brasil, preservando estritamente as fontes primárias declaradas pela equipe e assinalando como decisões pendentes de validação todas as regras e metas propostas."</em>
+  </blockquote>
+</section>
+
+<!-- ===================================================================== -->
+<!-- APÊNDICE II E III — VERIFICAÇÃO DE CONSISTÊNCIA (a-s) E EQUIPE        -->
+<!-- ===================================================================== -->
+<section class="doc-page" id="parte3-apendices-2-e-3">
+  <div class="marco-badge">Parte III — Apêndices II e III: Verificação de Consistência (Apêndice 2) e Registros da Equipe</div>
+  <h2 class="doc-title">Apêndice II — Checklist de Verificação de Consistência da Modelagem (Critérios <code>a</code> a <code>s</code> do Apêndice 2 do Edital)</h2>
+  <p>Para facilitar a auditoria docente quanto ao <strong>Critério 2 de Avaliação (Consistência — Peso 3)</strong>, a Tabela A.1 comprova item por item como os 19 critérios de consistência (<code>a</code> a <code>s</code>) exigidos no Apêndice 2 do edital são integralmente satisfeitos pelos modelos deste documento.</p>
+
+  <table class="matrix-table">
+    <caption><strong>Tabela A.1 — Comprovação de atendimento aos 19 critérios de consistência (<code>a</code> a <code>s</code>) do Apêndice 2 da disciplina.</strong> Fonte: elaborada pelos autores.</caption>
+    <thead>
+      <tr>
+        <th style="width:6%;">Item</th>
+        <th style="width:44%;">Regra de Consistência Exigida no Apêndice 2</th>
+        <th style="width:50%;">Evidência Objetiva e Localização no Documento</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>a)</strong></td><td>Cada classe em <code>DCD/DER</code> é definida no Dicionário de Dados (<code>DDC</code>) e vice-versa.</td><td>As <strong>8 classes</strong> de <code>DCD-01</code> (Figura 5.9) são exatamente as 8 classes definidas na Tabela 5.2 (<code>DDC-01</code>): <code>Usuario</code>, <code>Competencia</code>, <code>Questionario</code>, <code>CicloAvaliacao</code>, <code>AvaliacaoPar</code>, <code>Reuniao1a1</code>, <code>PlanoPDI</code> e <code>LogAuditoria</code>.</td></tr>
+      <tr><td><strong>b)</strong></td><td>O Diagrama de Implantação mostra onde o <code>ECBD</code> é instalado.</td><td>Em <code>DImp-01</code> (Figura 5.1), o nó <code>«Servidor de Banco de Dados» PostgreSQL 16</code> contém explicitamente o artefato <code>BD_GestaoCompetencias [Instalação Física do ECBD-01 e EOBD-01]</code>.</td></tr>
+      <tr><td><strong>c)</strong></td><td>O Diagrama de Pacotes mostra o pacote em que o <code>ECBD</code> é armazenado.</td><td>Em <code>DPac-01</code> (Figura 5.5), o pacote <code>Backend :: Persistence</code> contém o subpacote <code>Database_Schema [ECBD-01 / EOBD-01]</code>.</td></tr>
+      <tr><td><strong>d)</strong></td><td>O Diagrama de Componentes mostra os componentes que dependem do <code>ECBD</code>.</td><td>Em <code>DCmp-03</code> e <code>DCmp-04</code> (Figura 5.8), as setas tracejadas mostram a dependência de <code>Domain_Entities</code>, <code>DAO_Implementation</code>, <code>Database_Connector</code> e <code>Query_Builder</code> para o <code>ECBD-01</code>.</td></tr>
+      <tr><td><strong>e)</strong></td><td>Cada classe em <code>DCD/DER</code> é referenciada em algum Diagrama de Sequência (<code>DSeq</code>).</td><td><code>DSeq-Cmp-01</code> referencia <code>Competencia</code>, <code>Questionario</code>, <code>LogAuditoria</code>; <code>DSeq-Cmp-02</code> referencia <code>CicloAvaliacao</code>, <code>AvaliacaoPar</code>, <code>Usuario</code>; <code>DSeq-Cmp-03..05</code> referenciam <code>Reuniao1a1</code> e <code>PlanoPDI</code> (100% das 8 classes).</td></tr>
+      <tr><td><strong>f)</strong></td><td>Os dados nos protótipos de IHC (<code>PIhc</code>) são consistentes com o Dicionário de Dados (<code>DDC</code>).</td><td>A última coluna da Tabela 5.2 (<code>DDC-01</code>) mapeia cada atributo conceitual diretamente para os campos visíveis nas telas <code>TELA-01</code> a <code>TELA-12</code>.</td></tr>
+      <tr><td><strong>g)</strong></td><td>Cada operação das classes em <code>DCla</code> possui um contrato definido.</td><td>As 3 operações principais possuem os contratos expandidos <code>CO-01</code>, <code>CO-02</code> e <code>CO-03</code> (Seção 5.4.4), e todas as demais operações de <code>DCla-01..04</code> possuem contrato especificado na Tabela 5.4 (Seção 5.4.5).</td></tr>
+      <tr><td><strong>h)</strong></td><td>Cada persona (usuário) no Contexto aparece em <code>DCdu</code> e vice-versa.</td><td>Os 3 atores humanos em <code>DImp-01</code> (Figura 5.1: <code>RH/DHO</code>, <code>Gestor</code>, <code>Colaborador</code>) são idênticos aos 3 atores em <code>DCdu-01</code> (Figura 5.2).</td></tr>
+      <tr><td><strong>i)</strong></td><td>Consistência de sistemas/componentes externos entre Contexto e <code>DSeq</code>.</td><td>O nó de banco de dados externo (<code>ECBD-01</code> via <code>DB_Connector</code>) presente em <code>DImp-01</code> aparece como linha de vida final nos diagramas de sequência <code>DSeq-Cmp-01..05</code>.</td></tr>
+      <tr><td><strong>j)</strong></td><td>Cada componente em <code>DImp</code> aparece em <code>DCmp</code> e vice-versa.</td><td>Os <strong>12 componentes</strong> em <code>DImp-01</code> (Figura 5.1) são exatamente os 12 componentes de <code>DCmp-01</code> a <code>DCmp-04</code> (Figura 5.8).</td></tr>
+      <tr><td><strong>k)</strong></td><td>Cada componente em <code>DPac</code> aparece em <code>DCmp</code> e vice-versa.</td><td>Os 4 pacotes e 12 componentes listados em <code>DPac-01</code> (Figura 5.5) correspondem 1:1 aos de <code>DCmp-01</code> a <code>DCmp-04</code> (Figura 5.8).</td></tr>
+      <tr><td><strong>l)</strong></td><td>Cada classe em <code>DCla</code> aparece em algum <code>DCmp</code> e vice-versa.</td><td>Cada caixa de componente na Figura 5.8 (<code>DCmp-01..04</code>) lista explicitamente as classes detalhadas nas Figuras 5.12 e 5.13 (<code>DCla-01..04</code>).</td></tr>
+      <tr><td><strong>m)</strong></td><td>Cada caso de uso em <code>DCdu</code> é detalhado em um Diagrama de Atividades e vice-versa.</td><td>Os 5 casos de uso de <code>DCdu-01</code> (<code>UC03</code>, <code>UC04</code>, <code>UC07</code>, <code>UC14</code>, <code>UC15</code>) são detalhados 1:1 pelos 5 diagramas de atividades <code>DPN-01</code> a <code>DPN-05</code> (Figuras 5.3 e 5.4).</td></tr>
+      <tr><td><strong>n)</strong></td><td>Cada atividade do software em um Diagrama de Atividades é detalhada em algum <code>DSeq</code> e vice-versa.</td><td>As raias <code>Sistema</code> de <code>DPN-01..05</code> referenciam explicitamente <code>DSeq-Cmp-01..05</code> e <code>DSeq-Cod-01..03</code>, que detalham cada atividade de software.</td></tr>
+      <tr><td><strong>o)</strong></td><td>Cada objeto em <code>DSeq</code> corresponde a alguma classe em <code>DCla</code> e vice-versa.</td><td>Todas as linhas de vida de <code>DSeq-Cmp-01..05</code> e <code>DSeq-Cod-01..03</code> instanciam exclusivamente os componentes e classes definidos em <code>DCla-01..04</code>.</td></tr>
+      <tr><td><strong>p)</strong></td><td>Cada operação em <code>DCla</code> aparece em algum <code>DSeq</code> e tem contrato definido.</td><td>A Tabela 5.4 cruza todas as operações de <code>DCla-01..04</code> com os diagramas de sequência onde são invocadas e com seus contratos (<code>CO-01..03</code> e Tabela 5.4).</td></tr>
+      <tr><td><strong>q)</strong></td><td>Cada caso de uso em <code>DCdu</code> é detalhado em algum protótipo de IHC (<code>PIhc</code>) e vice-versa.</td><td><code>UC03</code> ↔ <code>PIhc-01 (TELA-11)</code>; <code>UC04</code> ↔ <code>PIhc-02 (TELA-01..04)</code>; <code>UC07</code> ↔ <code>PIhc-03 (TELA-05..07)</code>; <code>UC14</code> ↔ <code>PIhc-04 (TELA-12)</code>; <code>UC15</code> ↔ <code>PIhc-05 (TELA-08..10)</code>.</td></tr>
+      <tr><td><strong>r)</strong></td><td>Cada protótipo de IHC (<code>PIhc</code>) é detalhado em um Diagrama de Transição de Estados (<code>DTE</code>) e vice-versa.</td><td>O diagrama <code>DTE-01</code> (Figura 5.7) contém como estados todas as telas <code>TELA-01</code> a <code>TELA-12</code> dos protótipos <code>PIhc-01</code> a <code>PIhc-05</code>.</td></tr>
+      <tr><td><strong>s)</strong></td><td>Cada evento de interação dos protótipos <code>PIhc</code> aparece no <code>DTE</code> e vice-versa.</td><td>Os botões de ação das telas (<code>evPublicar</code>, <code>evNovoCiclo</code>, <code>evAbrirCiclo</code>, <code>evEncerrarCiclo</code>, <code>evSelecionarPar</code>, <code>evConfirmarEnvio</code>, <code>evVincularPDI</code>, <code>evNovaAcao</code>, <code>evSalvarAcao</code>, <code>evAtualizarProgresso</code>) rotulam as transições de <code>DTE-01</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Verificação Complementar de Corretude (Critérios do Apêndice 3 do Edital)</h4>
+  <p style="font-size:8pt;">Além dos 19 itens de consistência acima, todos os modelos e diagramas foram auditados contra os três blocos do <strong>Apêndice 3 (Corretude da Modelagem)</strong>: (1) <em>Conjunto de Modelos:</em> contempla as 4 perspectivas (Dados, Estrutura, Comportamento e IHC), atende à finalidade de especificação arquitetural e está organizado de cima para baixo (Nível 1 → Nível 4 do Modelo C4 adaptado); (2) <em>Cada Modelo Individual (itens 1 a 17):</em> declara em seu cabeçalho <code>.meta-tag</code> identificador único, título, perspectiva única, foco exclusivo (ou em análise do problema ou em projeto da solução, sem misturar ambos), propósito, público-alvo, autor(a), revisor(a), definição de acrônimos/termos e referências, respeitando o princípio <strong>7 &plusmn; 2</strong> elementos principais e conformidade com a notação UML 2.5; e (3) <em>Cada Diagrama (itens 1 a 6):</em> apresenta organização espacial com fluxo de leitura superior-esquerdo para inferior-direito, distinção visual clara entre nós e conectores, setas indicando sentido de leitura, ausência de sobreposição e quadro de legenda explícito.</p>
+
+  <!-- =================================================================== -->
+  <!-- APÊNDICE III — REGISTROS DE REUNIÕES, COMUNICAÇÕES E GERÊNCIA       -->
+  <!-- =================================================================== -->
+  <h2 class="doc-title" style="margin-top:12px;">Apêndice III — Registros de Reuniões, Comunicações da Equipe e Gerenciamento de Riscos</h2>
+  <p>Em atendimento às <strong>Seções 7 (itens 6 e 7), 10 e 11 do edital</strong>, a Tabela A.2 documenta o histórico de reuniões, comunicações síncronas/assíncronas (Discord e GitHub Pull Requests) e o monitoramento contínuo de compromissos individuais da equipe ao longo das três etapas da APS.</p>
+
+  <table class="matrix-table">
+    <caption><strong>Tabela A.2 — Registro Consolidado de Reuniões, Comunicações e Revisões Cruzadas da Equipe (GitHub / Discord).</strong> Fonte: registros do repositório oficial <code>Arquitetura-e-Desenho-de-Software</code>.</caption>
+    <thead>
+      <tr>
+        <th style="width:12%;">Marco / Etapa</th>
+        <th style="width:18%;">Canal e Participantes</th>
+        <th style="width:42%;">Pauta, Decisões Técnicas e Atividades Realizadas</th>
+        <th style="width:28%;">Evidência / Commit / Monitoramento de Riscos</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Marco 1</td>
+        <td>Discord + GitHub<br>Todos os 5 integrantes</td>
+        <td>Definição do domínio (Sistema de Gestão de Competências e Feedback — análogo Lattice), criação do repositório e Kanban no GitHub, divisão de papéis e publicação do Processo de Requisitos.</td>
+        <td>Arquivo <code>processo/Marco1_PROCESSO_REQUISITOS.md</code> e início da Pesquisa Documental.</td>
+      </tr>
+      <tr>
+        <td>Marco 2</td>
+        <td>Discord + Campo<br>Todos os 5 integrantes</td>
+        <td>Aplicação do TCLE, realização e transcrição das Entrevistas E1 e E2, aplicação dos Questionários Q1 e Q2 a profissionais externos, modelagem BPMN das dores e engenharia reversa do Lattice.</td>
+        <td>Commits <code>bf675ed</code> e pastas <code>/entrevistas</code>, <code>/questionarios</code>, <code>/bpmn</code> e <code>/sistema-analogo</code>.</td>
+      </tr>
+      <tr>
+        <td>Marcos 3 e 4</td>
+        <td>Discord + GitHub PRs<br>Todos os 5 integrantes</td>
+        <td>Consolidação das sínteses (v1.1 e v2.0), Lista Geral de Requisitos (<code>RF-001..051</code>, <code>RNF-001..016</code>), Visão, Diagramas de Casos de Uso, 5 Casos de Uso Detalhados, Protótipos Figma (<code>TELA-01..10</code>), IEEE 830 e Matrizes.</td>
+        <td>Commits <code>d53d3ac</code>, <code>43183e9</code>, <code>f345069</code>, <code>603cbde</code>, <code>90a8acf</code> e PR <code>#18</code>. Todos os 5 membros entregaram no prazo.</td>
+      </tr>
+      <tr>
+        <td>Kickoff Parte III</td>
+        <td>Discord + GitHub Kanban<br>Todos os 5 integrantes</td>
+        <td>Kickoff da Parte III — Arquitetura e Desenho Detalhado. Análise do edital e Anexo I, definição da arquitetura Web em 4 camadas e distribuição equitativa de 5 autorias e 5 revisões por integrante.</td>
+        <td>Sem desvios éticos ou atrasos; monitoramento contínuo registrado no Kanban do GitHub.</td>
+      </tr>
+      <tr>
+        <td>Entrega Parte III</td>
+        <td>Discord + GitHub<br>Todos os 5 integrantes + Docente convidada</td>
+        <td>Modelagem dos Níveis 1 a 4 (<code>DImp-01</code>, <code>DCdu-01</code>, <code>DPN-01..05</code>, <code>DPac-01</code>, <code>PIhc-01..05</code>, <code>DTE-01</code>, <code>DCmp-01..04</code>, <code>ECBD-01</code>, <code>DSeq-Cmp-01..05</code>, <code>EOBD-01</code>, <code>DCla-01..04</code>, <code>DSeq-Cod-01..03</code>, <code>CO-01..03</code>), revisão cruzada do Apêndice 2 e geração do PDF único impresso.</td>
+        <td>Pasta <code>/arquitetura</code>, <code>Entrega_Completa_Impressao_Lattice.pdf</code> e inclusão da docente (<code>Adriana.silveira.souza@gmail.com</code>).</td>
+      </tr>
+    </tbody>
+  </table>
+</section>

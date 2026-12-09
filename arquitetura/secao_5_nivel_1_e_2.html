@@ -1,0 +1,1060 @@
+<!-- ===================================================================== -->
+<!-- PARTE III — SEÇÃO 5: PROJETO DA ARQUITETURA E DESENHO DETALHADO       -->
+<!-- NÍVEL 1 (CONTEXTO) E NÍVEL 2 (CONTAINERS E CENÁRIOS)                  -->
+<!-- ===================================================================== -->
+
+<section class="doc-page" id="parte3-secao5-n1">
+  <div class="marco-badge">Parte III — Seção 5: Projeto da Arquitetura (Nível 1 — Modelos de Contexto)</div>
+  <h2 class="doc-title">5. Projeto da Arquitetura e Desenho Detalhado de Componentes</h2>
+  <p>Esta seção apresenta os modelos estruturais, comportamentais, de dados e de interface humana do <strong>Sistema de Gestão de Competências e Feedback</strong>, estruturados segundo os quatro níveis do <strong>Modelo C4 adaptado</strong> (BROWN, 2018; LARMAN, 2007). Todos os diagramas e especificações textuais seguem rigorosamente os critérios de consistência (Apêndice 2) e corretude individual e visual (Apêndice 3, incluindo o princípio 7 &plusmn; 2 elementos principais por diagrama, identificadores únicos, propósito, público-alvo, autoria, revisão e legenda).</p>
+
+  <h3>5.1. Nível 1: Modelos de Contexto</h3>
+  <p>O Nível 1 delimita a fronteira física e lógica do sistema, identificando os nós de execução, os atores humanos que interagem com a solução, os processos de negócio suportados e os casos de uso nucleares.</p>
+
+  <!-- =================================================================== -->
+  <!-- 5.1.1 DIAGRAMA UML DE IMPLANTAÇÃO (DImp-01)                         -->
+  <!-- =================================================================== -->
+  <h4>5.1.1 Diagrama UML de Implantação com os Atores do Contexto (<code>DImp-01</code>)</h4>
+  <div class="meta-tag" style="background:#eff6ff; border-left:4px solid #2563eb; padding:5px 10px; font-size:8pt; margin-bottom:8px;">
+    <strong>ID do Modelo:</strong> <code>DImp-01</code> &nbsp;|&nbsp;
+    <strong>Título:</strong> Diagrama UML de Implantação e Contexto Físico do Sistema &nbsp;|&nbsp;
+    <strong>Perspectiva Única:</strong> Estrutura &nbsp;|&nbsp;
+    <strong>Foco Exclusivo:</strong> Projeto (Topologia Física da Solução) &nbsp;|&nbsp;
+    <strong>Propósito:</strong> Representar a topologia física de execução (Cliente Browser, Servidor Web/Aplicação em 3 camadas e Servidor de Banco de Dados), os protocolos de rede, o local de instalação do <code>ECBD-01</code> e os atores do contexto &nbsp;|&nbsp;
+    <strong>Público-Alvo:</strong> Operadores de TI (<code>STK-05</code>), Desenvolvedores (<code>STK-08</code>) e Arquitetos &nbsp;|&nbsp;
+    <strong>Acrônimos Definidos:</strong> HTTPS/TLS (Hypertext Transfer Protocol Secure / Transport Layer Security), JDBC/ODBC (Java/Open Database Connectivity), SGBD (Sistema Gerenciador de Banco de Dados), ECBD/EOBD (Esquema Conceitual/Operacional de Banco de Dados) &nbsp;|&nbsp;
+    <strong>Referências:</strong> (LARMAN, 2007; BROWN, 2018; OMG, 2017)
+  </div>
+
+  <div class="img-box" style="margin:6px 0;">
+    <svg viewBox="0 0 900 540" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-height:155mm; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; font-family:'Segoe UI',Arial,sans-serif;">
+      <defs>
+        <marker id="arr-dimp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+        </marker>
+      </defs>
+      <!-- Header -->
+      <rect x="0" y="0" width="900" height="26" fill="#0f172a"/>
+      <text x="450" y="17" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">[DImp-01] DIAGRAMA UML DE IMPLANTAÇÃO COM OS ATORES DO CONTEXTO E LOCALIZAÇÃO DO ECBD-01</text>
+
+      <!-- Left Column: 3 Actors (Personas) -->
+      <rect x="18" y="38" width="185" height="432" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5,3"/>
+      <text x="110" y="56" fill="#0f172a" font-size="9.5" font-weight="700" text-anchor="middle">Atores do Contexto (Personas)</text>
+
+      <!-- Actor 1: RH/DHO -->
+      <circle cx="110" cy="92" r="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="110" y1="104" x2="110" y2="132" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="90" y1="114" x2="130" y2="114" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="110" y1="132" x2="94" y2="152" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="110" y1="132" x2="126" y2="152" stroke="#1d4ed8" stroke-width="2"/>
+      <text x="110" y="166" fill="#1e3a8a" font-size="9.5" font-weight="700" text-anchor="middle">«Ator» RH / DHO</text>
+      <text x="110" y="178" fill="#475569" font-size="7.5" text-anchor="middle">(STK-03: UC03, UC04)</text>
+
+      <!-- Actor 2: Gestor -->
+      <circle cx="110" cy="218" r="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="110" y1="230" x2="110" y2="258" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="90" y1="240" x2="130" y2="240" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="110" y1="258" x2="94" y2="278" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="110" y1="258" x2="126" y2="278" stroke="#1d4ed8" stroke-width="2"/>
+      <text x="110" y="292" fill="#1e3a8a" font-size="9.5" font-weight="700" text-anchor="middle">«Ator» Gestor</text>
+      <text x="110" y="304" fill="#475569" font-size="7.5" text-anchor="middle">(STK-02: UC03, UC14, UC15)</text>
+
+      <!-- Actor 3: Colaborador -->
+      <circle cx="110" cy="344" r="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="110" y1="356" x2="110" y2="384" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="90" y1="366" x2="130" y2="366" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="110" y1="384" x2="94" y2="404" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="110" y1="384" x2="126" y2="404" stroke="#1d4ed8" stroke-width="2"/>
+      <text x="110" y="418" fill="#1e3a8a" font-size="9.5" font-weight="700" text-anchor="middle">«Ator» Colaborador</text>
+      <text x="110" y="430" fill="#475569" font-size="7.5" text-anchor="middle">(STK-01: UC07, UC14, UC15)</text>
+
+      <!-- Node 1: Cliente PC/Smartphone Navegador (3D Box) -->
+      <polygon points="310,46 322,36 692,36 692,126 680,136 310,136" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.5"/>
+      <rect x="310" y="46" width="370" height="90" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+      <line x1="680" y1="46" x2="692" y2="36" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="495" y="61" fill="#0f172a" font-size="9.5" font-weight="700" text-anchor="middle">«PC / Smartphone — Navegador Web»</text>
+      <text x="495" y="73" fill="#1e40af" font-size="9" font-weight="700" text-anchor="middle">Nó Cliente: Browser (Chrome / Edge / Firefox / Safari Mobile — Pacote Frontend)</text>
+      <!-- Components inside Browser matching DCmp-01 -->
+      <rect x="324" y="82" width="106" height="42" rx="3" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="377" y="99" fill="#1e3a8a" font-size="8" font-weight="700" text-anchor="middle">«component»</text>
+      <text x="377" y="112" fill="#0f172a" font-size="8.5" font-weight="700" text-anchor="middle">UI_Controller</text>
+
+      <rect x="442" y="82" width="106" height="42" rx="3" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="495" y="99" fill="#1e3a8a" font-size="8" font-weight="700" text-anchor="middle">«component»</text>
+      <text x="495" y="112" fill="#0f172a" font-size="8.5" font-weight="700" text-anchor="middle">View_Templates</text>
+
+      <rect x="560" y="82" width="106" height="42" rx="3" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="613" y="99" fill="#1e3a8a" font-size="8" font-weight="700" text-anchor="middle">«component»</text>
+      <text x="613" y="112" fill="#0f172a" font-size="8.5" font-weight="700" text-anchor="middle">API_Client</text>
+
+      <!-- Associations from Actors to Client Node -->
+      <line x1="155" y1="120" x2="310" y2="85" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arr-dimp)"/>
+      <line x1="155" y1="245" x2="310" y2="95" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arr-dimp)"/>
+      <line x1="155" y1="370" x2="310" y2="108" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arr-dimp)"/>
+      <text x="232" y="80" fill="#1e3a8a" font-size="7.5" font-weight="700" text-anchor="middle">Eventos de IHC ▶</text>
+      <text x="232" y="90" fill="#475569" font-size="7" text-anchor="middle">(HTML5 / DOM / Viewport 360px+)</text>
+
+      <!-- Protocol Link 1: Browser <-> Application Server -->
+      <line x1="495" y1="136" x2="495" y2="170" stroke="#0f172a" stroke-width="2" marker-end="url(#arr-dimp)"/>
+      <text x="585" y="156" fill="#0f172a" font-size="8.5" font-weight="700" text-anchor="middle">«protocol» HTTP/1.1 e HTTP/2 sobre TLS 1.3 (HTTPS :443 / JSON)</text>
+
+      <!-- Node 2: Servidor Web e de Aplicação (3D Box) -->
+      <polygon points="290,172 302,162 712,162 712,374 700,384 290,384" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.5"/>
+      <rect x="290" y="172" width="410" height="212" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+      <line x1="700" y1="172" x2="712" y2="162" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="495" y="187" fill="#0f172a" font-size="10" font-weight="700" text-anchor="middle">«Servidor Web / Servidor de Aplicação» (Nginx + Runtime Backend)</text>
+
+      <!-- Layer 1 inside App Server: Camada de Apresentação (Web_API) -->
+      <rect x="306" y="195" width="378" height="54" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="495" y="207" fill="#1e293b" font-size="8.2" font-weight="700" text-anchor="middle">Camada de Apresentação — Pacote Backend :: Web_API</text>
+      <rect x="316" y="212" width="112" height="32" rx="3" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="372" y="224" fill="#312e81" font-size="7" text-anchor="middle">«component»</text>
+      <text x="372" y="236" fill="#1e1b4b" font-size="7.8" font-weight="700" text-anchor="middle">REST_Controllers</text>
+      <rect x="439" y="212" width="112" height="32" rx="3" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="495" y="224" fill="#312e81" font-size="7" text-anchor="middle">«component»</text>
+      <text x="495" y="236" fill="#1e1b4b" font-size="7.8" font-weight="700" text-anchor="middle">Request_Validators</text>
+      <rect x="562" y="212" width="112" height="32" rx="3" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="618" y="224" fill="#312e81" font-size="7" text-anchor="middle">«component»</text>
+      <text x="618" y="236" fill="#1e1b4b" font-size="7.8" font-weight="700" text-anchor="middle">DTO_Mappers</text>
+
+      <line x1="495" y1="249" x2="495" y2="258" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr-dimp)"/>
+
+      <!-- Layer 2 inside App Server: Camada de Negócio (Business_Logic) -->
+      <rect x="306" y="258" width="378" height="54" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="495" y="270" fill="#1e293b" font-size="8.2" font-weight="700" text-anchor="middle">Camada de Negócio — Pacote Backend :: Business_Logic (DOMAIN)</text>
+      <rect x="316" y="275" width="112" height="32" rx="3" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="372" y="287" fill="#312e81" font-size="7" text-anchor="middle">«component»</text>
+      <text x="372" y="299" fill="#1e1b4b" font-size="7.8" font-weight="700" text-anchor="middle">Domain_Services</text>
+      <rect x="439" y="275" width="112" height="32" rx="3" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="495" y="287" fill="#312e81" font-size="7" text-anchor="middle">«component»</text>
+      <text x="495" y="299" fill="#1e1b4b" font-size="7.2" font-weight="700" text-anchor="middle">Business_Rules_Validator</text>
+      <rect x="562" y="275" width="112" height="32" rx="3" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="618" y="287" fill="#312e81" font-size="7" text-anchor="middle">«component»</text>
+      <text x="618" y="299" fill="#1e1b4b" font-size="7.8" font-weight="700" text-anchor="middle">Domain_Entities</text>
+
+      <line x1="495" y1="312" x2="495" y2="321" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr-dimp)"/>
+
+      <!-- Layer 3 inside App Server: Camada de Persistência (Persistence) -->
+      <rect x="306" y="321" width="378" height="54" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="495" y="333" fill="#1e293b" font-size="8.2" font-weight="700" text-anchor="middle">Camada de Persistência — Pacote Backend :: Persistence (DAOS)</text>
+      <rect x="316" y="338" width="112" height="32" rx="3" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="372" y="350" fill="#312e81" font-size="7" text-anchor="middle">«component»</text>
+      <text x="372" y="362" fill="#1e1b4b" font-size="7.6" font-weight="700" text-anchor="middle">DAO_Implementation</text>
+      <rect x="439" y="338" width="112" height="32" rx="3" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="495" y="350" fill="#312e81" font-size="7" text-anchor="middle">«component»</text>
+      <text x="495" y="362" fill="#1e1b4b" font-size="7.8" font-weight="700" text-anchor="middle">Query_Builder</text>
+      <rect x="562" y="338" width="112" height="32" rx="3" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="618" y="350" fill="#312e81" font-size="7" text-anchor="middle">«component»</text>
+      <text x="618" y="362" fill="#1e1b4b" font-size="7.6" font-weight="700" text-anchor="middle">Database_Connector</text>
+
+      <!-- Protocol Link 2: App Server <-> Database Server -->
+      <line x1="495" y1="384" x2="495" y2="412" stroke="#0f172a" stroke-width="2" marker-end="url(#arr-dimp)"/>
+      <text x="580" y="401" fill="#0f172a" font-size="8.5" font-weight="700" text-anchor="middle">«protocol» JDBC / ODBC sobre TCP/TLS (:5432 / Transações ACID)</text>
+
+      <!-- Node 3: Servidor de Banco de Dados (3D Box) -->
+      <polygon points="310,414 322,404 692,404 692,464 680,474 310,474" fill="#bbf7d0" stroke="#166534" stroke-width="1.5"/>
+      <rect x="310" y="414" width="370" height="60" fill="#f0fdf4" stroke="#166534" stroke-width="1.5"/>
+      <line x1="680" y1="414" x2="692" y2="404" stroke="#166534" stroke-width="1.5"/>
+      <text x="495" y="429" fill="#14532d" font-size="9.5" font-weight="700" text-anchor="middle">«Servidor de Banco de Dados» (SGBD Relacional PostgreSQL 16)</text>
+      <rect x="335" y="435" width="320" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
+      <text x="495" y="449" fill="#14532d" font-size="8.5" font-weight="700" text-anchor="middle">«database artifact» BD_GestaoCompetencias</text>
+      <text x="495" y="461" fill="#166534" font-size="7.8" font-weight="700" text-anchor="middle">Instalação Física do Esquema Conceitual [ECBD-01] e Operacional [EOBD-01]</text>
+
+      <!-- Right Column: Security & Quality Notes -->
+      <rect x="724" y="46" width="160" height="424" rx="6" fill="#fffbeb" stroke="#d97706"/>
+      <text x="804" y="64" fill="#92400e" font-size="9" font-weight="700" text-anchor="middle">Mecanismos Implantados</text>
+      <text x="732" y="84" fill="#78350f" font-size="7.6" font-weight="700">1. Transporte (RNF-001):</text>
+      <text x="732" y="96" fill="#78350f" font-size="7.3">HTTPS/TLS 1.3 obrigatório</text>
+      <text x="732" y="107" fill="#78350f" font-size="7.3">entre Browser e Servidor.</text>
+      <text x="732" y="127" fill="#78350f" font-size="7.6" font-weight="700">2. Sessão/RBAC (RNF-003):</text>
+      <text x="732" y="139" fill="#78350f" font-size="7.3">Cookie HttpOnly JWT validado</text>
+      <text x="732" y="150" fill="#78350f" font-size="7.3">em Request_Validators.</text>
+      <text x="732" y="170" fill="#78350f" font-size="7.6" font-weight="700">3. Anonimato 360º (RNF-005):</text>
+      <text x="732" y="182" fill="#78350f" font-size="7.3">Trava k-anonimato (k ≥ 3)</text>
+      <text x="732" y="193" fill="#78350f" font-size="7.3">em Domain_Services.</text>
+      <text x="732" y="213" fill="#78350f" font-size="7.6" font-weight="700">4. Consistência Apêndice 2:</text>
+      <text x="732" y="225" fill="#78350f" font-size="7.3">• Item (b): ECBD-01 instalado</text>
+      <text x="732" y="236" fill="#78350f" font-size="7.3">  no Servidor PostgreSQL.</text>
+      <text x="732" y="247" fill="#78350f" font-size="7.3">• Item (h): 3 atores idênticos</text>
+      <text x="732" y="258" fill="#78350f" font-size="7.3">  aos do DCdu-01.</text>
+      <text x="732" y="269" fill="#78350f" font-size="7.3">• Item (j): 12 componentes</text>
+      <text x="732" y="280" fill="#78350f" font-size="7.3">  idênticos aos de DCmp-01..04.</text>
+
+      <!-- Legend Box -->
+      <rect x="18" y="482" width="866" height="48" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="28" y="497" fill="#0f172a" font-size="8" font-weight="700">LEGENDA (NOTAÇÃO UML 2.5 — DIAGRAMA DE IMPLANTAÇÃO):</text>
+      <text x="28" y="511" fill="#334155" font-size="7.6">■ Cubo 3D: Nó de Execução («PC/Navegador», «Servidor de Aplicação», «Servidor de Banco de Dados») &nbsp;|&nbsp; ■ Retângulo Interno: Camada / Componente («component»)</text>
+      <text x="28" y="523" fill="#334155" font-size="7.6">■ Boneco (Stickman): Ator humano («Ator») &nbsp;|&nbsp; ━━▶ Seta contínua: Canal de comunicação com sentido de leitura e protocolo explícito (HTTPS/TLS 1.3, JDBC/ODBC)</text>
+    </svg>
+  </div>
+  <p style="font-size:8pt; color:#475569; text-align:center; margin-top:2px;"><strong>Figura 5.1 — Diagrama UML de Implantação (<code>DImp-01</code>) com os atores do contexto, os 12 componentes arquiteturais e a instalação física do <code>ECBD-01</code>.</strong> Fonte: elaborada pelos autores.</p>
+
+  <!-- =================================================================== -->
+  <!-- 5.1.2 DIAGRAMA UML DE CASOS DE USO (DCdu-01)                        -->
+  <!-- =================================================================== -->
+  <h4>5.1.2 Diagrama UML de Casos de Uso do Escopo Arquitetural (<code>DCdu-01</code>)</h4>
+  <div class="meta-tag" style="background:#eff6ff; border-left:4px solid #2563eb; padding:5px 10px; font-size:8pt; margin-bottom:8px;">
+    <strong>ID do Modelo:</strong> <code>DCdu-01</code> &nbsp;|&nbsp;
+    <strong>Título:</strong> Diagrama UML de Casos de Uso Essenciais do Sistema de Feedback e Competências &nbsp;|&nbsp;
+    <strong>Perspectiva Única:</strong> Comportamento &nbsp;|&nbsp;
+    <strong>Foco Exclusivo:</strong> Análise (Domínio do Problema — Que Software Construir) &nbsp;|&nbsp;
+    <strong>Propósito:</strong> Delimitar a fronteira funcional do sistema com os 3 atores do contexto e os 5 casos de uso essenciais detalhados (1 por integrante) &nbsp;|&nbsp;
+    <strong>Público-Alvo:</strong> Stakeholders de Negócio (<code>STK-01</code> a <code>STK-03</code>) e Equipe Técnica (<code>STK-08</code>) &nbsp;|&nbsp;
+    <strong>Acrônimos Definidos:</strong> UC (Caso de Uso), RH/DHO (Recursos Humanos / Desenvolvimento Humano e Organizacional), 360º (Avaliação Múltiplas Fontes), 1:1 (Reunião Individual), PDI (Plano de Desenvolvimento Individual) &nbsp;|&nbsp;
+    <strong>Referências:</strong> (LARMAN, 2007, cap. 6; OMG, 2017)
+  </div>
+  <p><em>Nota de rastreabilidade:</em> No Marco 4 foram catalogados 29 casos de uso gerais da plataforma (<code>UC01</code> a <code>UC29</code>). Para garantir consistência 1:1 estrita (Apêndice 2, itens <code>h</code>, <code>m</code> e <code>q</code>) entre o diagrama de casos de uso, as descrições expandidas de Larman (Cap. 6), os diagramas de atividades (<code>DPN-01</code> a <code>DPN-05</code>) e os protótipos de IHC (<code>PIhc-01</code> a <code>PIhc-05</code>), o modelo arquitetural <code>DCdu-01</code> focaliza os <strong>5 Casos de Uso Essenciais do Núcleo de Feedback e Desenvolvimento</strong> (sendo a autenticação/autorização RBAC <code>RF-001..004</code> pré-condição transversal validada em todos eles).</p>
+
+  <div class="img-box" style="margin:6px 0;">
+    <svg viewBox="0 0 880 390" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-height:112mm; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; font-family:'Segoe UI',Arial,sans-serif;">
+      <defs>
+        <marker id="arr-uc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="880" height="26" fill="#0f172a"/>
+      <text x="440" y="17" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">[DCdu-01] DIAGRAMA UML DE CASOS DE USO — NÚCLEO DE FEEDBACK E GESTÃO DE COMPETÊNCIAS</text>
+
+      <!-- System Boundary -->
+      <rect x="255" y="38" width="440" height="292" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+      <text x="475" y="57" fill="#0f172a" font-size="11" font-weight="700" text-anchor="middle">Sistema de Gestão de Competências e Feedback (Web)</text>
+
+      <!-- Actor 1: RH / DHO -->
+      <circle cx="105" cy="78" r="11" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="105" y1="89" x2="105" y2="113" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="88" y1="98" x2="122" y2="98" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="105" y1="113" x2="91" y2="130" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="105" y1="113" x2="119" y2="130" stroke="#1d4ed8" stroke-width="2"/>
+      <text x="105" y="143" fill="#1e3a8a" font-size="9.5" font-weight="700" text-anchor="middle">RH / DHO</text>
+
+      <!-- Actor 2: Gestor -->
+      <circle cx="105" cy="178" r="11" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="105" y1="189" x2="105" y2="213" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="88" y1="198" x2="122" y2="198" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="105" y1="213" x2="91" y2="230" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="105" y1="213" x2="119" y2="230" stroke="#1d4ed8" stroke-width="2"/>
+      <text x="105" y="243" fill="#1e3a8a" font-size="9.5" font-weight="700" text-anchor="middle">Gestor</text>
+
+      <!-- Actor 3: Colaborador -->
+      <circle cx="105" cy="272" r="11" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="105" y1="283" x2="105" y2="307" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="88" y1="292" x2="122" y2="292" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="105" y1="307" x2="91" y2="324" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="105" y1="307" x2="119" y2="324" stroke="#1d4ed8" stroke-width="2"/>
+      <text x="105" y="337" fill="#1e3a8a" font-size="9.5" font-weight="700" text-anchor="middle">Colaborador</text>
+
+      <!-- 5 Use Cases (Ellipses) -->
+      <ellipse cx="475" cy="88" rx="165" ry="20" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+      <text x="475" y="86" fill="#0f172a" font-size="9" font-weight="700" text-anchor="middle">UC03 — Configurar questionários</text>
+      <text x="475" y="98" fill="#475569" font-size="7.5" text-anchor="middle">(RF-007 a RF-011)</text>
+
+      <ellipse cx="475" cy="138" rx="165" ry="20" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+      <text x="475" y="136" fill="#0f172a" font-size="9" font-weight="700" text-anchor="middle">UC04 — Gerenciar ciclos de avaliação</text>
+      <text x="475" y="148" fill="#475569" font-size="7.5" text-anchor="middle">(RF-012, RF-020, RF-022, RF-024, RF-036)</text>
+
+      <ellipse cx="475" cy="188" rx="165" ry="20" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+      <text x="475" y="186" fill="#0f172a" font-size="9" font-weight="700" text-anchor="middle">UC07 — Avaliar pares (avaliação 360º)</text>
+      <text x="475" y="198" fill="#475569" font-size="7.5" text-anchor="middle">(RF-015, RF-018, RF-019, RF-044)</text>
+
+      <ellipse cx="475" cy="238" rx="165" ry="20" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+      <text x="475" y="236" fill="#0f172a" font-size="9" font-weight="700" text-anchor="middle">UC14 — Registrar reunião 1:1</text>
+      <text x="475" y="248" fill="#475569" font-size="7.5" text-anchor="middle">(RF-025, RF-026, RF-027)</text>
+
+      <ellipse cx="475" cy="288" rx="165" ry="20" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+      <text x="475" y="286" fill="#0f172a" font-size="9" font-weight="700" text-anchor="middle">UC15 — Gerenciar PDI</text>
+      <text x="475" y="298" fill="#475569" font-size="7.5" text-anchor="middle">(RF-028, RF-029, RF-030)</text>
+
+      <!-- Associations Actor -> Use Case -->
+      <line x1="138" y1="95" x2="310" y2="88" stroke="#1e3a8a" stroke-width="1.5" marker-end="url(#arr-uc)"/>
+      <line x1="138" y1="108" x2="310" y2="138" stroke="#1e3a8a" stroke-width="1.5" marker-end="url(#arr-uc)"/>
+      <line x1="138" y1="192" x2="310" y2="95" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arr-uc)"/>
+      <line x1="138" y1="205" x2="310" y2="238" stroke="#1e3a8a" stroke-width="1.5" marker-end="url(#arr-uc)"/>
+      <line x1="138" y1="215" x2="310" y2="282" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arr-uc)"/>
+      <line x1="138" y1="286" x2="310" y2="188" stroke="#1e3a8a" stroke-width="1.5" marker-end="url(#arr-uc)"/>
+      <line x1="138" y1="296" x2="310" y2="244" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arr-uc)"/>
+      <line x1="138" y1="306" x2="310" y2="292" stroke="#1e3a8a" stroke-width="1.5" marker-end="url(#arr-uc)"/>
+
+      <!-- Traceability Side Card -->
+      <rect x="708" y="38" width="156" height="292" rx="6" fill="#f0fdf4" stroke="#16a34a"/>
+      <text x="786" y="56" fill="#14532d" font-size="8.5" font-weight="700" text-anchor="middle">Rastreabilidade 1:1</text>
+      <text x="716" y="75" fill="#166534" font-size="7.3" font-weight="700">• UC03 (Questionários):</text>
+      <text x="716" y="86" fill="#166534" font-size="7">  DPN-01 | PIhc-01 | DSeq-Cmp-01</text>
+      <text x="716" y="108" fill="#166534" font-size="7.3" font-weight="700">• UC04 (Ciclos):</text>
+      <text x="716" y="119" fill="#166534" font-size="7">  DPN-02 | PIhc-02 | DSeq-Cmp-02</text>
+      <text x="716" y="130" fill="#166534" font-size="7">  DSeq-Cod-01 | Contrato CO-01</text>
+      <text x="716" y="152" fill="#166534" font-size="7.3" font-weight="700">• UC07 (Avaliar Pares 360º):</text>
+      <text x="716" y="163" fill="#166534" font-size="7">  DPN-03 | PIhc-03 | DSeq-Cmp-03</text>
+      <text x="716" y="174" fill="#166534" font-size="7">  DSeq-Cod-02 | Contrato CO-02</text>
+      <text x="716" y="196" fill="#166534" font-size="7.3" font-weight="700">• UC14 (Reunião 1:1):</text>
+      <text x="716" y="207" fill="#166534" font-size="7">  DPN-04 | PIhc-04 | DSeq-Cmp-04</text>
+      <text x="716" y="229" fill="#166534" font-size="7.3" font-weight="700">• UC15 (Gerenciar PDI):</text>
+      <text x="716" y="240" fill="#166534" font-size="7">  DPN-05 | PIhc-05 | DSeq-Cmp-05</text>
+      <text x="716" y="251" fill="#166534" font-size="7">  DSeq-Cod-03 | Contrato CO-03</text>
+      <text x="716" y="276" fill="#14532d" font-size="7.2" font-weight="700">Princípio 7 ± 2 (Apêndice 3):</text>
+      <text x="716" y="287" fill="#166534" font-size="7">8 elementos principais no</text>
+      <text x="716" y="298" fill="#166534" font-size="7">diagrama (3 atores + 5 UCs).</text>
+
+      <!-- Legend -->
+      <rect x="18" y="344" width="846" height="38" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="28" y="358" fill="#0f172a" font-size="7.8" font-weight="700">LEGENDA (NOTAÇÃO UML 2.5 — CASOS DE USO):</text>
+      <text x="28" y="372" fill="#334155" font-size="7.5">■ Retângulo: Fronteira do Sistema &nbsp;|&nbsp; ● Elipse: Caso de Uso &nbsp;|&nbsp; ━━▶ Seta contínua: Interação iniciada pelo Ator Principal &nbsp;|&nbsp; ┅┅▶ Seta tracejada: Participação de Ator Secundário</text>
+    </svg>
+  </div>
+  <p style="font-size:8pt; color:#475569; text-align:center; margin-top:2px;"><strong>Figura 5.2 — Diagrama UML de Casos de Uso (<code>DCdu-01</code>) com os 3 atores do contexto e os 5 casos de uso essenciais.</strong> Fonte: elaborada pelos autores.</p>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 5.1.3 DIAGRAMAS UML DE ATIVIDADES DOS PROCESSOS DE NEGÓCIO (DPN-01..05)-->
+<!-- ===================================================================== -->
+<section class="doc-page" id="parte3-secao5-dpn">
+  <div class="marco-badge">Parte III — Seção 5.1.3: Diagramas UML de Atividades de cada Processo de Negócio (DPN)</div>
+  <h4>5.1.3 Diagramas UML de Atividades de cada Processo de Negócio (<code>DPN-01</code> a <code>DPN-05</code>)</h4>
+  <p>Em cumprimento ao <strong>Apêndice 2 (itens <code>m</code> e <code>n</code>)</strong>, cada Caso de Uso de <code>DCdu-01</code> é detalhado por um Diagrama UML de Atividades com raias (<em>swimlanes</em>) que separam as ações dos atores humanos das atividades executadas pelo software, e cada atividade do software referencia diretamente o Diagrama de Sequência (<code>DSeq</code>) que a detalha nos Níveis 3 e 4.</p>
+
+  <!-- DPN-01 (UC03) e DPN-02 (UC04) -->
+  <div class="meta-tag" style="background:#eff6ff; border-left:4px solid #2563eb; padding:5px 10px; font-size:8pt; margin-bottom:6px;">
+    <strong>IDs dos Modelos:</strong> <code>DPN-01</code> (ref. <code>UC03</code>) e <code>DPN-02</code> (ref. <code>UC04</code>) &nbsp;|&nbsp;
+    <strong>Perspectiva Única:</strong> Comportamento &nbsp;|&nbsp;
+    <strong>Foco Exclusivo:</strong> Análise (Processos de Negócio do Domínio) &nbsp;|&nbsp;
+    <strong>Propósito:</strong> Modelar o fluxo de atividades e decisões da configuração/publicação versionada de questionários (<code>UC03</code>) e do gerenciamento completo de ciclos de avaliação (<code>UC04</code>) &nbsp;|&nbsp;
+    <strong>Público-Alvo:</strong> RH/DHO (<code>STK-03</code>), Gestores (<code>STK-02</code>) e Desenvolvedores (<code>STK-08</code>) &nbsp;|&nbsp;
+    <strong>Acrônimos Definidos:</strong> DPN (Diagrama de Processo de Negócio / Atividades), DSeq (Diagrama de Sequência), CO (Contrato de Operação) &nbsp;|&nbsp;
+    <strong>Referências:</strong> (LARMAN, 2007; OMG, 2017)
+  </div>
+
+  <div class="img-box" style="margin:6px 0;">
+    <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-height:92mm; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; font-family:'Segoe UI',Arial,sans-serif;">
+      <defs>
+        <marker id="arr-act" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+        </marker>
+      </defs>
+      <!-- Left Diagram: DPN-01 (UC03) -->
+      <rect x="0" y="0" width="444" height="24" fill="#1e293b"/>
+      <text x="222" y="16" fill="#ffffff" font-size="9.2" font-weight="700" text-anchor="middle">[DPN-01] DIAGRAMA DE ATIVIDADES — UC03: CONFIGURAR QUESTIONÁRIOS</text>
+      <!-- Swimlanes DPN-01 -->
+      <line x1="148" y1="24" x2="148" y2="285" stroke="#475569" stroke-width="1.5"/>
+      <line x1="278" y1="24" x2="278" y2="285" stroke="#475569" stroke-width="1.5"/>
+      <line x1="444" y1="0" x2="444" y2="320" stroke="#0f172a" stroke-width="2"/>
+      <text x="74" y="38" fill="#1e3a8a" font-size="8.5" font-weight="700" text-anchor="middle">RH / DHO</text>
+      <text x="213" y="38" fill="#1e3a8a" font-size="8.5" font-weight="700" text-anchor="middle">Gestor</text>
+      <text x="361" y="38" fill="#1e3a8a" font-size="8.5" font-weight="700" text-anchor="middle">Sistema (Ref. DSeq-Cmp-01)</text>
+      <line x1="0" y1="44" x2="444" y2="44" stroke="#cbd5e1"/>
+
+      <!-- Initial Node DPN-01 -->
+      <circle cx="74" cy="58" r="7" fill="#0f172a"/>
+      <line x1="74" y1="65" x2="74" y2="78" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr-act)"/>
+      <rect x="14" y="79" width="120" height="28" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="74" y="96" fill="#0f172a" font-size="7.5" text-anchor="middle">1. Define perfil (cargo/área)</text>
+
+      <!-- Optional Gestor Proposal -->
+      <rect x="156" y="79" width="114" height="28" rx="8" fill="#fefce8" stroke="#ca8a04"/>
+      <text x="213" y="91" fill="#0f172a" font-size="7.2" text-anchor="middle">2. Propõe perguntas</text>
+      <text x="213" y="101" fill="#0f172a" font-size="7.2" text-anchor="middle">técnicas da área (A2)</text>
+      <line x1="134" y1="93" x2="155" y2="93" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr-act)"/>
+
+      <line x1="74" y1="107" x2="74" y2="124" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr-act)"/>
+      <line x1="213" y1="107" x2="134" y2="136" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-act)"/>
+      <rect x="14" y="125" width="120" height="32" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="74" y="138" fill="#0f172a" font-size="7.5" text-anchor="middle">3. Cadastra perguntas,</text>
+      <text x="74" y="149" fill="#0f172a" font-size="7.5" text-anchor="middle">escalas (1..5) e aprova</text>
+
+      <line x1="134" y1="141" x2="290" y2="141" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr-act)"/>
+      <rect x="291" y="125" width="140" height="32" rx="8" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="361" y="138" fill="#0f172a" font-size="7.5" font-weight="700" text-anchor="middle">4. Valida perguntas e</text>
+      <text x="361" y="149" fill="#0f172a" font-size="7.3" text-anchor="middle">vínculo de perfil [DSeq-Cmp-01]</text>
+
+      <!-- Decision Diamond DPN-01 -->
+      <line x1="361" y1="157" x2="361" y2="172" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr-act)"/>
+      <polygon points="361,173 391,189 361,205 331,189" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+      <text x="361" y="192" fill="#78350f" font-size="7" font-weight="700" text-anchor="middle">Válido?</text>
+      <line x1="331" y1="189" x2="74" y2="189" stroke="#dc2626" stroke-width="1.2"/>
+      <line x1="74" y1="189" x2="74" y2="158" stroke="#dc2626" stroke-width="1.2" marker-end="url(#arr-act)"/>
+      <text x="200" y="184" fill="#dc2626" font-size="7" font-weight="700" text-anchor="middle">[Não: Mantém rascunho (E1/E2)]</text>
+
+      <line x1="361" y1="205" x2="361" y2="222" stroke="#15803d" stroke-width="1.3" marker-end="url(#arr-act)"/>
+      <text x="382" y="216" fill="#15803d" font-size="7" font-weight="700">[Sim]</text>
+      <rect x="291" y="223" width="140" height="32" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+      <text x="361" y="236" fill="#14532d" font-size="7.4" font-weight="700" text-anchor="middle">5. Gera nova versão imutável</text>
+      <text x="361" y="247" fill="#14532d" font-size="7.2" text-anchor="middle">e publica modelo (RF-011)</text>
+
+      <!-- Final Node DPN-01 -->
+      <line x1="361" y1="255" x2="361" y2="268" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr-act)"/>
+      <circle cx="361" cy="275" r="7" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+      <circle cx="361" cy="275" r="4" fill="#0f172a"/>
+
+      <!-- Right Diagram: DPN-02 (UC04) -->
+      <rect x="446" y="0" width="454" height="24" fill="#1e293b"/>
+      <text x="673" y="16" fill="#ffffff" font-size="9.2" font-weight="700" text-anchor="middle">[DPN-02] DIAGRAMA DE ATIVIDADES — UC04: GERENCIAR CICLOS DE AVALIAÇÃO</text>
+      <line x1="655" y1="24" x2="655" y2="285" stroke="#475569" stroke-width="1.5"/>
+      <text x="550" y="38" fill="#1e3a8a" font-size="8.5" font-weight="700" text-anchor="middle">RH / DHO</text>
+      <text x="777" y="38" fill="#1e3a8a" font-size="8.5" font-weight="700" text-anchor="middle">Sistema (Ref. DSeq-Cmp-02 / DSeq-Cod-01)</text>
+      <line x1="446" y1="44" x2="900" y2="44" stroke="#cbd5e1"/>
+
+      <!-- Initial Node DPN-02 -->
+      <circle cx="550" cy="56" r="7" fill="#0f172a"/>
+      <line x1="550" y1="63" x2="550" y2="75" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr-act)"/>
+      <rect x="470" y="76" width="160" height="28" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="550" y="88" fill="#0f172a" font-size="7.4" text-anchor="middle">1. Configura período, público,</text>
+      <text x="550" y="98" fill="#0f172a" font-size="7.4" text-anchor="middle">etapas e questionário (TELA-02/03)</text>
+
+      <line x1="630" y1="90" x2="672" y2="90" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr-act)"/>
+      <rect x="673" y="76" width="198" height="28" rx="8" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="772" y="88" fill="#0f172a" font-size="7.4" font-weight="700" text-anchor="middle">2. Valida datas/vínculos, abre ciclo e</text>
+      <text x="772" y="98" fill="#0f172a" font-size="7.2" text-anchor="middle">gera tarefas de avaliação [DSeq-Cmp-02]</text>
+
+      <line x1="772" y1="104" x2="772" y2="122" stroke="#0f172a" stroke-width="1.3"/>
+      <line x1="772" y1="122" x2="550" y2="122" stroke="#0f172a" stroke-width="1.3"/>
+      <line x1="550" y1="122" x2="550" y2="132" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr-act)"/>
+
+      <rect x="470" y="133" width="160" height="28" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="550" y="145" fill="#0f172a" font-size="7.4" text-anchor="middle">3. Monitora pendências por</text>
+      <text x="550" y="155" fill="#0f172a" font-size="7.4" text-anchor="middle">setor e solicita encerrar (TELA-04)</text>
+
+      <line x1="630" y1="147" x2="672" y2="147" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr-act)"/>
+      <polygon points="712,131 746,147 712,163 678,147" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+      <text x="712" y="150" fill="#78350f" font-size="6.8" font-weight="700" text-anchor="middle">Prazo OK?</text>
+
+      <line x1="746" y1="147" x2="775" y2="147" stroke="#15803d" stroke-width="1.3" marker-end="url(#arr-act)"/>
+      <rect x="776" y="133" width="112" height="28" rx="8" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="832" y="145" fill="#0f172a" font-size="7.2" font-weight="700" text-anchor="middle">4. Consolida notas</text>
+      <text x="832" y="155" fill="#0f172a" font-size="7" text-anchor="middle">(RF-021 / k-anonimato)</text>
+
+      <line x1="832" y1="161" x2="832" y2="215" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr-act)"/>
+      <rect x="673" y="216" width="215" height="32" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+      <text x="780" y="229" fill="#14532d" font-size="7.4" font-weight="700" text-anchor="middle">5. Bloqueia edição de notas (status ENCERRADO)</text>
+      <text x="780" y="240" fill="#14532d" font-size="7.1" text-anchor="middle">e grava LogAuditoria [DSeq-Cod-01 / CO-01]</text>
+
+      <line x1="780" y1="248" x2="780" y2="266" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr-act)"/>
+      <circle cx="780" cy="273" r="7" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+      <circle cx="780" cy="273" r="4" fill="#0f172a"/>
+
+      <!-- Legend Footer -->
+      <rect x="0" y="286" width="900" height="34" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="12" y="300" fill="#0f172a" font-size="7.6" font-weight="700">LEGENDA (UML 2.5 — DIAGRAMA DE ATIVIDADES):</text>
+      <text x="235" y="300" fill="#334155" font-size="7.4">● Nó Inicial &nbsp;|&nbsp; ◉ Nó Final &nbsp;|&nbsp; ▭ Retângulo Arredondado: Ação/Atividade &nbsp;|&nbsp; ◆ Losango: Decisão com [Guarda] &nbsp;|&nbsp; Colunas Verticais: Raias (Swimlanes por Ator/Sistema)</text>
+      <text x="12" y="313" fill="#475569" font-size="7.2">Rastreabilidade Apêndice 2 (itens m, n): DPN-01 detalha UC03 e referencia DSeq-Cmp-01; DPN-02 detalha UC04 e referencia DSeq-Cmp-02, DSeq-Cod-01 e Contrato CO-01.</text>
+    </svg>
+  </div>
+  <p style="font-size:8pt; color:#475569; text-align:center; margin-top:2px;"><strong>Figura 5.3 — Diagramas UML de Atividades <code>DPN-01</code> (<code>UC03 — Configurar questionários</code>) e <code>DPN-02</code> (<code>UC04 — Gerenciar ciclos de avaliação</code>).</strong> Fonte: elaborada pelos autores.</p>
+
+  <!-- DPN-03 (UC07), DPN-04 (UC14) e DPN-05 (UC15) -->
+  <div class="meta-tag" style="background:#eff6ff; border-left:4px solid #2563eb; padding:5px 10px; font-size:8pt; margin-bottom:6px; margin-top:8px;">
+    <strong>IDs dos Modelos:</strong> <code>DPN-03</code> (ref. <code>UC07</code>), <code>DPN-04</code> (ref. <code>UC14</code>) e <code>DPN-05</code> (ref. <code>UC15</code>) &nbsp;|&nbsp;
+    <strong>Perspectiva Única:</strong> Comportamento &nbsp;|&nbsp;
+    <strong>Foco Exclusivo:</strong> Análise (Processos de Negócio do Domínio) &nbsp;|&nbsp;
+    <strong>Propósito:</strong> Modelar os fluxos de avaliação 360º com trava de anonimato (<code>UC07</code>), reunião 1:1 vinculada ao PDI (<code>UC14</code>) e gerenciamento de ações do PDI (<code>UC15</code>) &nbsp;|&nbsp;
+    <strong>Público-Alvo:</strong> Colaboradores (<code>STK-01</code>), Gestores (<code>STK-02</code>) e Desenvolvedores (<code>STK-08</code>) &nbsp;|&nbsp;
+    <strong>Acrônimos Definidos:</strong> k (Limiar Mínimo de Respondentes para Anonimato = 3), 1:1 (Reunião Individual Gestor-Liderado), PDI (Plano de Desenvolvimento Individual) &nbsp;|&nbsp;
+    <strong>Referências:</strong> (LARMAN, 2007; OMG, 2017)
+  </div>
+
+  <div class="img-box" style="margin:6px 0;">
+    <svg viewBox="0 0 900 345" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-height:98mm; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; font-family:'Segoe UI',Arial,sans-serif;">
+      <defs>
+        <marker id="arr-act2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+        </marker>
+      </defs>
+      <!-- Panel 1: DPN-03 (UC07 - Avaliar Pares 360) -->
+      <rect x="0" y="0" width="298" height="24" fill="#1e293b"/>
+      <text x="149" y="16" fill="#ffffff" font-size="8.4" font-weight="700" text-anchor="middle">[DPN-03] UC07 — AVALIAR PARES (360º)</text>
+      <line x1="135" y1="24" x2="135" y2="310" stroke="#475569" stroke-width="1.2"/>
+      <line x1="298" y1="0" x2="298" y2="345" stroke="#0f172a" stroke-width="2"/>
+      <text x="67" y="37" fill="#1e3a8a" font-size="8" font-weight="700" text-anchor="middle">Colaborador (Par)</text>
+      <text x="216" y="37" fill="#1e3a8a" font-size="8" font-weight="700" text-anchor="middle">Sistema (DSeq-Cmp-03 / Cod-02)</text>
+      <line x1="0" y1="43" x2="298" y2="43" stroke="#cbd5e1"/>
+
+      <circle cx="67" cy="55" r="6" fill="#0f172a"/>
+      <line x1="67" y1="61" x2="67" y2="73" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-act2)"/>
+      <rect x="8" y="74" width="118" height="28" rx="7" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="67" y="86" fill="#0f172a" font-size="7" text-anchor="middle">1. Seleciona tarefa pendente</text>
+      <text x="67" y="96" fill="#0f172a" font-size="7" text-anchor="middle">de par (TELA-05)</text>
+
+      <line x1="126" y1="88" x2="145" y2="88" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-act2)"/>
+      <rect x="146" y="74" width="142" height="28" rx="7" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="217" y="86" fill="#0f172a" font-size="7" font-weight="700" text-anchor="middle">2. Valida ciclo aberto e</text>
+      <text x="217" y="96" fill="#0f172a" font-size="7" text-anchor="middle">exibe aviso de anonimato</text>
+
+      <line x1="217" y1="102" x2="67" y2="118" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-act2)"/>
+      <rect x="8" y="119" width="118" height="28" rx="7" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="67" y="131" fill="#0f172a" font-size="7" text-anchor="middle">3. Preenche notas (1..5)</text>
+      <text x="67" y="141" fill="#0f172a" font-size="7" text-anchor="middle">e envia (TELA-06)</text>
+
+      <line x1="126" y1="133" x2="145" y2="133" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-act2)"/>
+      <rect x="146" y="119" width="142" height="32" rx="7" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="217" y="131" fill="#0f172a" font-size="7" font-weight="700" text-anchor="middle">4. Grava resposta desacoplada</text>
+      <text x="217" y="141" fill="#0f172a" font-size="6.8" text-anchor="middle">da identidade [DSeq-Cod-02 / CO-02]</text>
+
+      <line x1="217" y1="151" x2="217" y2="168" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-act2)"/>
+      <polygon points="217,169 249,185 217,201 185,185" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+      <text x="217" y="188" fill="#78350f" font-size="6.8" font-weight="700" text-anchor="middle">n ≥ k (3)?</text>
+
+      <line x1="185" y1="185" x2="67" y2="185" stroke="#dc2626" stroke-width="1.2"/>
+      <line x1="67" y1="185" x2="67" y2="215" stroke="#dc2626" stroke-width="1.2" marker-end="url(#arr-act2)"/>
+      <rect x="8" y="216" width="118" height="32" rx="7" fill="#fef2f2" stroke="#dc2626"/>
+      <text x="67" y="229" fill="#991b1b" font-size="6.8" font-weight="700" text-anchor="middle">[Não: n &lt; 3] Oculta média</text>
+      <text x="67" y="239" fill="#991b1b" font-size="6.6" text-anchor="middle">e comentários (RNF-005)</text>
+
+      <line x1="217" y1="201" x2="217" y2="215" stroke="#15803d" stroke-width="1.2" marker-end="url(#arr-act2)"/>
+      <rect x="146" y="216" width="142" height="32" rx="7" fill="#dcfce7" stroke="#16a34a"/>
+      <text x="217" y="229" fill="#14532d" font-size="6.9" font-weight="700" text-anchor="middle">[Sim: n ≥ 3] Libera agregado</text>
+      <text x="217" y="239" fill="#14532d" font-size="6.7" text-anchor="middle">anônimo e TELA-07</text>
+
+      <line x1="67" y1="248" x2="217" y2="268" stroke="#0f172a" stroke-width="1.1"/>
+      <line x1="217" y1="248" x2="217" y2="275" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-act2)"/>
+      <circle cx="217" cy="283" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+      <circle cx="217" cy="283" r="3.5" fill="#0f172a"/>
+
+      <!-- Panel 2: DPN-04 (UC14 - Registrar Reunião 1:1) -->
+      <rect x="300" y="0" width="298" height="24" fill="#1e293b"/>
+      <text x="449" y="16" fill="#ffffff" font-size="8.4" font-weight="700" text-anchor="middle">[DPN-04] UC14 — REGISTRAR REUNIÃO 1:1</text>
+      <line x1="435" y1="24" x2="435" y2="310" stroke="#475569" stroke-width="1.2"/>
+      <line x1="598" y1="0" x2="598" y2="345" stroke="#0f172a" stroke-width="2"/>
+      <text x="367" y="37" fill="#1e3a8a" font-size="8" font-weight="700" text-anchor="middle">Gestor e Colaborador</text>
+      <text x="516" y="37" fill="#1e3a8a" font-size="8" font-weight="700" text-anchor="middle">Sistema (Ref. DSeq-Cmp-04)</text>
+      <line x1="300" y1="43" x2="598" y2="43" stroke="#cbd5e1"/>
+
+      <circle cx="367" cy="55" r="6" fill="#0f172a"/>
+      <line x1="367" y1="61" x2="367" y2="73" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-act2)"/>
+      <rect x="308" y="74" width="118" height="28" rx="7" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="367" y="86" fill="#0f172a" font-size="7" text-anchor="middle">1. Gestor seleciona liderado</text>
+      <text x="367" y="96" fill="#0f172a" font-size="7" text-anchor="middle">em Reuniões 1:1 (TELA-12)</text>
+
+      <line x1="426" y1="88" x2="445" y2="88" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-act2)"/>
+      <rect x="446" y="74" width="142" height="28" rx="7" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="517" y="86" fill="#0f172a" font-size="7" font-weight="700" text-anchor="middle">2. Valida vínculo gestor-liderado</text>
+      <text x="517" y="96" fill="#0f172a" font-size="6.8" text-anchor="middle">(RNF-003) e carrega PDI ativo</text>
+
+      <line x1="517" y1="102" x2="367" y2="122" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-act2)"/>
+      <rect x="308" y="123" width="118" height="32" rx="7" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="367" y="135" fill="#0f172a" font-size="7" text-anchor="middle">3. Registram data, pauta,</text>
+      <text x="367" y="145" fill="#0f172a" font-size="7" text-anchor="middle">feedbacks e encaminhamento</text>
+
+      <line x1="367" y1="155" x2="367" y2="174" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-act2)"/>
+      <rect x="308" y="175" width="118" height="28" rx="7" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="367" y="187" fill="#0f172a" font-size="7" text-anchor="middle">4. Solicita vincular item a</text>
+      <text x="367" y="197" fill="#0f172a" font-size="7" text-anchor="middle">competência ou ação do PDI</text>
+
+      <line x1="426" y1="189" x2="445" y2="189" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-act2)"/>
+      <rect x="446" y="175" width="142" height="32" rx="7" fill="#dcfce7" stroke="#16a34a"/>
+      <text x="517" y="187" fill="#14532d" font-size="7" font-weight="700" text-anchor="middle">5. Persiste Reunião 1:1 e vínculo</text>
+      <text x="517" y="197" fill="#14532d" font-size="6.8" text-anchor="middle">rastreável com PDI [DSeq-Cmp-04]</text>
+
+      <line x1="517" y1="207" x2="517" y2="225" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-act2)"/>
+      <rect x="446" y="226" width="142" height="26" rx="7" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="517" y="242" fill="#0f172a" font-size="6.9" text-anchor="middle">6. Agenda lembrete interno (RF-037)</text>
+
+      <line x1="517" y1="252" x2="517" y2="275" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-act2)"/>
+      <circle cx="517" cy="283" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+      <circle cx="517" cy="283" r="3.5" fill="#0f172a"/>
+
+      <!-- Panel 3: DPN-05 (UC15 - Gerenciar PDI) -->
+      <rect x="600" y="0" width="300" height="24" fill="#1e293b"/>
+      <text x="750" y="16" fill="#ffffff" font-size="8.4" font-weight="700" text-anchor="middle">[DPN-05] UC15 — GERENCIAR PDI</text>
+      <line x1="735" y1="24" x2="735" y2="310" stroke="#475569" stroke-width="1.2"/>
+      <text x="667" y="37" fill="#1e3a8a" font-size="8" font-weight="700" text-anchor="middle">Colaborador / Gestor</text>
+      <text x="817" y="37" fill="#1e3a8a" font-size="8" font-weight="700" text-anchor="middle">Sistema (DSeq-Cmp-05 / Cod-03)</text>
+      <line x1="600" y1="43" x2="900" y2="43" stroke="#cbd5e1"/>
+
+      <circle cx="667" cy="55" r="6" fill="#0f172a"/>
+      <line x1="667" y1="61" x2="667" y2="73" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-act2)"/>
+      <rect x="608" y="74" width="118" height="28" rx="7" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="667" y="86" fill="#0f172a" font-size="7" text-anchor="middle">1. Abre Meu PDI (TELA-08) e</text>
+      <text x="667" y="96" fill="#0f172a" font-size="7" text-anchor="middle">cria ação com prazo (TELA-09)</text>
+
+      <line x1="726" y1="88" x2="745" y2="88" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-act2)"/>
+      <rect x="746" y="74" width="144" height="28" rx="7" fill="#eef2ff" stroke="#4f46e5"/>
+      <text x="818" y="86" fill="#0f172a" font-size="7" font-weight="700" text-anchor="middle">2. Valida responsável e prazo;</text>
+      <text x="818" y="96" fill="#0f172a" font-size="6.8" text-anchor="middle">cria ação NÃO_INICIADA</text>
+
+      <line x1="818" y1="102" x2="667" y2="122" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-act2)"/>
+      <rect x="608" y="123" width="118" height="28" rx="7" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="667" y="135" fill="#0f172a" font-size="7" text-anchor="middle">3. Atualiza progresso (0..100%)</text>
+      <text x="667" y="145" fill="#0f172a" font-size="7" text-anchor="middle">e status da ação (TELA-10)</text>
+
+      <line x1="726" y1="137" x2="745" y2="137" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-act2)"/>
+      <polygon points="818,121 852,137 818,153 784,137" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+      <text x="818" y="140" fill="#78350f" font-size="6.6" font-weight="700" text-anchor="middle">0..100%?</text>
+
+      <line x1="818" y1="153" x2="818" y2="174" stroke="#15803d" stroke-width="1.2" marker-end="url(#arr-act2)"/>
+      <rect x="746" y="175" width="144" height="34" rx="7" fill="#dcfce7" stroke="#16a34a"/>
+      <text x="818" y="187" fill="#14532d" font-size="7" font-weight="700" text-anchor="middle">4. Grava novo progresso, status</text>
+      <text x="818" y="198" fill="#14532d" font-size="6.7" text-anchor="middle">e LogAuditoria [DSeq-Cod-03 / CO-03]</text>
+
+      <line x1="818" y1="209" x2="667" y2="225" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-act2)"/>
+      <rect x="608" y="226" width="118" height="28" rx="7" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="667" y="238" fill="#0f172a" font-size="6.9" text-anchor="middle">5. Gestor autorizado acompanha</text>
+      <text x="667" y="248" fill="#0f172a" font-size="6.9" text-anchor="middle">evolução do liderado</text>
+
+      <line x1="667" y1="254" x2="818" y2="275" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr-act2)"/>
+      <circle cx="818" cy="283" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+      <circle cx="818" cy="283" r="3.5" fill="#0f172a"/>
+
+      <!-- Legend Footer -->
+      <rect x="0" y="310" width="900" height="35" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="12" y="324" fill="#0f172a" font-size="7.6" font-weight="700">LEGENDA E RASTREABILIDADE (APÊNDICE 2, ITENS m, n):</text>
+      <text x="275" y="324" fill="#334155" font-size="7.4">DPN-03 detalha UC07 (ref. DSeq-Cmp-03, DSeq-Cod-02, CO-02) &nbsp;|&nbsp; DPN-04 detalha UC14 (ref. DSeq-Cmp-04) &nbsp;|&nbsp; DPN-05 detalha UC15 (ref. DSeq-Cmp-05, DSeq-Cod-03, CO-03).</text>
+      <text x="12" y="337" fill="#475569" font-size="7.2">Cada diagrama respeita o princípio 7 ± 2 (entre 5 e 7 nós de atividade por processo), com distinção clara entre ações do usuário e atividades do software.</text>
+    </svg>
+  </div>
+  <p style="font-size:8pt; color:#475569; text-align:center; margin-top:2px;"><strong>Figura 5.4 — Diagramas UML de Atividades <code>DPN-03</code> (<code>UC07</code>), <code>DPN-04</code> (<code>UC14</code>) e <code>DPN-05</code> (<code>UC15</code>).</strong> Fonte: elaborada pelos autores.</p>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 5.2 NÍVEL 2: MODELOS DE CONTAINERS E CENÁRIOS                         -->
+<!-- ===================================================================== -->
+<section class="doc-page" id="parte3-secao5-n2">
+  <div class="marco-badge">Parte III — Seção 5.2: Nível 2 — Modelos de Containers e Cenários</div>
+  <h3>5.2. Nível 2: Modelos de Containers e Cenários</h3>
+  <p>O Nível 2 decompõe o sistema em unidades executáveis e armazenáveis (pacotes de Frontend, Backend e Persistência/Esquema de Dados) e especifica os cenários completos de uso (Larman Cap. 6) e seus respectivos protótipos de Interação Humano-Computador (<code>PIhc</code>) e transições de estado (<code>DTE</code>).</p>
+
+  <!-- =================================================================== -->
+  <!-- 5.2.1 DIAGRAMA UML DE PACOTES (DPac-01)                             -->
+  <!-- =================================================================== -->
+  <h4>5.2.1 Diagrama UML de Pacotes (<code>DPac-01</code>)</h4>
+  <div class="meta-tag" style="background:#eff6ff; border-left:4px solid #2563eb; padding:5px 10px; font-size:8pt; margin-bottom:8px;">
+    <strong>ID do Modelo:</strong> <code>DPac-01</code> &nbsp;|&nbsp;
+    <strong>Título:</strong> Diagrama UML de Pacotes (Frontend, Backend e Armazenamento do <code>ECBD-01</code>) &nbsp;|&nbsp;
+    <strong>Perspectiva Única:</strong> Estrutura &nbsp;|&nbsp;
+    <strong>Foco Exclusivo:</strong> Projeto (Particionamento Lógico da Solução em Camadas) &nbsp;|&nbsp;
+    <strong>Propósito:</strong> Organizar o software em pacotes lógicos coesos, explicitando as dependências unidirecionais entre camadas e o pacote onde o Esquema Conceitual de Banco de Dados (<code>ECBD-01</code>) é armazenado (Apêndice 2, itens <code>c</code> e <code>k</code>) &nbsp;|&nbsp;
+    <strong>Público-Alvo:</strong> Arquitetos e Desenvolvedores (<code>STK-08</code>) &nbsp;|&nbsp;
+    <strong>Acrônimos Definidos:</strong> UI (User Interface), API (Application Programming Interface), DAO (Data Access Object), DTO (Data Transfer Object), ECBD (Esquema Conceitual de Banco de Dados) &nbsp;|&nbsp;
+    <strong>Referências:</strong> (LARMAN, 2007; BROWN, 2018; OMG, 2017)
+  </div>
+
+  <div class="img-box" style="margin:6px 0;">
+    <svg viewBox="0 0 880 410" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-height:118mm; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; font-family:'Segoe UI',Arial,sans-serif;">
+      <defs>
+        <marker id="arr-pkg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="880" height="26" fill="#0f172a"/>
+      <text x="440" y="17" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">[DPac-01] DIAGRAMA UML DE PACOTES — ARQUITETURA FRONTEND, BACKEND E ARMAZENAMENTO DO ECBD-01</text>
+
+      <!-- Package 1: Frontend -->
+      <path d="M 35 42 L 135 42 L 145 58 L 35 58 Z" fill="#dbeafe" stroke="#1e40af" stroke-width="1.5"/>
+      <text x="85" y="54" fill="#1e3a8a" font-size="9.5" font-weight="700" text-anchor="middle">Frontend</text>
+      <rect x="35" y="58" width="350" height="125" fill="#f8fafc" stroke="#1e40af" stroke-width="1.5"/>
+
+      <!-- Subpackage UI -->
+      <path d="M 52 74 L 112 74 L 120 88 L 52 88 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+      <text x="82" y="84" fill="#1e3a8a" font-size="8.5" font-weight="700" text-anchor="middle">UI</text>
+      <rect x="52" y="88" width="148" height="76" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+      <text x="126" y="106" fill="#0f172a" font-size="8.5" font-weight="700" text-anchor="middle">UI_Components</text>
+      <text x="126" y="122" fill="#475569" font-size="7.5" text-anchor="middle">• UI_Controller</text>
+      <text x="126" y="135" fill="#475569" font-size="7.5" text-anchor="middle">• View_Templates</text>
+      <text x="126" y="150" fill="#1e40af" font-size="7" text-anchor="middle">(Telas TELA-01 a TELA-12)</text>
+
+      <!-- Subpackage BOUNDARY -->
+      <path d="M 220 74 L 305 74 L 313 88 L 220 88 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+      <text x="262" y="84" fill="#1e3a8a" font-size="8.5" font-weight="700" text-anchor="middle">BOUNDARY</text>
+      <rect x="220" y="88" width="148" height="76" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+      <text x="294" y="106" fill="#0f172a" font-size="8.5" font-weight="700" text-anchor="middle">Boundary_Objects</text>
+      <text x="294" y="122" fill="#475569" font-size="7.5" text-anchor="middle">• API_Client (Fetch/HTTPS)</text>
+      <text x="294" y="135" fill="#475569" font-size="7.5" text-anchor="middle">• Serialização JSON / Cookie</text>
+
+      <line x1="200" y1="126" x2="219" y2="126" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arr-pkg)"/>
+
+      <!-- Package 2: Backend -->
+      <path d="M 435 42 L 535 42 L 545 58 L 435 58 Z" fill="#e0e7ff" stroke="#3730a3" stroke-width="1.5"/>
+      <text x="485" y="54" fill="#312e81" font-size="9.5" font-weight="700" text-anchor="middle">Backend</text>
+      <rect x="435" y="58" width="415" height="295" fill="#f8fafc" stroke="#3730a3" stroke-width="1.5"/>
+
+      <!-- Subpackage Web_API -->
+      <path d="M 465 72 L 535 72 L 543 86 L 465 86 Z" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.2"/>
+      <text x="500" y="82" fill="#312e81" font-size="8.5" font-weight="700" text-anchor="middle">API</text>
+      <rect x="465" y="86" width="355" height="58" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2"/>
+      <text x="642" y="102" fill="#0f172a" font-size="8.8" font-weight="700" text-anchor="middle">Web_API (Camada de Apresentação Backend — ref. DCmp-02)</text>
+      <text x="642" y="117" fill="#475569" font-size="7.6" text-anchor="middle">Componentes: REST_Controllers &nbsp;|&nbsp; Request_Validators (JWT/RBAC) &nbsp;|&nbsp; DTO_Mappers</text>
+      <text x="642" y="131" fill="#4f46e5" font-size="7.2" text-anchor="middle">Endpoints REST: /api/v1/auth, /questionarios, /ciclos, /avaliacoes-pares, /reunioes-1a1, /pdi</text>
+
+      <!-- Dependency Frontend BOUNDARY -> Backend Web_API -->
+      <line x1="368" y1="115" x2="464" y2="115" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr-pkg)"/>
+      <text x="416" y="108" fill="#0f172a" font-size="7.3" font-weight="700" text-anchor="middle">«import / HTTPS»</text>
+
+      <!-- Subpackage Business_Logic / DOMAIN -->
+      <path d="M 465 162 L 580 162 L 588 176 L 465 176 Z" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.2"/>
+      <text x="522" y="172" fill="#312e81" font-size="8.5" font-weight="700" text-anchor="middle">Business_Logic</text>
+      <rect x="465" y="176" width="355" height="68" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2"/>
+      <path d="M 482 184 L 552 184 L 558 195 L 482 195 Z" fill="#f1f5f9" stroke="#64748b"/>
+      <text x="517" y="193" fill="#0f172a" font-size="7.5" font-weight="700" text-anchor="middle">DOMAIN</text>
+      <rect x="482" y="195" width="320" height="42" fill="#f8fafc" stroke="#64748b"/>
+      <text x="642" y="210" fill="#0f172a" font-size="8.5" font-weight="700" text-anchor="middle">Domain_Models (Camada de Negócio — ref. DCmp-03)</text>
+      <text x="642" y="225" fill="#475569" font-size="7.5" text-anchor="middle">Componentes: Domain_Services &nbsp;|&nbsp; Business_Rules_Validator &nbsp;|&nbsp; Domain_Entities</text>
+
+      <line x1="642" y1="144" x2="642" y2="175" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr-pkg)"/>
+      <text x="675" y="162" fill="#0f172a" font-size="7.3" font-weight="700">«use»</text>
+
+      <!-- Subpackage Persistence / DAOS + ECBD-01 -->
+      <path d="M 465 262 L 560 262 L 568 276 L 465 276 Z" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.2"/>
+      <text x="512" y="272" fill="#312e81" font-size="8.5" font-weight="700" text-anchor="middle">Persistence</text>
+      <rect x="465" y="276" width="355" height="66" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2"/>
+
+      <path d="M 480 284 L 535 284 L 541 295 L 480 295 Z" fill="#f1f5f9" stroke="#64748b"/>
+      <text x="507" y="293" fill="#0f172a" font-size="7.5" font-weight="700" text-anchor="middle">DAOS</text>
+      <rect x="480" y="295" width="165" height="39" fill="#f8fafc" stroke="#64748b"/>
+      <text x="562" y="309" fill="#0f172a" font-size="7.8" font-weight="700" text-anchor="middle">DAOs (ref. DCmp-04)</text>
+      <text x="562" y="321" fill="#475569" font-size="6.9" text-anchor="middle">DAO_Impl | Query_Builder | DB_Conn</text>
+
+      <!-- Database Schema Package inside Persistence (Apêndice 2 item c) -->
+      <path d="M 658 284 L 765 284 L 771 295 L 658 295 Z" fill="#dcfce7" stroke="#16a34a"/>
+      <text x="712" y="293" fill="#14532d" font-size="7.3" font-weight="700" text-anchor="middle">Database_Schema</text>
+      <rect x="658" y="295" width="148" height="39" fill="#f0fdf4" stroke="#16a34a"/>
+      <text x="732" y="309" fill="#14532d" font-size="7.8" font-weight="700" text-anchor="middle">ECBD-01 / EOBD-01</text>
+      <text x="732" y="321" fill="#166534" font-size="6.9" text-anchor="middle">DCD-01 + Dicionário DDC-01</text>
+
+      <line x1="645" y1="314" x2="657" y2="314" stroke="#166534" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arr-pkg)"/>
+      <line x1="642" y1="244" x2="642" y2="275" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr-pkg)"/>
+      <text x="675" y="262" fill="#0f172a" font-size="7.3" font-weight="700">«use»</text>
+
+      <!-- Architectural Notes Box on Left Bottom -->
+      <rect x="35" y="198" width="350" height="155" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="210" y="216" fill="#0f172a" font-size="8.8" font-weight="700" text-anchor="middle">Regras de Dependência e Consistência (Apêndice 2)</text>
+      <text x="47" y="234" fill="#334155" font-size="7.5">1. Unidirecionalidade Estrita: As dependências seguem o sentido</text>
+      <text x="47" y="246" fill="#334155" font-size="7.5">   UI → BOUNDARY → Web_API → Business_Logic → Persistence → Database_Schema.</text>
+      <text x="47" y="262" fill="#334155" font-size="7.5">2. Critério (c) do Apêndice 2: O pacote Backend :: Persistence ::</text>
+      <text x="47" y="274" fill="#334155" font-size="7.5">   Database_Schema armazena explicitamente o Esquema Conceitual de</text>
+      <text x="47" y="286" fill="#334155" font-size="7.5">   Banco de Dados (ECBD-01) e o Esquema Operacional (EOBD-01).</text>
+      <text x="47" y="302" fill="#334155" font-size="7.5">3. Critério (k) do Apêndice 2: Os 4 pacotes principais (Frontend,</text>
+      <text x="47" y="314" fill="#334155" font-size="7.5">   Web_API, Business_Logic e Persistence) correspondem exatamente</text>
+      <text x="47" y="326" fill="#334155" font-size="7.5">   aos 4 Diagramas de Componentes (DCmp-01 a DCmp-04) do Nível 3.</text>
+
+      <!-- Legend -->
+      <rect x="35" y="362" width="815" height="38" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="45" y="376" fill="#0f172a" font-size="7.8" font-weight="700">LEGENDA (NOTAÇÃO UML 2.5 — DIAGRAMA DE PACOTES):</text>
+      <text x="45" y="390" fill="#334155" font-size="7.5">■ Pasta com Aba: Pacote UML («package») &nbsp;|&nbsp; ┅┅▶ Seta tracejada aberta: Relação de dependência/importação entre pacotes («import» / «use») indicando o sentido de leitura</text>
+    </svg>
+  </div>
+  <p style="font-size:8pt; color:#475569; text-align:center; margin-top:2px;"><strong>Figura 5.5 — Diagrama UML de Pacotes (<code>DPac-01</code>) com decomposição em Frontend e Backend e localização do pacote <code>ECBD-01</code>.</strong> Fonte: elaborada pelos autores.</p>
+
+  <!-- =================================================================== -->
+  <!-- 5.2.2 DESCRIÇÃO DOS CASOS DE USO COMPLETOS (LARMAN CAP. 6)          -->
+  <!-- =================================================================== -->
+  <h4>5.2.2 Descrição Completa dos Casos de Uso de <code>DCdu-01</code> conforme Larman, Capítulo 6</h4>
+  <div class="meta-tag" style="background:#eff6ff; border-left:4px solid #2563eb; padding:5px 10px; font-size:8pt; margin-bottom:8px;">
+    <strong>ID do Modelo:</strong> <code>ECU-01</code> a <code>ECU-05</code> (referentes a <code>UC03</code>, <code>UC04</code>, <code>UC07</code>, <code>UC14</code> e <code>UC15</code>) &nbsp;|&nbsp;
+    <strong>Perspectiva Única:</strong> Comportamento &nbsp;|&nbsp;
+    <strong>Foco Exclusivo:</strong> Análise (Cenários Expandidos do Problema conforme Larman Cap. 6) &nbsp;|&nbsp;
+    <strong>Propósito:</strong> Especificar pré-condições, pós-condições, fluxo principal, fluxos alternativos e exceções de cada caso de uso de <code>DCdu-01</code> &nbsp;|&nbsp;
+    <strong>Público-Alvo:</strong> Stakeholders de Negócio (<code>STK-01</code> a <code>STK-03</code>), Analistas e Testadores (<code>STK-08</code>) &nbsp;|&nbsp;
+    <strong>Acrônimos Definidos:</strong> ECU (Especificação de Caso de Uso), Pré/Pós (Pré-condições e Pós-condições), A1..A4 (Fluxos Alternativos), E1..E5 (Fluxos de Exceção) &nbsp;|&nbsp;
+    <strong>Referências:</strong> (LARMAN, 2007, cap. 6)
+  </div>
+  <p>As descrições expandidas completas dos cinco casos de uso de <code>DCdu-01</code> (contendo Cabeçalho, Atores, Interessados, Requisitos, Gatilho, Pré-condições, Pós-condições, Fluxo Principal numerado, Fluxos Alternativos, Exceções e Regras de Negócio) encontram-se integralmente especificadas na <strong>Seção 18 deste Caderno Consolidado</strong> e são sintetizadas na Tabela 5.1 com seu mapeamento arquitetural completo para os modelos dos Níveis 1, 2, 3 e 4.</p>
+
+  <table class="matrix-table">
+    <caption><strong>Tabela 5.1 — Síntese Estruturada dos 5 Casos de Uso Completos (Larman Cap. 6) de <code>DCdu-01</code> e Rastreabilidade Arquitetural.</strong> Fonte: elaborada pelos autores com base em Larman (2007, cap. 6).</caption>
+    <thead>
+      <tr>
+        <th style="width:9%;">ID e Caso de Uso</th>
+        <th style="width:12%;">Atores e Requisitos</th>
+        <th style="width:19%;">Pré-condições e Pós-condições (Larman Cap. 6)</th>
+        <th style="width:28%;">Resumo do Fluxo Principal (Passos)</th>
+        <th style="width:18%;">Fluxos Alternativos e Exceções Críticas</th>
+        <th style="width:14%;">Modelos Vinculados (DPN, PIhc, DSeq, CO)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong><code>UC03</code></strong><br>Configurar questionários</td>
+        <td><strong>Principal:</strong> RH/DHO<br><strong>Part.:</strong> Gestor<br><code>RF-007</code> a <code>RF-011</code></td>
+        <td><strong>Pré:</strong> Autenticado (RBAC RH/Gestor); catálogo de competências ativo.<br><strong>Pós:</strong> Modelo publicado com <code>versao</code> imutável vinculada a cargo/área/senioridade.</td>
+        <td>1. RH acessa módulo e cria modelo;<br>2. Sistema exibe catálogo e perfis;<br>3. RH vincula cargo/área/senioridade;<br>4. RH adiciona perguntas (escala 1–5, múltipla escolha, texto);<br>5. Sistema valida estrutura;<br>6. RH solicita publicação;<br>7. Sistema gera número de versão imutável e publica.</td>
+        <td><strong>A1:</strong> Duplicar modelo;<br><strong>A2:</strong> Gestor propõe perguntas técnicas;<br><strong>A3:</strong> Nova versão sem alterar ciclos antigos;<br><strong>E1–E4:</strong> Sem perguntas, escala inválida, gestor sem aprovação (HTTP 403/422).</td>
+        <td>• <code>DPN-01</code><br>• <code>PIhc-01</code> (<code>TELA-11</code>)<br>• <code>DSeq-Cmp-01</code><br>• <code>DCla-01..04</code></td>
+      </tr>
+      <tr>
+        <td><strong><code>UC04</code></strong><br>Gerenciar ciclos de avaliação</td>
+        <td><strong>Principal:</strong> RH/DHO<br><code>RF-012</code>, <code>RF-020</code>, <code>RF-022</code>, <code>RF-024</code>, <code>RF-036</code></td>
+        <td><strong>Pré:</strong> Autenticado como RH/DHO; hierarquia e questionário publicado existentes.<br><strong>Pós:</strong> Ciclo configurado, aberto (tarefas geradas) e, ao final, encerrado com bloqueio de notas.</td>
+        <td>1–4. RH cria ciclo, define datas e público elegível;<br>5–8. Associa direções (auto, gestor, pares) e salva como <code>CONFIGURADO</code>;<br>9–10. Abre ciclo e ativa tarefas;<br>11–12. Monitora status por setor;<br>13–14. Solicita encerramento; sistema consolida notas, bloqueia edições (<code>ENCERRADO</code>) e audita.</td>
+        <td><strong>A1:</strong> Salvar sem abrir;<br><strong>A2:</strong> Reaproveitar estrutura de ciclo anterior sem notas;<br><strong>A4:</strong> Filtrar pendências por setor sem expor notas;<br><strong>E1–E5:</strong> Datas invertidas, sem gestor, permissão negada (HTTP 400/403/409).</td>
+        <td>• <code>DPN-02</code><br>• <code>PIhc-02</code> (<code>TELA-01..04</code>)<br>• <code>DSeq-Cmp-02</code><br>• <code>DSeq-Cod-01</code><br>• Contrato <code>CO-01</code></td>
+      </tr>
+      <tr>
+        <td><strong><code>UC07</code></strong><br>Avaliar pares (360º)</td>
+        <td><strong>Principal:</strong> Colaborador (Avaliador Par)<br><code>RF-015</code>, <code>RF-018</code>, <code>RF-019</code>, <code>RF-044</code></td>
+        <td><strong>Pré:</strong> Autenticado; ciclo <code>ABERTO</code>; tarefa 360º atribuída ao avaliador.<br><strong>Pós:</strong> Resposta gravada com proteção de identidade; tarefa <code>CONCLUIDA</code>; exibição condicionada a <em>n</em> &ge; <em>k</em>.</td>
+        <td>1–2. Colaborador lista avaliações pendentes;<br>3–4. Abre avaliação de par e lê termo de anonimato;<br>5–6. Preenche notas (1–5) e comentários e envia;<br>7–9. Sistema valida e pede confirmação;<br>10. Grava respostas sem expor autor;<br>11. Consolida apenas se atingir limiar <em>k</em> &ge; 3.</td>
+        <td><strong>A1:</strong> Salvar rascunho;<br><strong>A2:</strong> Revisar antes do envio;<br><strong>A3:</strong> Limiar <em>n</em> &lt; 3 oculta média e textos;<br><strong>E1–E5:</strong> Ciclo encerrado (HTTP 409), nota fora de 1..5 (400), submissão duplicada (409).</td>
+        <td>• <code>DPN-03</code><br>• <code>PIhc-03</code> (<code>TELA-05..07</code>)<br>• <code>DSeq-Cmp-03</code><br>• <code>DSeq-Cod-02</code><br>• Contrato <code>CO-02</code></td>
+      </tr>
+      <tr>
+        <td><strong><code>UC14</code></strong><br>Registrar reunião 1:1</td>
+        <td><strong>Principal:</strong> Gestor<br><strong>Part.:</strong> Colaborador<br><code>RF-025</code>, <code>RF-026</code>, <code>RF-027</code></td>
+        <td><strong>Pré:</strong> Autenticados; vínculo hierárquico ativo entre gestor e liderado.<br><strong>Pós:</strong> Reunião 1:1 persistida com pauta, anotações e encaminhamento vinculado ao PDI.</td>
+        <td>1–2. Gestor seleciona liderado; sistema exibe histórico 1:1 e PDI;<br>3. Informa data, periodicidade e pauta;<br>4. Registram anotações e feedbacks;<br>5. Vincula encaminhamento a competência ou ação do PDI;<br>6–8. Sistema valida vínculo, grava 1:1 e atualiza linha do tempo.</td>
+        <td><strong>A1:</strong> Liderado sugere pauta prévia;<br><strong>A2:</strong> Converter encaminhamento em nova ação de PDI;<br><strong>A3:</strong> Configurar periodicidade;<br><strong>E1–E3:</strong> Gestor sem vínculo hierárquico (HTTP 403), pauta vazia (400).</td>
+        <td>• <code>DPN-04</code><br>• <code>PIhc-04</code> (<code>TELA-12</code>)<br>• <code>DSeq-Cmp-04</code><br>• <code>DCla-01..04</code></td>
+      </tr>
+      <tr>
+        <td><strong><code>UC15</code></strong><br>Gerenciar PDI</td>
+        <td><strong>Principal:</strong> Colaborador<br><strong>Part.:</strong> Gestor<br><code>RF-028</code>, <code>RF-029</code>, <code>RF-030</code></td>
+        <td><strong>Pré:</strong> Colaborador autenticado e ativo.<br><strong>Pós:</strong> PDI e ações salvos com responsável, prazo, status e progresso (0–100%) auditados.</td>
+        <td>1–2. Colaborador acessa "Meu PDI";<br>3–5. Cria ação com objetivo, competência, responsável e prazo;<br>6–8. Sistema valida e salva ação como <code>NAO_INICIADO</code>;<br>9–11. Colaborador abre ação e atualiza progresso (%) e status;<br>12–13. Sistema grava histórico e gestor acompanha.</td>
+        <td><strong>A1:</strong> Adicionar ação a PDI existente;<br><strong>A2:</strong> Vincular ação a feedback/1:1;<br><strong>A3:</strong> Gestor propõe ajuste;<br><strong>E1–E4:</strong> Ação sem prazo (400), acesso a PDI alheio (403), progresso fora de 0..100% (422).</td>
+        <td>• <code>DPN-05</code><br>• <code>PIhc-05</code> (<code>TELA-08..10</code>)<br>• <code>DSeq-Cmp-05</code><br>• <code>DSeq-Cod-03</code><br>• Contrato <code>CO-03</code></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 5.2.3 PROTÓTIPOS DE IHC (PIhc-01 A PIhc-05) E DIAGRAMA DE ESTADOS DTE -->
+<!-- ===================================================================== -->
+<section class="doc-page" id="parte3-secao5-pihc">
+  <div class="marco-badge">Parte III — Seção 5.2.3: Protótipos de IHC (PIhc) e Diagrama de Transição de Estados (DTE)</div>
+  <h4>5.2.3 Protótipos de IHC para cada Caso de Uso em <code>DCdu-01</code> (<code>PIhc-01</code> a <code>PIhc-05</code>)</h4>
+  <div class="meta-tag" style="background:#eff6ff; border-left:4px solid #2563eb; padding:5px 10px; font-size:8pt; margin-bottom:8px;">
+    <strong>IDs dos Modelos:</strong> <code>PIhc-01</code> a <code>PIhc-05</code> (<code>TELA-01</code> a <code>TELA-12</code>) &nbsp;|&nbsp;
+    <strong>Perspectiva Única:</strong> IHC (Interação Humano-Computador) &nbsp;|&nbsp;
+    <strong>Foco Exclusivo:</strong> Projeto (Interface Visual da Solução) &nbsp;|&nbsp;
+    <strong>Propósito:</strong> Apresentar os protótipos visuais de todos os 5 casos de uso de <code>DCdu-01</code> com campos 100% consistentes com o Dicionário de Dados (<code>DDC-01</code>) (Apêndice 2, itens <code>f</code> e <code>q</code>) &nbsp;|&nbsp;
+    <strong>Público-Alvo:</strong> Usuários finais (<code>STK-01</code> a <code>STK-03</code>) e Desenvolvedores Frontend (<code>STK-08</code>) &nbsp;|&nbsp;
+    <strong>Acrônimos Definidos:</strong> PIhc (Protótipo de Interação Humano-Computador), WCAG (Diretrizes de Acessibilidade para Conteúdo Web) &nbsp;|&nbsp;
+    <strong>Referências:</strong> (LARMAN, 2007; ISO/IEC 25010, 2011; W3C, 2023)
+  </div>
+
+  <p>As telas <code>TELA-01</code> a <code>TELA-10</code> (exportadas do Figma e apresentadas na Seção 19 deste Caderno Consolidado) cobrem os casos de uso <strong><code>UC04</code> (<code>PIhc-02</code>: <code>TELA-01</code> a <code>TELA-04</code>)</strong>, <strong><code>UC07</code> (<code>PIhc-03</code>: <code>TELA-05</code> a <code>TELA-07</code>)</strong> e <strong><code>UC15</code> (<code>PIhc-05</code>: <code>TELA-08</code> a <code>TELA-10</code>)</strong>. Para assegurar cobertura integral de todos os casos de uso de <code>DCdu-01</code> (Apêndice 2, item <code>q</code>), apresentam-se a seguir os protótipos complementares <strong><code>PIhc-01</code> (<code>TELA-11</code> — <code>UC03: Configurar Questionários</code>)</strong> e <strong><code>PIhc-04</code> (<code>TELA-12</code> — <code>UC14: Registrar Reunião 1:1</code>)</strong>, seguidos da tabela de consistência de dados (Apêndice 2, item <code>f</code>) e do Diagrama UML de Transição de Estados de IHC (<code>DTE-01</code>, Apêndice 2, itens <code>r</code> e <code>s</code>).</p>
+
+  <!-- Protótipos Visuais TELA-11 (UC03) e TELA-12 (UC14) no mesmo padrão Figma -->
+  <div class="img-box" style="margin:6px 0;">
+    <svg viewBox="0 0 900 310" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-height:90mm; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc; font-family:'Segoe UI',Arial,sans-serif;">
+      <!-- TELA-11 (PIhc-01: UC03 - Configurar Questionários) -->
+      <rect x="10" y="10" width="430" height="290" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+      <rect x="10" y="10" width="430" height="28" rx="6" fill="#0f172a"/>
+      <text x="24" y="28" fill="#ffffff" font-size="8.8" font-weight="700">[PIhc-01 / TELA-11] UC03 — Configurar e Publicar Questionário Versionado</text>
+      <!-- Sidebar + Form -->
+      <rect x="10" y="38" width="88" height="262" fill="#f1f5f9" stroke="#e2e8f0"/>
+      <text x="20" y="58" fill="#475569" font-size="7.5" font-weight="700">MÓDULOS RH</text>
+      <rect x="16" y="66" width="76" height="20" rx="3" fill="#2563eb"/>
+      <text x="54" y="79" fill="#ffffff" font-size="7.2" font-weight="700" text-anchor="middle">Questionários</text>
+      <text x="20" y="102" fill="#475569" font-size="7.2">Ciclos (TELA-01)</text>
+      <text x="20" y="120" fill="#475569" font-size="7.2">Competências</text>
+      <text x="20" y="138" fill="#475569" font-size="7.2">Pendências</text>
+
+      <!-- Main Area TELA-11 -->
+      <text x="110" y="56" fill="#0f172a" font-size="9.5" font-weight="700">Novo Modelo de Questionário (Versão v2.0 — Imutável)</text>
+      <rect x="110" y="64" width="318" height="36" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="118" y="77" fill="#475569" font-size="7">Título do Modelo (Questionario.titulo):</text>
+      <text x="118" y="91" fill="#0f172a" font-size="8" font-weight="700">Avaliação de Competências Técnicas e Comportamentais 2026/2</text>
+
+      <rect x="110" y="106" width="102" height="32" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="116" y="118" fill="#475569" font-size="6.8">Cargo Elegível:</text>
+      <text x="116" y="130" fill="#0f172a" font-size="7.5" font-weight="700">Analista de TI</text>
+
+      <rect x="218" y="106" width="102" height="32" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="224" y="118" fill="#475569" font-size="6.8">Área (idArea):</text>
+      <text x="224" y="130" fill="#0f172a" font-size="7.5" font-weight="700">Tecnologia / Qualidade</text>
+
+      <rect x="326" y="106" width="102" height="32" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="332" y="118" fill="#475569" font-size="6.8">Senioridade:</text>
+      <text x="332" y="130" fill="#0f172a" font-size="7.5" font-weight="700">Pleno / Sênior</text>
+
+      <!-- Questions Table -->
+      <rect x="110" y="145" width="318" height="106" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+      <rect x="110" y="145" width="318" height="18" fill="#e2e8f0"/>
+      <text x="116" y="157" fill="#0f172a" font-size="7.2" font-weight="700">Perguntas Vinculadas ao Catálogo de Competências (RF-007 / RF-008)</text>
+      <text x="116" y="174" fill="#1e293b" font-size="7.2">1. [Competência: Qualidade de Código] Domina padrões de arquitetura?</text>
+      <text x="116" y="186" fill="#2563eb" font-size="6.9" font-weight="700">Tipo: Escala Numérica (1 a 5) • Obrigatória: Sim • Origem: Proposta Gestor (Aprovada)</text>
+      <line x1="114" y1="193" x2="422" y2="193" stroke="#e2e8f0"/>
+      <text x="116" y="207" fill="#1e293b" font-size="7.2">2. [Competência: Colaboração] Apoia os pares nas entregas da sprint?</text>
+      <text x="116" y="219" fill="#2563eb" font-size="6.9" font-weight="700">Tipo: Escala Numérica (1 a 5) + Comentário Texto Livre • Obrigatória: Sim</text>
+      <line x1="114" y1="226" x2="422" y2="226" stroke="#e2e8f0"/>
+      <text x="116" y="241" fill="#15803d" font-size="7" font-weight="700">+ Adicionar Pergunta | + Revisar Proposta do Gestor (RF-010)</text>
+
+      <!-- Buttons TELA-11 -->
+      <rect x="110" y="260" width="95" height="26" rx="4" fill="#e2e8f0" stroke="#94a3b8"/>
+      <text x="157" y="276" fill="#0f172a" font-size="7.5" font-weight="700" text-anchor="middle">Salvar Rascunho</text>
+      <rect x="212" y="260" width="95" height="26" rx="4" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="259" y="276" fill="#1d4ed8" font-size="7.5" font-weight="700" text-anchor="middle">Duplicar Modelo</text>
+      <rect x="314" y="260" width="114" height="26" rx="4" fill="#16a34a"/>
+      <text x="371" y="276" fill="#ffffff" font-size="7.5" font-weight="700" text-anchor="middle">Publicar Versão v2.0</text>
+
+      <!-- TELA-12 (PIhc-04: UC14 - Registrar Reunião 1:1) -->
+      <rect x="460" y="10" width="430" height="290" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+      <rect x="460" y="10" width="430" height="28" rx="6" fill="#0f172a"/>
+      <text x="474" y="28" fill="#ffffff" font-size="8.8" font-weight="700">[PIhc-04 / TELA-12] UC14 — Registrar Reunião 1:1 e Vincular ao PDI</text>
+      <!-- Sidebar -->
+      <rect x="460" y="38" width="88" height="262" fill="#f1f5f9" stroke="#e2e8f0"/>
+      <text x="470" y="58" fill="#475569" font-size="7.5" font-weight="700">MENU GESTOR</text>
+      <text x="470" y="78" fill="#475569" font-size="7.2">Minha Equipe</text>
+      <rect x="466" y="88" width="76" height="20" rx="3" fill="#2563eb"/>
+      <text x="504" y="101" fill="#ffffff" font-size="7.2" font-weight="700" text-anchor="middle">Reuniões 1:1</text>
+      <text x="470" y="122" fill="#475569" font-size="7.2">PDI Liderados</text>
+      <text x="470" y="140" fill="#475569" font-size="7.2">Avaliações</text>
+
+      <!-- Main Area TELA-12 -->
+      <text x="560" y="56" fill="#0f172a" font-size="9.5" font-weight="700">Registro de Reunião Individual 1:1 (Gestor ↔ Liderado)</text>
+      <rect x="560" y="64" width="155" height="32" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="566" y="76" fill="#475569" font-size="6.8">Liderado (idColaborador):</text>
+      <text x="566" y="88" fill="#0f172a" font-size="7.6" font-weight="700">Victor Hugo — Assistente TI</text>
+
+      <rect x="722" y="64" width="76" height="32" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="728" y="76" fill="#475569" font-size="6.8">Data (dataHora):</text>
+      <text x="728" y="88" fill="#0f172a" font-size="7.5" font-weight="700">28/11/2026</text>
+
+      <rect x="804" y="64" width="74" height="32" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="810" y="76" fill="#475569" font-size="6.8">Periodicidade:</text>
+      <text x="810" y="88" fill="#0f172a" font-size="7.5" font-weight="700">Quinzenal</text>
+
+      <rect x="560" y="102" width="318" height="44" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="566" y="114" fill="#475569" font-size="7" font-weight="700">Pauta e Anotações Alinhadas (Reuniao1a1.pauta / anotacoes):</text>
+      <text x="566" y="126" fill="#1e293b" font-size="7.1">• Revisão do feedback do Ciclo 2026/2 na competência Automação de Testes.</text>
+      <text x="566" y="138" fill="#1e293b" font-size="7.1">• Alinhamento de carga de demandas e apoio técnico em integração contínua.</text>
+
+      <rect x="560" y="152" width="318" height="44" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="566" y="164" fill="#475569" font-size="7" font-weight="700">Encaminhamento Acordado (Reuniao1a1.encaminhamentos):</text>
+      <text x="566" y="176" fill="#1e293b" font-size="7.1">Concluir trilha prática de testes automatizados E2E e aplicar no módulo de PDI</text>
+      <text x="566" y="188" fill="#1e293b" font-size="7.1">até 15/12/2026 com acompanhamento quinzenal.</text>
+
+      <rect x="560" y="202" width="318" height="48" rx="4" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="566" y="215" fill="#1e3a8a" font-size="7.2" font-weight="700">Vínculo Rastreável com Avaliação e Ação do PDI (RF-027):</text>
+      <text x="566" y="228" fill="#0f172a" font-size="7.2">✔ Vinculado ao Ciclo: Ciclo Avaliação 2026/2 (idCiclo = 14)</text>
+      <text x="566" y="241" fill="#0f172a" font-size="7.2">✔ Vinculado à Ação do PDI: #PDI-08 "Certificação Testes Automatizados" (TELA-08)</text>
+
+      <!-- Buttons TELA-12 -->
+      <rect x="560" y="260" width="145" height="26" rx="4" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="632" y="276" fill="#1d4ed8" font-size="7.3" font-weight="700" text-anchor="middle">+ Converter em Nova Ação PDI</text>
+      <rect x="715" y="260" width="163" height="26" rx="4" fill="#16a34a"/>
+      <text x="796" y="276" fill="#ffffff" font-size="7.5" font-weight="700" text-anchor="middle">Salvar Reunião 1:1 e Vínculo</text>
+    </svg>
+  </div>
+  <p style="font-size:8pt; color:#475569; text-align:center; margin-top:2px;"><strong>Figura 5.6 — Protótipos de IHC <code>PIhc-01</code> (<code>TELA-11</code> para <code>UC03</code>) e <code>PIhc-04</code> (<code>TELA-12</code> para <code>UC14</code>), complementando as telas <code>TELA-01</code> a <code>TELA-10</code> (<code>PIhc-02</code>, <code>PIhc-03</code> e <code>PIhc-05</code>).</strong> Fonte: elaborada pelos autores.</p>
+
+  <!-- Diagrama UML de Transição de Estados da Interface (DTE-01) -->
+  <h4>5.2.4 Diagrama UML de Transição de Estados dos Protótipos de IHC (<code>DTE-01</code>)</h4>
+  <div class="meta-tag" style="background:#eff6ff; border-left:4px solid #2563eb; padding:5px 10px; font-size:8pt; margin-bottom:8px;">
+    <strong>ID do Modelo:</strong> <code>DTE-01</code> &nbsp;|&nbsp;
+    <strong>Título:</strong> Diagrama UML de Transição de Estados de Navegação dos Protótipos de IHC &nbsp;|&nbsp;
+    <strong>Perspectiva Única:</strong> Comportamento &nbsp;|&nbsp;
+    <strong>Foco Exclusivo:</strong> Projeto (Comportamento de Estados e Eventos da Interface da Solução) &nbsp;|&nbsp;
+    <strong>Propósito:</strong> Modelar cada protótipo de tela (<code>TELA-01</code> a <code>TELA-12</code>) como um estado e representar todos os eventos de interação humana que disparam transições entre estados (Apêndice 2, itens <code>r</code> e <code>s</code>) &nbsp;|&nbsp;
+    <strong>Público-Alvo:</strong> Desenvolvedores Frontend e Testadores de Interface (<code>STK-08</code>) &nbsp;|&nbsp;
+    <strong>Acrônimos Definidos:</strong> DTE (Diagrama de Transição de Estados), ev (Evento de Interação disparado pelo usuário na IHC) &nbsp;|&nbsp;
+    <strong>Referências:</strong> (LARMAN, 2007; OMG, 2017)
+  </div>
+  <p>Em atendimento aos <strong>itens <code>r</code> e <code>s</code> do Apêndice 2</strong> (<em>"Cada protótipo de IHC é detalhado em algum Diagrama de Transição de Estados e define eventos de interação que aparecem no Diagrama de Transição de Estados"</em>), a Figura 5.7 modela todos os estados de tela (<code>TELA-01</code> a <code>TELA-12</code>) e os eventos de interação humana que disparam cada transição.</p>
+
+  <div class="img-box" style="margin:6px 0;">
+    <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-height:94mm; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; font-family:'Segoe UI',Arial,sans-serif;">
+      <defs>
+        <marker id="arr-dte" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="900" height="24" fill="#0f172a"/>
+      <text x="450" y="16" fill="#ffffff" font-size="9.8" font-weight="700" text-anchor="middle">[DTE-01] DIAGRAMA UML DE TRANSIÇÃO DE ESTADOS DE IHC (NAVEGAÇÃO E EVENTOS ENTRE TELA-01 A TELA-12)</text>
+
+      <!-- Initial Node + Login State -->
+      <circle cx="28" cy="145" r="7" fill="#0f172a"/>
+      <line x1="35" y1="145" x2="58" y2="145" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr-dte)"/>
+      <rect x="59" y="118" width="115" height="54" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+      <text x="116" y="138" fill="#0f172a" font-size="8.2" font-weight="700" text-anchor="middle">Estado: Autenticação</text>
+      <text x="116" y="151" fill="#334155" font-size="7.2" text-anchor="middle">Login / Sessão JWT</text>
+      <text x="116" y="163" fill="#1e40af" font-size="6.8" text-anchor="middle">[evAutenticarSucesso]</text>
+
+      <!-- Track 1 (Top): RH/DHO States (TELA-11, TELA-01, TELA-02, TELA-03, TELA-04) -->
+      <line x1="116" y1="118" x2="116" y2="62" stroke="#1e3a8a" stroke-width="1.3"/>
+      <line x1="116" y1="62" x2="195" y2="62" stroke="#1e3a8a" stroke-width="1.3" marker-end="url(#arr-dte)"/>
+      <text x="155" y="55" fill="#1e3a8a" font-size="6.8" font-weight="700" text-anchor="middle">[perfil == RH_DHO]</text>
+
+      <rect x="196" y="38" width="122" height="48" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+      <text x="257" y="55" fill="#1e3a8a" font-size="7.8" font-weight="700" text-anchor="middle">PIhc-01: TELA-11</text>
+      <text x="257" y="67" fill="#0f172a" font-size="7.1" text-anchor="middle">Configurar Questionário</text>
+      <text x="257" y="78" fill="#15803d" font-size="6.7" text-anchor="middle">(UC03: Publicado v2)</text>
+
+      <line x1="318" y1="62" x2="365" y2="62" stroke="#1e3a8a" stroke-width="1.3" marker-end="url(#arr-dte)"/>
+      <text x="341" y="54" fill="#1e3a8a" font-size="6.5" font-weight="700" text-anchor="middle">evPublicar</text>
+
+      <rect x="366" y="38" width="122" height="48" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+      <text x="427" y="55" fill="#1e3a8a" font-size="7.8" font-weight="700" text-anchor="middle">PIhc-02: TELA-01</text>
+      <text x="427" y="67" fill="#0f172a" font-size="7.1" text-anchor="middle">Lista de Ciclos</text>
+      <text x="427" y="78" fill="#475569" font-size="6.7" text-anchor="middle">(UC04: Início)</text>
+
+      <line x1="488" y1="62" x2="540" y2="62" stroke="#1e3a8a" stroke-width="1.3" marker-end="url(#arr-dte)"/>
+      <text x="514" y="54" fill="#1e3a8a" font-size="6.5" font-weight="700" text-anchor="middle">evNovoCiclo</text>
+
+      <rect x="541" y="38" width="138" height="48" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+      <text x="610" y="55" fill="#1e3a8a" font-size="7.8" font-weight="700" text-anchor="middle">PIhc-02: TELA-02 / 03</text>
+      <text x="610" y="67" fill="#0f172a" font-size="7.1" text-anchor="middle">Criar Ciclo e Participantes</text>
+      <text x="610" y="78" fill="#475569" font-size="6.7" text-anchor="middle">(UC04: Configurado)</text>
+
+      <line x1="679" y1="62" x2="735" y2="62" stroke="#1e3a8a" stroke-width="1.3" marker-end="url(#arr-dte)"/>
+      <text x="707" y="54" fill="#1e3a8a" font-size="6.5" font-weight="700" text-anchor="middle">evAbrirCiclo</text>
+
+      <rect x="736" y="38" width="146" height="48" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+      <text x="809" y="55" fill="#14532d" font-size="7.8" font-weight="700" text-anchor="middle">PIhc-02: TELA-04</text>
+      <text x="809" y="67" fill="#0f172a" font-size="7.1" text-anchor="middle">Acompanhar / Encerrar</text>
+      <text x="809" y="78" fill="#15803d" font-size="6.7" font-weight="700" text-anchor="middle">[evEncerrarCiclo → Bloqueado]</text>
+
+      <!-- Track 2 (Middle): Colaborador 360 States (TELA-05, TELA-06, TELA-07) -->
+      <line x1="174" y1="145" x2="235" y2="145" stroke="#1e3a8a" stroke-width="1.3" marker-end="url(#arr-dte)"/>
+      <text x="204" y="137" fill="#1e3a8a" font-size="6.6" font-weight="700" text-anchor="middle">evMenu360</text>
+
+      <rect x="236" y="121" width="142" height="48" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+      <text x="307" y="138" fill="#1e3a8a" font-size="7.8" font-weight="700" text-anchor="middle">PIhc-03: TELA-05</text>
+      <text x="307" y="150" fill="#0f172a" font-size="7.1" text-anchor="middle">Avaliações Pendentes</text>
+      <text x="307" y="161" fill="#475569" font-size="6.7" text-anchor="middle">(UC07: Lista de Pares)</text>
+
+      <line x1="378" y1="145" x2="455" y2="145" stroke="#1e3a8a" stroke-width="1.3" marker-end="url(#arr-dte)"/>
+      <text x="416" y="137" fill="#1e3a8a" font-size="6.5" font-weight="700" text-anchor="middle">evSelecionarPar</text>
+
+      <rect x="456" y="121" width="152" height="48" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+      <text x="532" y="138" fill="#1e3a8a" font-size="7.8" font-weight="700" text-anchor="middle">PIhc-03: TELA-06</text>
+      <text x="532" y="150" fill="#0f172a" font-size="7.1" text-anchor="middle">Avaliar Colega (1..5)</text>
+      <text x="532" y="161" fill="#475569" font-size="6.7" text-anchor="middle">[evSalvarRascunho]</text>
+
+      <line x1="608" y1="145" x2="695" y2="145" stroke="#1e3a8a" stroke-width="1.3" marker-end="url(#arr-dte)"/>
+      <text x="651" y="137" fill="#1e3a8a" font-size="6.5" font-weight="700" text-anchor="middle">evConfirmarEnvio</text>
+
+      <rect x="696" y="121" width="166" height="48" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+      <text x="779" y="138" fill="#14532d" font-size="7.8" font-weight="700" text-anchor="middle">PIhc-03: TELA-07</text>
+      <text x="779" y="150" fill="#0f172a" font-size="7.1" text-anchor="middle">Envio Confirmado (Anônimo)</text>
+      <text x="779" y="161" fill="#15803d" font-size="6.7" font-weight="700" text-anchor="middle">[Tarefa = CONCLUIDA]</text>
+
+      <!-- Track 3 (Bottom): Gestor 1:1 & Colaborador PDI States (TELA-12, TELA-08, TELA-09, TELA-10) -->
+      <line x1="116" y1="172" x2="116" y2="230" stroke="#1e3a8a" stroke-width="1.3"/>
+      <line x1="116" y1="230" x2="195" y2="230" stroke="#1e3a8a" stroke-width="1.3" marker-end="url(#arr-dte)"/>
+      <text x="155" y="222" fill="#1e3a8a" font-size="6.6" font-weight="700" text-anchor="middle">evMenu1a1_PDI</text>
+
+      <rect x="196" y="206" width="136" height="48" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+      <text x="264" y="223" fill="#1e3a8a" font-size="7.8" font-weight="700" text-anchor="middle">PIhc-04: TELA-12</text>
+      <text x="264" y="235" fill="#0f172a" font-size="7.1" text-anchor="middle">Registrar Reunião 1:1</text>
+      <text x="264" y="246" fill="#475569" font-size="6.7" text-anchor="middle">(UC14: Pauta + Vínculo)</text>
+
+      <line x1="332" y1="230" x2="395" y2="230" stroke="#1e3a8a" stroke-width="1.3" marker-end="url(#arr-dte)"/>
+      <text x="363" y="222" fill="#1e3a8a" font-size="6.5" font-weight="700" text-anchor="middle">evVincularPDI</text>
+
+      <rect x="396" y="206" width="126" height="48" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+      <text x="459" y="223" fill="#1e3a8a" font-size="7.8" font-weight="700" text-anchor="middle">PIhc-05: TELA-08</text>
+      <text x="459" y="235" fill="#0f172a" font-size="7.1" text-anchor="middle">Painel Meu PDI</text>
+      <text x="459" y="246" fill="#475569" font-size="6.7" text-anchor="middle">(UC15: Lista Ações)</text>
+
+      <line x1="522" y1="230" x2="582" y2="230" stroke="#1e3a8a" stroke-width="1.3" marker-end="url(#arr-dte)"/>
+      <text x="552" y="222" fill="#1e3a8a" font-size="6.5" font-weight="700" text-anchor="middle">evNovaAcao</text>
+
+      <rect x="583" y="206" width="126" height="48" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+      <text x="646" y="223" fill="#1e3a8a" font-size="7.8" font-weight="700" text-anchor="middle">PIhc-05: TELA-09</text>
+      <text x="646" y="235" fill="#0f172a" font-size="7.1" text-anchor="middle">Nova Ação do PDI</text>
+      <text x="646" y="246" fill="#475569" font-size="6.7" text-anchor="middle">(Prazo + Responsável)</text>
+
+      <line x1="709" y1="230" x2="762" y2="230" stroke="#1e3a8a" stroke-width="1.3" marker-end="url(#arr-dte)"/>
+      <text x="735" y="222" fill="#1e3a8a" font-size="6.5" font-weight="700" text-anchor="middle">evSalvarAcao</text>
+
+      <rect x="763" y="206" width="125" height="48" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+      <text x="825" y="223" fill="#14532d" font-size="7.8" font-weight="700" text-anchor="middle">PIhc-05: TELA-10</text>
+      <text x="825" y="235" fill="#0f172a" font-size="7.1" text-anchor="middle">Acompanhar Ação</text>
+      <text x="825" y="246" fill="#15803d" font-size="6.7" font-weight="700" text-anchor="middle">[evAtualizarProgresso]</text>
+
+      <!-- Legend -->
+      <rect x="10" y="272" width="880" height="40" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="20" y="286" fill="#0f172a" font-size="7.6" font-weight="700">LEGENDA (UML 2.5 — DIAGRAMA DE TRANSIÇÃO DE ESTADOS DE IHC — APÊNDICE 2, ITENS q, r, s):</text>
+      <text x="20" y="300" fill="#334155" font-size="7.3">● Estado Inicial &nbsp;|&nbsp; ▭ Retângulo de Cantos Arredondados: Estado de Tela (Protótipo TELA-01..12) &nbsp;|&nbsp; ━━▶ Transição rotulada com Evento de Interação [Guarda] / Efeito.</text>
+    </svg>
+  </div>
+  <p style="font-size:8pt; color:#475569; text-align:center; margin-top:2px;"><strong>Figura 5.7 — Diagrama UML de Transição de Estados dos Protótipos de IHC (<code>DTE-01</code>) mapeando os eventos de interação entre <code>TELA-01</code> e <code>TELA-12</code>.</strong> Fonte: elaborada pelos autores.</p>
+</section>
